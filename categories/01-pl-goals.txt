@@ -1,0 +1,164 @@
+title: Premier League: most goals
+description: Name a player. Ranked by Premier League goals, all time (1992 to now). Ties share a rank.
+source: Premier League official stats (premierleague.com), 16 December 2026
+updated: 16 December 2026
+match: names
+unit: goals
+---
+1. Alan Shearer = 260 = English forward
+2. Harry Kane = 213 = English forward
+3. Wayne Rooney = 208 = English forward
+4. Mohamed Salah | Mo Salah | Mo = 193 = Egyptian forward
+5. Andy Cole | Andrew Cole = 187 = English forward
+6. Sergio Agüero | Kun Agüero | Kun = 184 = Argentina forward
+7. Frank Lampard | Lamps = 177 = English midfielder
+8. Thierry Henry = 175 = French forward
+9. Robbie Fowler = 163 = English forward
+10. Jermain Defoe = 162 = English forward
+11. Michael Owen = 150 = English forward
+12. Les Ferdinand | Sir Les = 149 = English forward
+13. Teddy Sheringham = 146 = English forward
+14. Jamie Vardy = 145 = English forward
+15. Robin van Persie | RVP = 144 = Dutch forward
+16. Jimmy Floyd Hasselbaink = 127 = Dutch forward
+16. Son Heung-min | Son | Sonny | Heung-min Son | Son Heung-Min = 127 = Korean forward
+18. Robbie Keane = 126 = Irish forward
+19. Nicolas Anelka = 125 = French forward
+19. Erling Haaland = 125 = Norwegian forward
+21. Raheem Sterling = 123 = English forward
+21. Dwight Yorke = 123 = Trinidadian/Tobagonian midfielder
+23. Romelu Lukaku = 121 = Belgian forward
+24. Steven Gerrard | Stevie G = 120 = English midfielder
+25. Ian Wright | Wrighty = 113 = English forward
+26. Dion Dublin = 111 = English forward
+26. Sadio Mané = 111 = Senegalese forward
+28. Emile Heskey = 110 = English forward
+29. Ryan Giggs = 109 = Welsh midfielder
+30. Peter Crouch = 108 = English forward
+31. Paul Scholes = 107 = English midfielder
+32. Darren Bent = 106 = English forward
+33. Didier Drogba = 104 = Ivorian forward
+34. Cristiano Ronaldo | Ronaldo | CR7 = 103 = Portugese forward
+35. Matt Le Tissier | Le Tissier | Matthew Le Tissier = 100 = English midfielder
+36. Callum Wilson = 97 = English forward
+36. Emmanuel Adebayor = 97 = Togolese forward
+38. Yakubu | Yakubu Aiyegbeni = 95 = Nigerian forward
+38. Ruud van Nistelrooy | Van Nistelrooy | Ruud = 95 = Dutch forward
+40. Dimitar Berbatov = 94 = Bulgarian forward
+41. Kevin Phillips = 92 = English forward
+41. Mark Viduka = 92 = Australian forward
+41. Chris Wood = 92 = New Zealander forward
+44. Ollie Watkins = 91 = English forward
+44. James Beattie = 91 = English forward
+44. Ole Gunnar Solskjær | Ole Gunnar | Ole | Ole Gunnar Solskjaer = 91 = Norwegian forward
+47. Danny Welbeck = 90 = English forward
+47. Olivier Giroud = 90 = French forward
+49. Marcus Rashford = 89 = English forward
+50. Kevin Davies = 88 = English forward
+51. Dennis Bergkamp | Bergkamp = 87 = Dutch forward
+52. Christian Benteke = 86 = Belgian forward
+53. Eden Hazard = 85 = Belgian forward
+53. Louis Saha = 85 = French forward
+53. Fernando Torres = 85 = Spanish forward
+56. Carlos Tévez | Tevez = 84 = Argentina forward
+57. Chris Sutton = 83 = English forward
+58. Roberto Firmino | Bobby Firmino = 82 = Brazilian forward
+58. Kevin Campbell = 82 = English forward
+58. Riyad Mahrez = 82 = Algerian forward
+61. Craig Bellamy = 81 = Welsh forward
+62. Gary Speed = 80 = Welsh midfielder
+62. Theo Walcott = 80 = English forward
+64. Gabriel Jesus | Jesus = 79 = Brazilian forward
+64. Dominic Calvert-Lewin | DCL = 79 = English forward
+66. Tony Cottee = 78 = English forward
+67. Bruno Fernandes | Bruno = 76 = Portugese midfielder
+67. Daniel Sturridge = 76 = English forward
+69. Richarlison = 75 = Brazilian forward
+70. Gabriel Agbonlahor | Gabby Agbonlahor | Gabby = 74 = English forward
+71. Kevin De Bruyne | KDB = 72 = Belgian midfielder
+71. Danny Ings = 72 = English forward
+73. Chris Armstrong = 71 = English forward
+73. Brian Deane = 71 = English forward
+75. Eric Cantona | King Eric = 70 = French forward
+76. Pierre-Emerick Aubameyang | Auba | Aubameyang = 69 = Gabonese forward
+76. Phil Foden = 69 = English midfielder
+76. Kevin Nolan = 69 = English midfielder
+76. Luis Suárez | Suarez = 69 = Uruguayan forward
+80. Raúl Jiménez | Jimenez = 68 = Mexican forward
+80. Michail Antonio | Antonio = 68 = Jamaican forward
+80. Duncan Ferguson = 68 = Scottish forward
+80. Wilfried Zaha | Zaha = 68 = Ivorian forward
+84. Gylfi Sigurðsson | Gylfi | Gylfi Sigurdsson = 67 = Icelandic midfielder
+85. Paolo Di Canio = 66 = Italian forward
+86. Jarrod Bowen = 65 = English forward
+87. Alexander Isak = 64 = Swedish forward
+87. Mark Hughes = 64 = Welsh forward
+89. Bukayo Saka = 63 = English forward
+89. Dean Holdsworth = 63 = English forward
+89. Anthony Martial = 63 = French forward
+89. Alexis Sánchez | Alexis = 63 = Chilean forward
+89. Diogo Jota = 63 = Portugese forward
+94. Harvey Barnes = 62 = English midfielder
+94. David Beckham = 62 = English midfielder
+94. Stan Collymore = 62 = English forward
+94. Robert Pirès | Pires = 62 = French midfielder
+94. Yaya Touré = 62 = Ivorian midfielder
+99. David Silva = 60 = Spanish midfielder
+100. James Maddison = 59 = English midfielder
+100. Niall Quinn = 59 = Irish forward
+100. Gianfranco Zola | Zola = 59 = Italian forward
+103. Peter Beardsley = 58 = English forward
+103. Bryan Mbeumo = 58 = Cameroonian forward
+105. James Ward-Prowse | JWP = 57 = English midfielder
+105. Lee Bowyer = 57 = English midfielder
+105. Clint Dempsey = 57 = American forward
+105. Harry Kewell = 57 = Australian midfielder
+109. James Milner = 56 = English midfielder
+109. Tim Cahill = 56 = Australian midfielder
+109. Jason Euell = 56 = Jamaican forward
+109. Kevin Gallacher = 56 = Scottish forward
+109. Shane Long = 56 = Irish forward
+114. Christian Eriksen = 55 = Denmark midfielder
+114. Eiður Guðjohnsen | Eidur | Gudjohnsen | Eidur Gudjohnsen = 55 = Icelandic forward
+114. John Hartson = 55 = Welsh forward
+114. Jean-Philippe Mateta | Mateta | JP Mateta = 55 = French forward
+118. Andy Carroll = 54 = English forward
+118. Damien Duff = 54 = Irish midfielder
+118. Kanu | Nwankwo Kanu = 54 = Nigerian forward
+118. Alexandre Lacazette = 54 = French forward
+118. Gustavo Poyet = 54 = Uruguayan midfielder
+123. Gareth Bale = 53 = Welsh forward
+123. Nick Barmby = 53 = English midfielder
+123. Gareth Barry = 53 = English midfielder
+123. Diego Costa = 53 = Spanish forward
+123. Steven Fletcher = 53 = Scottish forward
+123. Chicharito | Javier Hernández | Hernández = 53 = Mexican forward
+123. Joshua King = 53 = Norwegian forward
+130. Leandro Trossard = 52 = Belgian forward
+130. Carlton Cole = 52 = English forward
+130. Efan Ekoku = 52 = Nigerian forward
+130. Juan Mata = 52 = Spanish midfielder
+130. Trevor Sinclair = 52 = English midfielder
+130. Darius Vassell = 52 = English forward
+136. Cole Palmer = 51 = English midfielder
+136. Dele Alli = 51 = English midfielder
+136. Andy Johnson | Andrew Johnson = 51 = English forward
+136. Dirk Kuijt = 51 = Dutch midfielder
+140. Ashley Young = 50 = English defender
+140. Demba Ba = 50 = Senegalese forward
+140. Mark Bright = 50 = English forward
+140. Edin Dzeko = 50 = Bosnian forward
+140. Cesc Fàbregas | Cesc | Fabregas = 50 = Spanish midfielder
+140. Danny Murphy = 50 = English midfielder
+140. Paulo Wanchope = 50 = Costa Rican forward
+147. Gary McAllister = 49 = Scottish midfielder
+147. Nolberto Solano = 49 = Peruvian midfielder
+149. Kai Havertz = 48 = German forward
+149. Freddie Ljungberg = 48 = Swedish midfielder
+149. Ian Rush = 48 = Welsh forward
+152. Yoane Wissa = 47 = Congolese forward
+152. Willian | Willian Borges = 47 = Brazilian forward
+152. Philippe Coutinho = 47 = Brazilian midfielder
+152. Troy Deeney = 47 = English forward
+152. Mark Noble = 47 = English midfielder
+152. Bobby Zamora = 47 = English forward

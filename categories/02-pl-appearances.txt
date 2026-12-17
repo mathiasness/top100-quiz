@@ -1,0 +1,145 @@
+title: Premier League: most appearances
+description: Name a player. Ranked by Premier League appearances, all time (1992 to now). Ties share a rank.
+source: Premier League official stats (premierleague.com), 16 December 2026
+updated: 16 December 2026
+match: names
+unit: appearances
+---
+1. James Milner = 658 = English midfielder
+2. Gareth Barry = 653 = English midfielder
+3. Ryan Giggs = 632 = Welsh midfielder
+4. Frank Lampard | Lamps = 609 = English midfielder
+5. David James = 572 = English goalkeeper
+6. Gary Speed = 535 = Welsh midfielder
+7. Emile Heskey = 516 = English forward
+8. Mark Schwarzer = 514 = Australian goalkeeper
+9. Jamie Carragher | Carra = 508 = English defender
+10. Phil Neville = 505 = English midfielder
+11. Rio Ferdinand = 504 = English defender
+11. Steven Gerrard | Stevie G = 504 = English midfielder
+13. Sol Campbell = 503 = English defender
+14. Paul Scholes = 499 = English midfielder
+15. Jermain Defoe = 496 = English forward
+16. John Terry | JT = 492 = English defender
+17. Wayne Rooney = 491 = English forward
+18. Ashley Young = 485 = English defender
+19. Michael Carrick = 481 = English midfielder
+20. Jordan Henderson | Hendo = 472 = English midfielder
+21. Sylvain Distin = 469 = French defender
+22. Peter Crouch = 468 = English forward
+23. Aaron Hughes = 455 = Northern Irish defender
+24. Shay Given = 451 = Irish goalkeeper
+25. Brad Friedel = 450 = American goalkeeper
+26. Kyle Walker = 446 = English defender
+27. John O'Shea = 445 = Irish defender
+28. Kevin Davies = 444 = English forward
+29. Petr Čech | Petr Cech = 443 = Czech goalkeeper
+30. Alan Shearer = 441 = English forward
+31. Jussi Jääskeläinen | Jaaskelainen | Jussi = 436 = Finnish goalkeeper
+32. Richard Dunne = 431 = Irish defender
+33. Gareth Southgate = 426 = English defender
+34. James Ward-Prowse | JWP = 422 = English midfielder
+35. Leighton Baines = 420 = English defender
+36. Teddy Sheringham = 418 = English forward
+37. Danny Murphy = 417 = English midfielder
+38. Aaron Lennon = 416 = English midfielder
+39. David de Gea | De Gea = 415 = Spanish goalkeeper
+40. Andy Cole | Andrew Cole = 414 = English forward
+40. Mark Noble = 414 = English midfielder
+42. Danny Welbeck = 413 = English forward
+43. Nicky Butt = 411 = English midfielder
+44. Stewart Downing = 408 = English midfielder
+45. Kevin Nolan = 401 = English midfielder
+46. Gary Neville = 400 = English defender
+47. Tim Howard = 399 = American goalkeeper
+48. Lee Bowyer = 397 = English midfielder
+48. Theo Walcott = 397 = English forward
+50. Raheem Sterling = 396 = English forward
+51. Gary Cahill = 394 = English defender
+52. Damien Duff = 392 = Irish midfielder
+53. Ben Foster = 390 = English goalkeeper
+54. Jonny Evans = 386 = Northern Irish defender
+55. Ashley Cole = 385 = English defender
+56. George Boateng = 384 = Dutch midfielder
+57. Robbie Fowler = 379 = English forward
+57. Ray Parlour = 379 = English midfielder
+59. Joe Cole = 378 = English midfielder
+59. Luke Young = 378 = English defender
+61. Jordan Pickford = 377 = English goalkeeper
+61. Stephen Carr = 377 = Irish defender
+63. Łukasz Fabiański | Lukasz Fabianski = 376 = Polish goalkeeper
+63. Phil Jagielka = 376 = English defender
+65. Paul Robinson = 375 = English goalkeeper
+65. Dwight Yorke = 375 = Trinidadian/Tobagonian midfielder
+67. Séamus Coleman | Seamus Coleman = 374 = Irish defender
+68. Nigel Martyn = 372 = English goalkeeper
+69. Scott Parker = 368 = English midfielder
+70. Roy Keane = 366 = Irish midfielder
+71. Nicolas Anelka = 364 = French forward
+71. Thomas Sørensen | Thomas Sorensen = 364 = Denmark goalkeeper
+71. David Unsworth = 364 = English defender
+74. Chris Perry = 363 = English defender
+75. Hugo Lloris = 361 = French goalkeeper
+75. Trevor Sinclair = 361 = English midfielder
+77. Rory Delap = 359 = Irish midfielder
+78. Glen Johnson = 358 = English defender
+79. Ugo Ehiogu = 355 = English defender
+80. Virgil van Dijk | Van Dijk | VVD = 353 = Dutch defender
+80. Kolo Touré = 353 = Ivorian defender
+82. James Tarkowski = 352 = English defender
+82. Leon Osman = 352 = English midfielder
+82. Nigel Winterburn = 352 = English defender
+85. Les Ferdinand | Sir Les = 351 = English forward
+85. Steve Watson = 351 = English midfielder
+87. Cesc Fàbregas | Cesc | Fabregas = 350 = Spanish midfielder
+88. César Azpilicueta | Azpi = 349 = Spanish defender
+88. Robbie Keane = 349 = Irish forward
+90. Paul Konchesky = 347 = English defender
+91. Andy Robertson | Robbo = 346 = Scottish defender
+91. Robbie Savage = 346 = Welsh midfielder
+93. Shane Long = 344 = Irish forward
+93. David Seaman = 344 = English goalkeeper
+95. Nick Barmby = 343 = English midfielder
+96. Jamie Vardy = 342 = English forward
+97. Darren Fletcher = 341 = Scottish midfielder
+97. Tim Sherwood = 341 = English midfielder
+99. Joe Hart = 340 = English goalkeeper
+100. Steed Malbranque = 336 = French midfielder
+101. Kenny Cunningham = 335 = Irish defender
+101. Alex Iwobi = 335 = Nigerian forward
+103. Son Heung-min | Son | Sonny | Heung-min Son | Son Heung-Min = 333 = Korean forward
+104. Hermann Hreiðarsson | Hermann Hreidarsson = 332 = Icelandic defender
+105. James Beattie = 331 = English forward
+106. Jason Dodd = 329 = English defender
+107. Mohamed Salah | Mo Salah | Mo = 328 = Egyptian forward
+107. Denis Irwin = 328 = Irish defender
+109. Declan Rice = 327 = English midfielder
+109. Willian | Willian Borges = 327 = Brazilian forward
+109. Graeme Le Saux = 327 = English defender
+112. Michael Owen = 326 = English forward
+113. Kevin Campbell = 325 = English forward
+113. Gaël Clichy | Clichy = 325 = French defender
+113. Gary Kelly = 325 = Irish defender
+113. Kevin Kilbane = 325 = Irish midfielder
+113. Gary McAllister = 325 = Scottish midfielder
+113. Matthew Taylor = 325 = English midfielder
+113. Antonio Valencia | Valencia = 325 = Ecuadorian defender
+120. Martin Keown = 323 = English defender
+120. James McArthur = 323 = Scottish midfielder
+122. Gabriel Agbonlahor | Gabby Agbonlahor | Gabby = 322 = English forward
+122. Robert Huth = 322 = German defender
+124. William Gallas = 321 = French defender
+124. John Arne Riise = 321 = Norwegian defender
+126. Harry Kane = 320 = English forward
+127. Darren Anderton = 319 = English midfielder
+127. Paul Telfer = 319 = Scottish defender
+129. Ross Barkley = 318 = English midfielder
+129. Ben Davies = 318 = Welsh defender
+129. Peter Atherton = 318 = English defender
+129. Sami Hyypiä | Hyypia = 318 = Finnish defender
+129. Gylfi Sigurðsson | Gylfi | Gylfi Sigurdsson = 318 = Icelandic midfielder
+134. Ryan Shawcross = 317 = English defender
+135. Wayne Bridge = 316 = English defender
+135. Shaun Wright-Phillips = 316 = English midfielder
+137. Dennis Bergkamp | Bergkamp = 315 = Dutch forward
+138. Edwin van der Sar | Van der Sar = 313 = Dutch goalkeeper

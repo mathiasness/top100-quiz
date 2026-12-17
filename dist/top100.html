@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 100</title>
+<style>
+/* Sizes are in rem, and the root size follows the screen, so the layout scales from a laptop to a TV. */
+:root {
+  --bg: #08131f;
+  --panel: rgba(255, 255, 255, 0.055);
+  --panel-2: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #f4f7fb;
+  --muted: #9db0c4;
+  --gold: #ffcc4d;
+  --red: #ff4d5e;
+}
+
+* { box-sizing: border-box; }
+html { font-size: clamp(10px, min(1.85vh, 1.1vw), 40px); }
+html, body { margin: 0; height: 100%; }
+body {
+  background:
+    radial-gradient(70rem 45rem at 85% -15%, rgba(39, 104, 160, 0.35), transparent 60%),
+    radial-gradient(60rem 40rem at -10% 115%, rgba(28, 120, 80, 0.28), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+#app { position: relative; z-index: 1; height: 100%; }
+
+/* Light snowfall behind every screen except the game board */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.5) 0 0.9px, transparent 1.3px);
+  background-size: 260px 260px, 170px 170px, 110px 110px;
+  background-position: 0 0, 70px 95px, 30px 40px;
+  animation: snow 40s linear infinite;
+}
+@keyframes snow { to { background-position: 60px 1040px, 150px 775px, 10px 480px; } }
+body.phase-round::before { display: none; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.hidden { display: none !important; }
+
+/* ---------- logo, buttons, chips ---------- */
+.logo { font-weight: 900; letter-spacing: 0.04em; font-size: 5rem; line-height: 1; white-space: nowrap; }
+.logo span {
+  background: linear-gradient(180deg, #ffe08a, #f0a500);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.logo.small { font-size: 1.6rem; }
+
+.btn {
+  border: 0;
+  border-radius: 0.7rem;
+  padding: 0.6rem 1.2rem;
+  background: #f4f7fb;
+  color: #0b1726;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.4; cursor: default; filter: none; }
+.btn.big { font-size: 1.3rem; padding: 0.8rem 1.8rem; background: linear-gradient(180deg, #ffd766, #f2a900); color: #1a1200; }
+.btn.ghost { background: var(--panel-2); color: var(--text); }
+.btn.gold { background: var(--gold); color: #1a1200; }
+.btn.danger { background: var(--red); color: #fff; }
+.btn.small { padding: 0.35rem 0.85rem; font-size: 1rem; }
+.btn.toggle.on { background: #3ddc84; color: #052b16; }
+
+.icon {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.icon:hover { background: var(--panel-2); color: var(--text); }
+
+.corner { position: fixed; top: 0.6rem; right: 0.8rem; display: flex; gap: 0.2rem; z-index: 5; opacity: 0.55; }
+.corner:hover { opacity: 1; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 99rem;
+  padding: 0.45rem 1rem;
+  background: var(--panel-2);
+  border: 0.15rem solid var(--team, transparent);
+  font-weight: 800;
+  cursor: pointer;
+}
+.chip.on { background: var(--team); color: #fff; }
+.chip:disabled { opacity: 0.4; cursor: default; }
+.chip.static { cursor: default; }
+.chip b { font-variant-numeric: tabular-nums; }
+
+.badge {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.8em;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.badge.gold { background: var(--gold); color: #1a1200; }
+
+/* ---------- full pages (setup, picker, intro, scores, final) ---------- */
+.page { height: 100%; overflow-y: auto; padding: 2.4rem 4rem 3rem; }
+.page h1 { font-size: 2.6rem; font-weight: 900; margin: 0.5rem 0 1.5rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 1.2rem; padding: 1.5rem 1.8rem; }
+.card h2 { margin: 0 0 1rem; font-size: 1.5rem; }
+.actions { display: flex; gap: 0.8rem; justify-content: flex-end; align-items: center; flex-wrap: wrap; margin-top: 1.6rem; }
+
+.setup .brand { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 2rem; }
+.event-title {
+  width: 26rem;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed var(--line);
+  color: var(--muted);
+  font-size: 2rem;
+  font-weight: 800;
+  padding: 0.2rem 0;
+  outline: none;
+}
+.event-title:focus { border-bottom-color: var(--gold); color: var(--text); }
+.cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: start; }
+.add-team { display: flex; gap: 0.6rem; margin-bottom: 1rem; }
+.field {
+  flex: 1;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 1.15rem;
+  outline: none;
+}
+.field:focus { border-color: var(--gold); }
+.team-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.team-list li { display: flex; align-items: center; gap: 0.7rem; }
+.swatch {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  background: var(--team);
+  cursor: pointer;
+}
+.setting { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.stepper { display: flex; align-items: center; gap: 0.7rem; font-size: 1.4rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.howto { margin: 1.2rem 0 0; padding-left: 1.2rem; color: var(--muted); line-height: 1.5; }
+
+.top { display: flex; align-items: center; gap: 1.2rem; min-width: 0; }
+.picker .top { margin-bottom: 1rem; }
+.event { color: var(--muted); font-weight: 700; font-size: 1.2rem; }
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; }
+.cat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  padding: 1.2rem 1.4rem;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.12s;
+}
+.cat:hover { transform: translateY(-2px); background: var(--panel-2); border-color: rgba(255, 204, 77, 0.5); }
+.cat.played { opacity: 0.5; }
+.cat-title { font-size: 1.45rem; font-weight: 900; }
+.cat-desc { color: #cdd8e4; }
+.cat-meta { color: var(--muted); font-size: 0.85rem; margin-top: auto; }
+.mini { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 2rem; }
+
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.round-no { font-size: 1.4rem; font-weight: 800; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+.big-title { font-size: 4.6rem !important; line-height: 1.05; max-width: 60rem; margin: 1rem 0 !important; }
+.lead { font-size: 1.5rem; color: #d3dde8; max-width: 50rem; margin: 0 0 1rem; }
+.rules { font-size: 1.3rem; color: var(--muted); max-width: 50rem; }
+.jokers { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; align-items: center; margin: 1.5rem 0 0.5rem; }
+.intro .actions { justify-content: center; }
+
+/* ---------- the round: board + teams + answer bar ---------- */
+.round-screen {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  grid-template-rows: 3.2rem minmax(0, 1fr) 4.2rem;
+  gap: 0.6rem 0.9rem;
+  padding: 0.7rem 0.9rem 0.8rem;
+}
+.round-screen .top { grid-column: 1 / -1; }
+.round-screen .corner { position: static; margin-left: 0.4rem; }
+.cat-name { min-width: 0; font-size: 1.9rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.progress { margin-left: auto; color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+.board {
+  grid-column: 1;
+  grid-row: 2;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 20), minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 0.3rem 0.45rem;
+}
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0 0.5rem 0 0.25rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cell .rk { flex: none; width: 1.9rem; text-align: right; font-size: 0.85em; font-weight: 800; color: #6f8399; font-variant-numeric: tabular-nums; }
+.cell .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.cell .nm.l { font-size: 0.88em; }
+.cell .nm.xl { font-size: 0.76em; }
+.cell .nm.xxl { font-size: 0.66em; line-height: 1.05; white-space: normal; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.cell .val { flex: none; margin-left: auto; padding-left: 0.3rem; font-size: 0.78em; font-weight: 700; color: #8ea2b8; font-variant-numeric: tabular-nums; }
+.cell.hit .val { color: rgba(255, 255, 255, 0.82); }
+/* fitNames() sets this for a moment to read each name's natural width. */
+.measuring .cell .nm { flex: none; width: max-content; overflow: visible; }
+/* Laptop-shaped screens (16:10) make the five columns narrower: shrink the text to match. */
+@media (max-aspect-ratio: 17/10) { .board .cell { font-size: 1rem; } }
+.cell.gold:not(.hit) { background: rgba(255, 204, 77, 0.06); border-color: rgba(255, 204, 77, 0.14); }
+.cell.gold:not(.hit) .rk { color: #b89a52; }
+.cell.c100:not(.hit) { border-color: rgba(255, 204, 77, 0.55); }
+.cell.hit { background: var(--team); border-color: rgba(255, 255, 255, 0.25); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.cell.hit .rk { color: rgba(255, 255, 255, 0.85); }
+.cell.last { position: relative; z-index: 1; animation: pop 1.4s ease-out; }
+@keyframes pop {
+  0% { transform: scale(1.35); box-shadow: 0 0 0 0.5rem rgba(255, 255, 255, 0.9); }
+  60% { box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.4); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+.cell.rest { animation: fadein 0.4s both; }
+.cell.rest .nm { color: #b9c6d4; font-weight: 500; font-style: italic; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.side { grid-column: 2; grid-row: 2 / 4; min-height: 0; display: flex; flex-direction: column; gap: 0.5rem; overflow: hidden; }
+.team { background: var(--panel); border-radius: 0.8rem; padding: 0.5rem 0.8rem 0.55rem; border-left: 0.45rem solid var(--team); }
+.team.current { background: var(--panel-2); box-shadow: 0 0 0 0.18rem var(--team), 0 0 1.6rem rgba(0, 0, 0, 0.4); }
+.team-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.tname { min-width: 0; font-size: 1.2rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team.current .tname::before { content: '\25B6\00A0'; color: var(--team); }
+.tscore { border: 0; background: none; padding: 0; cursor: pointer; font-size: 2.1rem; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tmeta { min-height: 1.1em; font-size: 0.85rem; color: var(--muted); }
+.misses { margin-top: auto; max-height: 40%; display: flex; flex-direction: column; gap: 0.15rem; overflow: hidden; background: rgba(0, 0, 0, 0.2); border-radius: 0.8rem; padding: 0.5rem 0.7rem; font-size: 0.9rem; }
+.miss { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #c9d4df; }
+.miss::before { content: '\2717\00A0'; color: var(--team); font-weight: 900; }
+
+.bar { grid-column: 1; grid-row: 3; min-width: 0; display: flex; align-items: center; gap: 0.6rem; }
+.who {
+  flex: none;
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--team);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 900;
+  padding: 0.55rem 1rem;
+  border-radius: 0.8rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.answer-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 0.18rem solid var(--team);
+  border-radius: 0.8rem;
+  padding: 0 1rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+  outline: none;
+}
+.answer-input::placeholder { color: rgba(255, 255, 255, 0.3); font-weight: 500; }
+.over { margin-right: auto; font-size: 1.6rem; font-weight: 900; color: var(--gold); }
+
+/* ---------- overlay: reveal and dialogs ---------- */
+.layer { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(3, 9, 16, 0.78); }
+.reveal {
+  min-width: 46rem;
+  max-width: 90vw;
+  text-align: center;
+  padding: 2.2rem 3rem 1.6rem;
+  border-radius: 1.8rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.55);
+  animation: rise 0.25s ease-out;
+}
+@keyframes rise { from { transform: translateY(1rem) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.pill { display: inline-block; background: var(--team); color: #fff; font-size: 1.4rem; font-weight: 900; padding: 0.35rem 1.2rem; border-radius: 99rem; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.reveal .answer { margin: 1rem 0 0; font-size: 3.4rem; font-weight: 900; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; }
+.count { margin: 0.5rem 0; font-size: 13rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; }
+.count.hot { color: #ffe08a; }
+.count.over { color: var(--red); }
+.count.win { color: var(--gold); text-shadow: 0 0 3rem rgba(255, 204, 77, 0.55); animation: bump 0.45s ease-out; }
+.count.bust { color: var(--red); animation: shake 0.5s; }
+@keyframes bump { from { transform: scale(1.25); } to { transform: scale(1); } }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-1.5rem); }
+  40% { transform: translateX(1.2rem); }
+  60% { transform: translateX(-0.8rem); }
+  80% { transform: translateX(0.5rem); }
+}
+.result { min-height: 2.6rem; font-size: 2.1rem; font-weight: 800; }
+.result .info { display: block; margin-top: 0.3rem; font-size: 0.62em; font-weight: 600; color: var(--muted); }
+.result .info b { color: #fff; font-weight: 900; }
+.result .pts { color: var(--gold); font-size: 1.3em; }
+.result .mult { font-size: 0.8em; background: var(--gold); color: #1a1200; padding: 0.1rem 0.5rem; border-radius: 0.5rem; vertical-align: middle; }
+.reveal .hint { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
+
+.modal {
+  min-width: 30rem;
+  max-width: 90vw;
+  background: #12263a;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  padding: 1.8rem 2.2rem;
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.5);
+}
+.modal h2 { margin: 0 0 0.6rem; font-size: 1.8rem; }
+.modal p { margin: 0 0 1rem; font-size: 1.1rem; }
+.modal .field { width: 100%; margin-bottom: 1rem; font-size: 1.6rem; }
+.choices { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
+.choices .btn { text-align: left; font-size: 1.3rem; }
+.key { display: inline-block; min-width: 1.6rem; margin-right: 0.7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 0.6rem; justify-content: flex-end; flex-wrap: wrap; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 6.5rem;
+  transform: translateX(-50%);
+  z-index: 30;
+  max-width: 80vw;
+  background: #fff;
+  color: #0b1726;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 0.7rem 1.3rem;
+  border-radius: 0.9rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
+}
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+
+/* ---------- scores and final ---------- */
+.scores h1 { text-align: center; }
+.bars { max-width: 70rem; margin: 0 auto; display: flex; flex-direction: column; gap: 0.8rem; }
+.bar-row { display: grid; grid-template-columns: 2.5rem 14rem 1fr 8rem; align-items: center; gap: 1rem; font-size: 1.5rem; font-weight: 800; }
+.place { text-align: right; color: var(--muted); }
+.bar-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { height: 2.6rem; background: rgba(255, 255, 255, 0.06); border-radius: 0.7rem; overflow: hidden; }
+.bar-fill { width: 0; height: 100%; background: var(--team); border-radius: 0.7rem; animation: grow 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s forwards; }
+@keyframes grow { to { width: var(--w); } }
+.bar-score { text-align: right; font-size: 2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.bar-score small { display: block; font-size: 0.5em; color: var(--gold); }
+.scores .actions { justify-content: center; }
+
+.final { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.crown { font-size: 6rem; line-height: 1; }
+.winner { margin: 0.3rem 0 !important; font-size: 5.5rem !important; color: var(--team); }
+.winner-score { font-size: 2rem; font-weight: 800; color: var(--gold); }
+.podium { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; font-size: 1.4rem; font-weight: 700; }
+.podium span { color: var(--muted); }
+.podium b { margin-left: 0.5rem; color: var(--team); }
+.final .actions { justify-content: center; }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer" class="layer hidden"></div>
+<div id="toast" class="toast hidden"></div>
+<canvas id="confetti"></canvas>
+<script>
+window.CATEGORIES = [{"id":"01-pl-goals","title":"Premier League: most goals","description":"Name a player. Ranked by Premier League goals, all time (1992 to now). Ties share a rank.","source":"Premier League official stats (premierleague.com), 16 December 2026","updated":"16 December 2026","match":"names","unit":"goals","items":[{"name":"Alan Shearer","aliases":[],"rank":1,"value":"260","note":"English forward"},{"name":"Harry Kane","aliases":[],"rank":2,"value":"213","note":"English forward"},{"name":"Wayne Rooney","aliases":[],"rank":3,"value":"208","note":"English forward"},{"name":"Mohamed Salah","aliases":["Mo Salah","Mo"],"rank":4,"value":"193","note":"Egyptian forward"},{"name":"Andy Cole","aliases":["Andrew Cole"],"rank":5,"value":"187","note":"English forward"},{"name":"Sergio Agüero","aliases":["Kun Agüero","Kun"],"rank":6,"value":"184","note":"Argentina forward"},{"name":"Frank Lampard","aliases":["Lamps"],"rank":7,"value":"177","note":"English midfielder"},{"name":"Thierry Henry","aliases":[],"rank":8,"value":"175","note":"French forward"},{"name":"Robbie Fowler","aliases":[],"rank":9,"value":"163","note":"English forward"},{"name":"Jermain Defoe","aliases":[],"rank":10,"value":"162","note":"English forward"},{"name":"Michael Owen","aliases":[],"rank":11,"value":"150","note":"English forward"},{"name":"Les Ferdinand","aliases":["Sir Les"],"rank":12,"value":"149","note":"English forward"},{"name":"Teddy Sheringham","aliases":[],"rank":13,"value":"146","note":"English forward"},{"name":"Jamie Vardy","aliases":[],"rank":14,"value":"145","note":"English forward"},{"name":"Robin van Persie","aliases":["RVP"],"rank":15,"value":"144","note":"Dutch forward"},{"name":"Jimmy Floyd Hasselbaink","aliases":[],"rank":16,"value":"127","note":"Dutch forward"},{"name":"Son Heung-min","aliases":["Son","Sonny","Heung-min Son","Son Heung-Min"],"rank":16,"value":"127","note":"Korean forward"},{"name":"Robbie Keane","aliases":[],"rank":18,"value":"126","note":"Irish forward"},{"name":"Nicolas Anelka","aliases":[],"rank":19,"value":"125","note":"French forward"},{"name":"Erling Haaland","aliases":[],"rank":19,"value":"125","note":"Norwegian forward"},{"name":"Raheem Sterling","aliases":[],"rank":21,"value":"123","note":"English forward"},{"name":"Dwight Yorke","aliases":[],"rank":21,"value":"123","note":"Trinidadian/Tobagonian midfielder"},{"name":"Romelu Lukaku","aliases":[],"rank":23,"value":"121","note":"Belgian forward"},{"name":"Steven Gerrard","aliases":["Stevie G"],"rank":24,"value":"120","note":"English midfielder"},{"name":"Ian Wright","aliases":["Wrighty"],"rank":25,"value":"113","note":"English forward"},{"name":"Dion Dublin","aliases":[],"rank":26,"value":"111","note":"English forward"},{"name":"Sadio Mané","aliases":[],"rank":26,"value":"111","note":"Senegalese forward"},{"name":"Emile Heskey","aliases":[],"rank":28,"value":"110","note":"English forward"},{"name":"Ryan Giggs","aliases":[],"rank":29,"value":"109","note":"Welsh midfielder"},{"name":"Peter Crouch","aliases":[],"rank":30,"value":"108","note":"English forward"},{"name":"Paul Scholes","aliases":[],"rank":31,"value":"107","note":"English midfielder"},{"name":"Darren Bent","aliases":[],"rank":32,"value":"106","note":"English forward"},{"name":"Didier Drogba","aliases":[],"rank":33,"value":"104","note":"Ivorian forward"},{"name":"Cristiano Ronaldo","aliases":["Ronaldo","CR7"],"rank":34,"value":"103","note":"Portugese forward"},{"name":"Matt Le Tissier","aliases":["Le Tissier","Matthew Le Tissier"],"rank":35,"value":"100","note":"English midfielder"},{"name":"Callum Wilson","aliases":[],"rank":36,"value":"97","note":"English forward"},{"name":"Emmanuel Adebayor","aliases":[],"rank":36,"value":"97","note":"Togolese forward"},{"name":"Yakubu","aliases":["Yakubu Aiyegbeni"],"rank":38,"value":"95","note":"Nigerian forward"},{"name":"Ruud van Nistelrooy","aliases":["Van Nistelrooy","Ruud"],"rank":38,"value":"95","note":"Dutch forward"},{"name":"Dimitar Berbatov","aliases":[],"rank":40,"value":"94","note":"Bulgarian forward"},{"name":"Kevin Phillips","aliases":[],"rank":41,"value":"92","note":"English forward"},{"name":"Mark Viduka","aliases":[],"rank":41,"value":"92","note":"Australian forward"},{"name":"Chris Wood","aliases":[],"rank":41,"value":"92","note":"New Zealander forward"},{"name":"Ollie Watkins","aliases":[],"rank":44,"value":"91","note":"English forward"},{"name":"James Beattie","aliases":[],"rank":44,"value":"91","note":"English forward"},{"name":"Ole Gunnar Solskjær","aliases":["Ole Gunnar","Ole","Ole Gunnar Solskjaer"],"rank":44,"value":"91","note":"Norwegian forward"},{"name":"Danny Welbeck","aliases":[],"rank":47,"value":"90","note":"English forward"},{"name":"Olivier Giroud","aliases":[],"rank":47,"value":"90","note":"French forward"},{"name":"Marcus Rashford","aliases":[],"rank":49,"value":"89","note":"English forward"},{"name":"Kevin Davies","aliases":[],"rank":50,"value":"88","note":"English forward"},{"name":"Dennis Bergkamp","aliases":["Bergkamp"],"rank":51,"value":"87","note":"Dutch forward"},{"name":"Christian Benteke","aliases":[],"rank":52,"value":"86","note":"Belgian forward"},{"name":"Eden Hazard","aliases":[],"rank":53,"value":"85","note":"Belgian forward"},{"name":"Louis Saha","aliases":[],"rank":53,"value":"85","note":"French forward"},{"name":"Fernando Torres","aliases":[],"rank":53,"value":"85","note":"Spanish forward"},{"name":"Carlos Tévez","aliases":["Tevez"],"rank":56,"value":"84","note":"Argentina forward"},{"name":"Chris Sutton","aliases":[],"rank":57,"value":"83","note":"English forward"},{"name":"Roberto Firmino","aliases":["Bobby Firmino"],"rank":58,"value":"82","note":"Brazilian forward"},{"name":"Kevin Campbell","aliases":[],"rank":58,"value":"82","note":"English forward"},{"name":"Riyad Mahrez","aliases":[],"rank":58,"value":"82","note":"Algerian forward"},{"name":"Craig Bellamy","aliases":[],"rank":61,"value":"81","note":"Welsh forward"},{"name":"Gary Speed","aliases":[],"rank":62,"value":"80","note":"Welsh midfielder"},{"name":"Theo Walcott","aliases":[],"rank":62,"value":"80","note":"English forward"},{"name":"Gabriel Jesus","aliases":["Jesus"],"rank":64,"value":"79","note":"Brazilian forward"},{"name":"Dominic Calvert-Lewin","aliases":["DCL"],"rank":64,"value":"79","note":"English forward"},{"name":"Tony Cottee","aliases":[],"rank":66,"value":"78","note":"English forward"},{"name":"Bruno Fernandes","aliases":["Bruno"],"rank":67,"value":"76","note":"Portugese midfielder"},{"name":"Daniel Sturridge","aliases":[],"rank":67,"value":"76","note":"English forward"},{"name":"Richarlison","aliases":[],"rank":69,"value":"75","note":"Brazilian forward"},{"name":"Gabriel Agbonlahor","aliases":["Gabby Agbonlahor","Gabby"],"rank":70,"value":"74","note":"English forward"},{"name":"Kevin De Bruyne","aliases":["KDB"],"rank":71,"value":"72","note":"Belgian midfielder"},{"name":"Danny Ings","aliases":[],"rank":71,"value":"72","note":"English forward"},{"name":"Chris Armstrong","aliases":[],"rank":73,"value":"71","note":"English forward"},{"name":"Brian Deane","aliases":[],"rank":73,"value":"71","note":"English forward"},{"name":"Eric Cantona","aliases":["King Eric"],"rank":75,"value":"70","note":"French forward"},{"name":"Pierre-Emerick Aubameyang","aliases":["Auba","Aubameyang"],"rank":76,"value":"69","note":"Gabonese forward"},{"name":"Phil Foden","aliases":[],"rank":76,"value":"69","note":"English midfielder"},{"name":"Kevin Nolan","aliases":[],"rank":76,"value":"69","note":"English midfielder"},{"name":"Luis Suárez","aliases":["Suarez"],"rank":76,"value":"69","note":"Uruguayan forward"},{"name":"Raúl Jiménez","aliases":["Jimenez"],"rank":80,"value":"68","note":"Mexican forward"},{"name":"Michail Antonio","aliases":["Antonio"],"rank":80,"value":"68","note":"Jamaican forward"},{"name":"Duncan Ferguson","aliases":[],"rank":80,"value":"68","note":"Scottish forward"},{"name":"Wilfried Zaha","aliases":["Zaha"],"rank":80,"value":"68","note":"Ivorian forward"},{"name":"Gylfi Sigurðsson","aliases":["Gylfi","Gylfi Sigurdsson"],"rank":84,"value":"67","note":"Icelandic midfielder"},{"name":"Paolo Di Canio","aliases":[],"rank":85,"value":"66","note":"Italian forward"},{"name":"Jarrod Bowen","aliases":[],"rank":86,"value":"65","note":"English forward"},{"name":"Alexander Isak","aliases":[],"rank":87,"value":"64","note":"Swedish forward"},{"name":"Mark Hughes","aliases":[],"rank":87,"value":"64","note":"Welsh forward"},{"name":"Bukayo Saka","aliases":[],"rank":89,"value":"63","note":"English forward"},{"name":"Dean Holdsworth","aliases":[],"rank":89,"value":"63","note":"English forward"},{"name":"Anthony Martial","aliases":[],"rank":89,"value":"63","note":"French forward"},{"name":"Alexis Sánchez","aliases":["Alexis"],"rank":89,"value":"63","note":"Chilean forward"},{"name":"Diogo Jota","aliases":[],"rank":89,"value":"63","note":"Portugese forward"},{"name":"Harvey Barnes","aliases":[],"rank":94,"value":"62","note":"English midfielder"},{"name":"David Beckham","aliases":[],"rank":94,"value":"62","note":"English midfielder"},{"name":"Stan Collymore","aliases":[],"rank":94,"value":"62","note":"English forward"},{"name":"Robert Pirès","aliases":["Pires"],"rank":94,"value":"62","note":"French midfielder"},{"name":"Yaya Touré","aliases":[],"rank":94,"value":"62","note":"Ivorian midfielder"},{"name":"David Silva","aliases":[],"rank":99,"value":"60","note":"Spanish midfielder"},{"name":"James Maddison","aliases":[],"rank":100,"value":"59","note":"English midfielder"},{"name":"Niall Quinn","aliases":[],"rank":100,"value":"59","note":"Irish forward"},{"name":"Gianfranco Zola","aliases":["Zola"],"rank":100,"value":"59","note":"Italian forward"},{"name":"Peter Beardsley","aliases":[],"rank":103,"value":"58","note":"English forward"},{"name":"Bryan Mbeumo","aliases":[],"rank":103,"value":"58","note":"Cameroonian forward"},{"name":"James Ward-Prowse","aliases":["JWP"],"rank":105,"value":"57","note":"English midfielder"},{"name":"Lee Bowyer","aliases":[],"rank":105,"value":"57","note":"English midfielder"},{"name":"Clint Dempsey","aliases":[],"rank":105,"value":"57","note":"American forward"},{"name":"Harry Kewell","aliases":[],"rank":105,"value":"57","note":"Australian midfielder"},{"name":"James Milner","aliases":[],"rank":109,"value":"56","note":"English midfielder"},{"name":"Tim Cahill","aliases":[],"rank":109,"value":"56","note":"Australian midfielder"},{"name":"Jason Euell","aliases":[],"rank":109,"value":"56","note":"Jamaican forward"},{"name":"Kevin Gallacher","aliases":[],"rank":109,"value":"56","note":"Scottish forward"},{"name":"Shane Long","aliases":[],"rank":109,"value":"56","note":"Irish forward"},{"name":"Christian Eriksen","aliases":[],"rank":114,"value":"55","note":"Denmark midfielder"},{"name":"Eiður Guðjohnsen","aliases":["Eidur","Gudjohnsen","Eidur Gudjohnsen"],"rank":114,"value":"55","note":"Icelandic forward"},{"name":"John Hartson","aliases":[],"rank":114,"value":"55","note":"Welsh forward"},{"name":"Jean-Philippe Mateta","aliases":["Mateta","JP Mateta"],"rank":114,"value":"55","note":"French forward"},{"name":"Andy Carroll","aliases":[],"rank":118,"value":"54","note":"English forward"},{"name":"Damien Duff","aliases":[],"rank":118,"value":"54","note":"Irish midfielder"},{"name":"Kanu","aliases":["Nwankwo Kanu"],"rank":118,"value":"54","note":"Nigerian forward"},{"name":"Alexandre Lacazette","aliases":[],"rank":118,"value":"54","note":"French forward"},{"name":"Gustavo Poyet","aliases":[],"rank":118,"value":"54","note":"Uruguayan midfielder"},{"name":"Gareth Bale","aliases":[],"rank":123,"value":"53","note":"Welsh forward"},{"name":"Nick Barmby","aliases":[],"rank":123,"value":"53","note":"English midfielder"},{"name":"Gareth Barry","aliases":[],"rank":123,"value":"53","note":"English midfielder"},{"name":"Diego Costa","aliases":[],"rank":123,"value":"53","note":"Spanish forward"},{"name":"Steven Fletcher","aliases":[],"rank":123,"value":"53","note":"Scottish forward"},{"name":"Chicharito","aliases":["Javier Hernández","Hernández"],"rank":123,"value":"53","note":"Mexican forward"},{"name":"Joshua King","aliases":[],"rank":123,"value":"53","note":"Norwegian forward"},{"name":"Leandro Trossard","aliases":[],"rank":130,"value":"52","note":"Belgian forward"},{"name":"Carlton Cole","aliases":[],"rank":130,"value":"52","note":"English forward"},{"name":"Efan Ekoku","aliases":[],"rank":130,"value":"52","note":"Nigerian forward"},{"name":"Juan Mata","aliases":[],"rank":130,"value":"52","note":"Spanish midfielder"},{"name":"Trevor Sinclair","aliases":[],"rank":130,"value":"52","note":"English midfielder"},{"name":"Darius Vassell","aliases":[],"rank":130,"value":"52","note":"English forward"},{"name":"Cole Palmer","aliases":[],"rank":136,"value":"51","note":"English midfielder"},{"name":"Dele Alli","aliases":[],"rank":136,"value":"51","note":"English midfielder"},{"name":"Andy Johnson","aliases":["Andrew Johnson"],"rank":136,"value":"51","note":"English forward"},{"name":"Dirk Kuijt","aliases":[],"rank":136,"value":"51","note":"Dutch midfielder"},{"name":"Ashley Young","aliases":[],"rank":140,"value":"50","note":"English defender"},{"name":"Demba Ba","aliases":[],"rank":140,"value":"50","note":"Senegalese forward"},{"name":"Mark Bright","aliases":[],"rank":140,"value":"50","note":"English forward"},{"name":"Edin Dzeko","aliases":[],"rank":140,"value":"50","note":"Bosnian forward"},{"name":"Cesc Fàbregas","aliases":["Cesc","Fabregas"],"rank":140,"value":"50","note":"Spanish midfielder"},{"name":"Danny Murphy","aliases":[],"rank":140,"value":"50","note":"English midfielder"},{"name":"Paulo Wanchope","aliases":[],"rank":140,"value":"50","note":"Costa Rican forward"},{"name":"Gary McAllister","aliases":[],"rank":147,"value":"49","note":"Scottish midfielder"},{"name":"Nolberto Solano","aliases":[],"rank":147,"value":"49","note":"Peruvian midfielder"},{"name":"Kai Havertz","aliases":[],"rank":149,"value":"48","note":"German forward"},{"name":"Freddie Ljungberg","aliases":[],"rank":149,"value":"48","note":"Swedish midfielder"},{"name":"Ian Rush","aliases":[],"rank":149,"value":"48","note":"Welsh forward"},{"name":"Yoane Wissa","aliases":[],"rank":152,"value":"47","note":"Congolese forward"},{"name":"Willian","aliases":["Willian Borges"],"rank":152,"value":"47","note":"Brazilian forward"},{"name":"Philippe Coutinho","aliases":[],"rank":152,"value":"47","note":"Brazilian midfielder"},{"name":"Troy Deeney","aliases":[],"rank":152,"value":"47","note":"English forward"},{"name":"Mark Noble","aliases":[],"rank":152,"value":"47","note":"English midfielder"},{"name":"Bobby Zamora","aliases":[],"rank":152,"value":"47","note":"English forward"}]},{"id":"02-pl-appearances","title":"Premier League: most appearances","description":"Name a player. Ranked by Premier League appearances, all time (1992 to now). Ties share a rank.","source":"Premier League official stats (premierleague.com), 16 December 2026","updated":"16 December 2026","match":"names","unit":"appearances","items":[{"name":"James Milner","aliases":[],"rank":1,"value":"658","note":"English midfielder"},{"name":"Gareth Barry","aliases":[],"rank":2,"value":"653","note":"English midfielder"},{"name":"Ryan Giggs","aliases":[],"rank":3,"value":"632","note":"Welsh midfielder"},{"name":"Frank Lampard","aliases":["Lamps"],"rank":4,"value":"609","note":"English midfielder"},{"name":"David James","aliases":[],"rank":5,"value":"572","note":"English goalkeeper"},{"name":"Gary Speed","aliases":[],"rank":6,"value":"535","note":"Welsh midfielder"},{"name":"Emile Heskey","aliases":[],"rank":7,"value":"516","note":"English forward"},{"name":"Mark Schwarzer","aliases":[],"rank":8,"value":"514","note":"Australian goalkeeper"},{"name":"Jamie Carragher","aliases":["Carra"],"rank":9,"value":"508","note":"English defender"},{"name":"Phil Neville","aliases":[],"rank":10,"value":"505","note":"English midfielder"},{"name":"Rio Ferdinand","aliases":[],"rank":11,"value":"504","note":"English defender"},{"name":"Steven Gerrard","aliases":["Stevie G"],"rank":11,"value":"504","note":"English midfielder"},{"name":"Sol Campbell","aliases":[],"rank":13,"value":"503","note":"English defender"},{"name":"Paul Scholes","aliases":[],"rank":14,"value":"499","note":"English midfielder"},{"name":"Jermain Defoe","aliases":[],"rank":15,"value":"496","note":"English forward"},{"name":"John Terry","aliases":["JT"],"rank":16,"value":"492","note":"English defender"},{"name":"Wayne Rooney","aliases":[],"rank":17,"value":"491","note":"English forward"},{"name":"Ashley Young","aliases":[],"rank":18,"value":"485","note":"English defender"},{"name":"Michael Carrick","aliases":[],"rank":19,"value":"481","note":"English midfielder"},{"name":"Jordan Henderson","aliases":["Hendo"],"rank":20,"value":"472","note":"English midfielder"},{"name":"Sylvain Distin","aliases":[],"rank":21,"value":"469","note":"French defender"},{"name":"Peter Crouch","aliases":[],"rank":22,"value":"468","note":"English forward"},{"name":"Aaron Hughes","aliases":[],"rank":23,"value":"455","note":"Northern Irish defender"},{"name":"Shay Given","aliases":[],"rank":24,"value":"451","note":"Irish goalkeeper"},{"name":"Brad Friedel","aliases":[],"rank":25,"value":"450","note":"American goalkeeper"},{"name":"Kyle Walker","aliases":[],"rank":26,"value":"446","note":"English defender"},{"name":"John O'Shea","aliases":[],"rank":27,"value":"445","note":"Irish defender"},{"name":"Kevin Davies","aliases":[],"rank":28,"value":"444","note":"English forward"},{"name":"Petr Čech","aliases":["Petr Cech"],"rank":29,"value":"443","note":"Czech goalkeeper"},{"name":"Alan Shearer","aliases":[],"rank":30,"value":"441","note":"English forward"},{"name":"Jussi Jääskeläinen","aliases":["Jaaskelainen","Jussi"],"rank":31,"value":"436","note":"Finnish goalkeeper"},{"name":"Richard Dunne","aliases":[],"rank":32,"value":"431","note":"Irish defender"},{"name":"Gareth Southgate","aliases":[],"rank":33,"value":"426","note":"English defender"},{"name":"James Ward-Prowse","aliases":["JWP"],"rank":34,"value":"422","note":"English midfielder"},{"name":"Leighton Baines","aliases":[],"rank":35,"value":"420","note":"English defender"},{"name":"Teddy Sheringham","aliases":[],"rank":36,"value":"418","note":"English forward"},{"name":"Danny Murphy","aliases":[],"rank":37,"value":"417","note":"English midfielder"},{"name":"Aaron Lennon","aliases":[],"rank":38,"value":"416","note":"English midfielder"},{"name":"David de Gea","aliases":["De Gea"],"rank":39,"value":"415","note":"Spanish goalkeeper"},{"name":"Andy Cole","aliases":["Andrew Cole"],"rank":40,"value":"414","note":"English forward"},{"name":"Mark Noble","aliases":[],"rank":40,"value":"414","note":"English midfielder"},{"name":"Danny Welbeck","aliases":[],"rank":42,"value":"413","note":"English forward"},{"name":"Nicky Butt","aliases":[],"rank":43,"value":"411","note":"English midfielder"},{"name":"Stewart Downing","aliases":[],"rank":44,"value":"408","note":"English midfielder"},{"name":"Kevin Nolan","aliases":[],"rank":45,"value":"401","note":"English midfielder"},{"name":"Gary Neville","aliases":[],"rank":46,"value":"400","note":"English defender"},{"name":"Tim Howard","aliases":[],"rank":47,"value":"399","note":"American goalkeeper"},{"name":"Lee Bowyer","aliases":[],"rank":48,"value":"397","note":"English midfielder"},{"name":"Theo Walcott","aliases":[],"rank":48,"value":"397","note":"English forward"},{"name":"Raheem Sterling","aliases":[],"rank":50,"value":"396","note":"English forward"},{"name":"Gary Cahill","aliases":[],"rank":51,"value":"394","note":"English defender"},{"name":"Damien Duff","aliases":[],"rank":52,"value":"392","note":"Irish midfielder"},{"name":"Ben Foster","aliases":[],"rank":53,"value":"390","note":"English goalkeeper"},{"name":"Jonny Evans","aliases":[],"rank":54,"value":"386","note":"Northern Irish defender"},{"name":"Ashley Cole","aliases":[],"rank":55,"value":"385","note":"English defender"},{"name":"George Boateng","aliases":[],"rank":56,"value":"384","note":"Dutch midfielder"},{"name":"Robbie Fowler","aliases":[],"rank":57,"value":"379","note":"English forward"},{"name":"Ray Parlour","aliases":[],"rank":57,"value":"379","note":"English midfielder"},{"name":"Joe Cole","aliases":[],"rank":59,"value":"378","note":"English midfielder"},{"name":"Luke Young","aliases":[],"rank":59,"value":"378","note":"English defender"},{"name":"Jordan Pickford","aliases":[],"rank":61,"value":"377","note":"English goalkeeper"},{"name":"Stephen Carr","aliases":[],"rank":61,"value":"377","note":"Irish defender"},{"name":"Łukasz Fabiański","aliases":["Lukasz Fabianski"],"rank":63,"value":"376","note":"Polish goalkeeper"},{"name":"Phil Jagielka","aliases":[],"rank":63,"value":"376","note":"English defender"},{"name":"Paul Robinson","aliases":[],"rank":65,"value":"375","note":"English goalkeeper"},{"name":"Dwight Yorke","aliases":[],"rank":65,"value":"375","note":"Trinidadian/Tobagonian midfielder"},{"name":"Séamus Coleman","aliases":["Seamus Coleman"],"rank":67,"value":"374","note":"Irish defender"},{"name":"Nigel Martyn","aliases":[],"rank":68,"value":"372","note":"English goalkeeper"},{"name":"Scott Parker","aliases":[],"rank":69,"value":"368","note":"English midfielder"},{"name":"Roy Keane","aliases":[],"rank":70,"value":"366","note":"Irish midfielder"},{"name":"Nicolas Anelka","aliases":[],"rank":71,"value":"364","note":"French forward"},{"name":"Thomas Sørensen","aliases":["Thomas Sorensen"],"rank":71,"value":"364","note":"Denmark goalkeeper"},{"name":"David Unsworth","aliases":[],"rank":71,"value":"364","note":"English defender"},{"name":"Chris Perry","aliases":[],"rank":74,"value":"363","note":"English defender"},{"name":"Hugo Lloris","aliases":[],"rank":75,"value":"361","note":"French goalkeeper"},{"name":"Trevor Sinclair","aliases":[],"rank":75,"value":"361","note":"English midfielder"},{"name":"Rory Delap","aliases":[],"rank":77,"value":"359","note":"Irish midfielder"},{"name":"Glen Johnson","aliases":[],"rank":78,"value":"358","note":"English defender"},{"name":"Ugo Ehiogu","aliases":[],"rank":79,"value":"355","note":"English defender"},{"name":"Virgil van Dijk","aliases":["Van Dijk","VVD"],"rank":80,"value":"353","note":"Dutch defender"},{"name":"Kolo Touré","aliases":[],"rank":80,"value":"353","note":"Ivorian defender"},{"name":"James Tarkowski","aliases":[],"rank":82,"value":"352","note":"English defender"},{"name":"Leon Osman","aliases":[],"rank":82,"value":"352","note":"English midfielder"},{"name":"Nigel Winterburn","aliases":[],"rank":82,"value":"352","note":"English defender"},{"name":"Les Ferdinand","aliases":["Sir Les"],"rank":85,"value":"351","note":"English forward"},{"name":"Steve Watson","aliases":[],"rank":85,"value":"351","note":"English midfielder"},{"name":"Cesc Fàbregas","aliases":["Cesc","Fabregas"],"rank":87,"value":"350","note":"Spanish midfielder"},{"name":"César Azpilicueta","aliases":["Azpi"],"rank":88,"value":"349","note":"Spanish defender"},{"name":"Robbie Keane","aliases":[],"rank":88,"value":"349","note":"Irish forward"},{"name":"Paul Konchesky","aliases":[],"rank":90,"value":"347","note":"English defender"},{"name":"Andy Robertson","aliases":["Robbo"],"rank":91,"value":"346","note":"Scottish defender"},{"name":"Robbie Savage","aliases":[],"rank":91,"value":"346","note":"Welsh midfielder"},{"name":"Shane Long","aliases":[],"rank":93,"value":"344","note":"Irish forward"},{"name":"David Seaman","aliases":[],"rank":93,"value":"344","note":"English goalkeeper"},{"name":"Nick Barmby","aliases":[],"rank":95,"value":"343","note":"English midfielder"},{"name":"Jamie Vardy","aliases":[],"rank":96,"value":"342","note":"English forward"},{"name":"Darren Fletcher","aliases":[],"rank":97,"value":"341","note":"Scottish midfielder"},{"name":"Tim Sherwood","aliases":[],"rank":97,"value":"341","note":"English midfielder"},{"name":"Joe Hart","aliases":[],"rank":99,"value":"340","note":"English goalkeeper"},{"name":"Steed Malbranque","aliases":[],"rank":100,"value":"336","note":"French midfielder"},{"name":"Kenny Cunningham","aliases":[],"rank":101,"value":"335","note":"Irish defender"},{"name":"Alex Iwobi","aliases":[],"rank":101,"value":"335","note":"Nigerian forward"},{"name":"Son Heung-min","aliases":["Son","Sonny","Heung-min Son","Son Heung-Min"],"rank":103,"value":"333","note":"Korean forward"},{"name":"Hermann Hreiðarsson","aliases":["Hermann Hreidarsson"],"rank":104,"value":"332","note":"Icelandic defender"},{"name":"James Beattie","aliases":[],"rank":105,"value":"331","note":"English forward"},{"name":"Jason Dodd","aliases":[],"rank":106,"value":"329","note":"English defender"},{"name":"Mohamed Salah","aliases":["Mo Salah","Mo"],"rank":107,"value":"328","note":"Egyptian forward"},{"name":"Denis Irwin","aliases":[],"rank":107,"value":"328","note":"Irish defender"},{"name":"Declan Rice","aliases":[],"rank":109,"value":"327","note":"English midfielder"},{"name":"Willian","aliases":["Willian Borges"],"rank":109,"value":"327","note":"Brazilian forward"},{"name":"Graeme Le Saux","aliases":[],"rank":109,"value":"327","note":"English defender"},{"name":"Michael Owen","aliases":[],"rank":112,"value":"326","note":"English forward"},{"name":"Kevin Campbell","aliases":[],"rank":113,"value":"325","note":"English forward"},{"name":"Gaël Clichy","aliases":["Clichy"],"rank":113,"value":"325","note":"French defender"},{"name":"Gary Kelly","aliases":[],"rank":113,"value":"325","note":"Irish defender"},{"name":"Kevin Kilbane","aliases":[],"rank":113,"value":"325","note":"Irish midfielder"},{"name":"Gary McAllister","aliases":[],"rank":113,"value":"325","note":"Scottish midfielder"},{"name":"Matthew Taylor","aliases":[],"rank":113,"value":"325","note":"English midfielder"},{"name":"Antonio Valencia","aliases":["Valencia"],"rank":113,"value":"325","note":"Ecuadorian defender"},{"name":"Martin Keown","aliases":[],"rank":120,"value":"323","note":"English defender"},{"name":"James McArthur","aliases":[],"rank":120,"value":"323","note":"Scottish midfielder"},{"name":"Gabriel Agbonlahor","aliases":["Gabby Agbonlahor","Gabby"],"rank":122,"value":"322","note":"English forward"},{"name":"Robert Huth","aliases":[],"rank":122,"value":"322","note":"German defender"},{"name":"William Gallas","aliases":[],"rank":124,"value":"321","note":"French defender"},{"name":"John Arne Riise","aliases":[],"rank":124,"value":"321","note":"Norwegian defender"},{"name":"Harry Kane","aliases":[],"rank":126,"value":"320","note":"English forward"},{"name":"Darren Anderton","aliases":[],"rank":127,"value":"319","note":"English midfielder"},{"name":"Paul Telfer","aliases":[],"rank":127,"value":"319","note":"Scottish defender"},{"name":"Ross Barkley","aliases":[],"rank":129,"value":"318","note":"English midfielder"},{"name":"Ben Davies","aliases":[],"rank":129,"value":"318","note":"Welsh defender"},{"name":"Peter Atherton","aliases":[],"rank":129,"value":"318","note":"English defender"},{"name":"Sami Hyypiä","aliases":["Hyypia"],"rank":129,"value":"318","note":"Finnish defender"},{"name":"Gylfi Sigurðsson","aliases":["Gylfi","Gylfi Sigurdsson"],"rank":129,"value":"318","note":"Icelandic midfielder"},{"name":"Ryan Shawcross","aliases":[],"rank":134,"value":"317","note":"English defender"},{"name":"Wayne Bridge","aliases":[],"rank":135,"value":"316","note":"English defender"},{"name":"Shaun Wright-Phillips","aliases":[],"rank":135,"value":"316","note":"English midfielder"},{"name":"Dennis Bergkamp","aliases":["Bergkamp"],"rank":137,"value":"315","note":"Dutch forward"},{"name":"Edwin van der Sar","aliases":["Van der Sar"],"rank":138,"value":"313","note":"Dutch goalkeeper"}]},{"id":"03-highest-paid-athletes","title":"Highest-paid athletes","description":"Name an athlete. Ranked by total earnings in 2025: salary, prize money and endorsements.","source":"Sportico, 100 highest-paid athletes in the world (2025 earnings, published January 2026)","updated":"14 January 2026","match":"names","unit":"earned in 2025","items":[{"name":"Cristiano Ronaldo","aliases":["Ronaldo","CR7"],"rank":1,"value":"$260M","note":"Football, Al-Nassr"},{"name":"Canelo Álvarez","aliases":["Canelo","Saúl Álvarez"],"rank":2,"value":"$137M","note":"Boxing"},{"name":"Lionel Messi","aliases":["Messi","Leo Messi"],"rank":3,"value":"$130M","note":"Football, Inter Miami"},{"name":"Juan Soto","aliases":[],"rank":4,"value":"$129.2M","note":"Baseball, New York Mets"},{"name":"LeBron James","aliases":["LeBron"],"rank":5,"value":"$128.7M","note":"Basketball, Los Angeles Lakers"},{"name":"Karim Benzema","aliases":[],"rank":6,"value":"$115M","note":"Football, Al-Ittihad"},{"name":"Stephen Curry","aliases":["Steph Curry","Steph"],"rank":7,"value":"$105.4M","note":"Basketball, Golden State Warriors"},{"name":"Shohei Ohtani","aliases":["Ohtani"],"rank":8,"value":"$102.5M","note":"Baseball, Los Angeles Dodgers"},{"name":"Kevin Durant","aliases":["KD"],"rank":9,"value":"$100.8M","note":"Basketball, Houston Rockets"},{"name":"Jon Rahm","aliases":["Rahm"],"rank":10,"value":"$100.7M","note":"Golf"},{"name":"Lewis Hamilton","aliases":["Hamilton"],"rank":11,"value":"$100M","note":"Formula 1, Ferrari"},{"name":"Kylian Mbappé","aliases":["Mbappe"],"rank":12,"value":"$95M","note":"Football, Real Madrid"},{"name":"Giannis Antetokounmpo","aliases":["Giannis"],"rank":13,"value":"$94.3M","note":"Basketball, Milwaukee Bucks"},{"name":"Rory McIlroy","aliases":["Rory"],"rank":14,"value":"$91.2M","note":"Golf"},{"name":"Max Verstappen","aliases":["Verstappen"],"rank":15,"value":"$83M","note":"Formula 1, Red Bull Racing"},{"name":"Scottie Scheffler","aliases":[],"rank":16,"value":"$82.9M","note":"Golf"},{"name":"Patrick Mahomes","aliases":[],"rank":17,"value":"$80.3M","note":"American football, Kansas City Chiefs"},{"name":"Erling Haaland","aliases":[],"rank":18,"value":"$77.9M","note":"Football, Manchester City"},{"name":"Josh Allen","aliases":[],"rank":19,"value":"$73.2M","note":"American football, Buffalo Bills"},{"name":"Justin Herbert","aliases":[],"rank":20,"value":"$71.1M","note":"American football, Los Angeles Chargers"},{"name":"Terence Crawford","aliases":[],"rank":21,"value":"$66M","note":"Boxing"},{"name":"Blake Snell","aliases":[],"rank":21,"value":"$66M","note":"Baseball, Los Angeles Dodgers"},{"name":"Bryson DeChambeau","aliases":[],"rank":23,"value":"$62.6M","note":"Golf"},{"name":"Anthony Edwards","aliases":[],"rank":24,"value":"$62.2M","note":"Basketball, Minnesota Timberwolves"},{"name":"Naoya Inoue","aliases":[],"rank":25,"value":"$62M","note":"Boxing"},{"name":"Joel Embiid","aliases":[],"rank":26,"value":"$61M","note":"Basketball, Philadelphia 76ers"},{"name":"Jayson Tatum","aliases":[],"rank":27,"value":"$60.4M","note":"Basketball, Boston Celtics"},{"name":"Jimmy Butler","aliases":[],"rank":28,"value":"$60.3M","note":"Basketball, Golden State Warriors"},{"name":"Nikola Jokic","aliases":["Jokić","Joker"],"rank":29,"value":"$60.2M","note":"Basketball, Denver Nuggets"},{"name":"Jake Paul","aliases":[],"rank":30,"value":"$60M","note":"Boxing"},{"name":"Neymar","aliases":["Neymar Jr"],"rank":30,"value":"$60M","note":"Football, Santos"},{"name":"Devin Booker","aliases":[],"rank":32,"value":"$59M","note":"Basketball, Phoenix Suns"},{"name":"Lando Norris","aliases":[],"rank":32,"value":"$59M","note":"Formula 1, McLaren"},{"name":"Vinícius Júnior","aliases":["Vinicius","Vini Jr","Vini"],"rank":34,"value":"$58M","note":"Football, Real Madrid"},{"name":"Dak Prescott","aliases":[],"rank":35,"value":"$57.8M","note":"American football, Dallas Cowboys"},{"name":"Carlos Alcaraz","aliases":[],"rank":35,"value":"$57.8M","note":"Tennis"},{"name":"Luka Dončić","aliases":["Luka","Doncic"],"rank":37,"value":"$57.7M","note":"Basketball, Los Angeles Lakers"},{"name":"Shai Gilgeous-Alexander","aliases":["SGA"],"rank":38,"value":"$56.5M","note":"Basketball, Oklahoma City Thunder"},{"name":"Damian Lillard","aliases":[],"rank":39,"value":"$56.4M","note":"Basketball, Portland Trail Blazers"},{"name":"Karl-Anthony Towns","aliases":["KAT"],"rank":40,"value":"$54.7M","note":"Basketball, New York Knicks"},{"name":"Tiger Woods","aliases":["Tiger"],"rank":41,"value":"$54.4M","note":"Golf"},{"name":"Kawhi Leonard","aliases":[],"rank":42,"value":"$54.1M","note":"Basketball, Los Angeles Clippers"},{"name":"Tua Tagovailoa","aliases":["Tua"],"rank":43,"value":"$54M","note":"American football, Miami Dolphins"},{"name":"Mohamed Salah","aliases":["Mo Salah"],"rank":43,"value":"$54M","note":"Football, Liverpool"},{"name":"Riyad Mahrez","aliases":["Mahrez"],"rank":45,"value":"$53.5M","note":"Football, Al-Ahli"},{"name":"Tyrese Haliburton","aliases":[],"rank":46,"value":"$53.4M","note":"Basketball, Indiana Pacers"},{"name":"Paul George","aliases":[],"rank":47,"value":"$53.3M","note":"Basketball, Philadelphia 76ers"},{"name":"James Harden","aliases":[],"rank":48,"value":"$50.9M","note":"Basketball, Los Angeles Clippers"},{"name":"Jaylen Brown","aliases":[],"rank":49,"value":"$50.7M","note":"Basketball, Boston Celtics"},{"name":"Brock Purdy","aliases":[],"rank":50,"value":"$50.1M","note":"American football, San Francisco 49ers"},{"name":"Jannik Sinner","aliases":[],"rank":50,"value":"$50.1M","note":"Tennis"},{"name":"Anthony Davis","aliases":[],"rank":52,"value":"$50M","note":"Basketball, Dallas Mavericks"},{"name":"Sadio Mané","aliases":["Mane"],"rank":52,"value":"$50M","note":"Football, Al-Nassr"},{"name":"Travis Kelce","aliases":[],"rank":54,"value":"$49.6M","note":"American football, Kansas City Chiefs"},{"name":"Donovan Mitchell","aliases":[],"rank":55,"value":"$49.3M","note":"Basketball, Cleveland Cavaliers"},{"name":"Micah Parsons","aliases":[],"rank":55,"value":"$49.3M","note":"American football, Green Bay Packers"},{"name":"Jalen Hurts","aliases":[],"rank":57,"value":"$48.9M","note":"American football, Philadelphia Eagles"},{"name":"Matthew Stafford","aliases":[],"rank":58,"value":"$48.1M","note":"American football, Los Angeles Rams"},{"name":"Trevor Lawrence","aliases":[],"rank":59,"value":"$48M","note":"American football, Jacksonville Jaguars"},{"name":"Trae Young","aliases":[],"rank":60,"value":"$47.7M","note":"Basketball, Washington Wizards"},{"name":"Zach LaVine","aliases":[],"rank":61,"value":"$47.6M","note":"Basketball, Sacramento Kings"},{"name":"Zion Williamson","aliases":[],"rank":62,"value":"$47.4M","note":"Basketball, New Orleans Pelicans"},{"name":"Joaquin Niemann","aliases":[],"rank":63,"value":"$47.2M","note":"Golf"},{"name":"Aaron Judge","aliases":[],"rank":64,"value":"$47.1M","note":"Baseball, New York Yankees"},{"name":"Kyrie Irving","aliases":[],"rank":65,"value":"$46.9M","note":"Basketball, Dallas Mavericks"},{"name":"Deshaun Watson","aliases":[],"rank":66,"value":"$46.8M","note":"American football, Cleveland Browns"},{"name":"Lamar Jackson","aliases":[],"rank":67,"value":"$46.4M","note":"American football, Baltimore Ravens"},{"name":"T.J. Watt","aliases":["TJ Watt"],"rank":68,"value":"$46.1M","note":"American football, Pittsburgh Steelers"},{"name":"Ja Morant","aliases":[],"rank":69,"value":"$44.5M","note":"Basketball, Memphis Grizzlies"},{"name":"Bradley Beal","aliases":[],"rank":69,"value":"$44.5M","note":"Basketball, Los Angeles Clippers"},{"name":"Ja'Marr Chase","aliases":[],"rank":71,"value":"$44.4M","note":"American football, Cincinnati Bengals"},{"name":"Jamal Murray","aliases":[],"rank":72,"value":"$44.3M","note":"Basketball, Denver Nuggets"},{"name":"Pascal Siakam","aliases":[],"rank":73,"value":"$44M","note":"Basketball, Indiana Pacers"},{"name":"Lauri Markkanen","aliases":[],"rank":74,"value":"$43.9M","note":"Basketball, Utah Jazz"},{"name":"Harry Kane","aliases":[],"rank":75,"value":"$43.2M","note":"Football, Bayern Munich"},{"name":"Franz Wagner","aliases":[],"rank":76,"value":"$42.5M","note":"Basketball, Orlando Magic"},{"name":"Zack Wheeler","aliases":[],"rank":77,"value":"$42.3M","note":"Baseball, Philadelphia Phillies"},{"name":"Geno Smith","aliases":[],"rank":78,"value":"$41.5M","note":"American football, Las Vegas Raiders"},{"name":"LaMelo Ball","aliases":[],"rank":79,"value":"$41M","note":"Basketball, Charlotte Hornets"},{"name":"Domantas Sabonis","aliases":[],"rank":79,"value":"$41M","note":"Basketball, Sacramento Kings"},{"name":"Michael Porter Jr.","aliases":["Michael Porter"],"rank":81,"value":"$40.6M","note":"Basketball, Brooklyn Nets"},{"name":"Joe Burrow","aliases":[],"rank":82,"value":"$40.3M","note":"American football, Cincinnati Bengals"},{"name":"Jacob deGrom","aliases":["deGrom"],"rank":82,"value":"$40.3M","note":"Baseball, Texas Rangers"},{"name":"De'Aaron Fox","aliases":[],"rank":84,"value":"$39.6M","note":"Basketball, San Antonio Spurs"},{"name":"Rudy Gobert","aliases":[],"rank":84,"value":"$39.6M","note":"Basketball, Minnesota Timberwolves"},{"name":"Justin Jefferson","aliases":[],"rank":86,"value":"$39.5M","note":"American football, Minnesota Vikings"},{"name":"Mike Trout","aliases":[],"rank":86,"value":"$39.5M","note":"Baseball, Los Angeles Angels"},{"name":"Sam Darnold","aliases":[],"rank":86,"value":"$39.5M","note":"American football, Seattle Seahawks"},{"name":"Jude Bellingham","aliases":[],"rank":86,"value":"$39.5M","note":"Football, Real Madrid"},{"name":"Baker Mayfield","aliases":[],"rank":90,"value":"$39.4M","note":"American football, Tampa Bay Buccaneers"},{"name":"Darius Garland","aliases":[],"rank":91,"value":"$38.6M","note":"Basketball, Cleveland Cavaliers"},{"name":"Tyrese Maxey","aliases":[],"rank":92,"value":"$38.5M","note":"Basketball, Philadelphia 76ers"},{"name":"Cade Cunningham","aliases":[],"rank":93,"value":"$38.2M","note":"Basketball, Detroit Pistons"},{"name":"Anthony Rendon","aliases":[],"rank":94,"value":"$38.1M","note":"Baseball, Los Angeles Angels"},{"name":"Rashawn Slater","aliases":[],"rank":94,"value":"$38.1M","note":"American football, Los Angeles Chargers"},{"name":"Cam Ward","aliases":[],"rank":96,"value":"$38M","note":"American football, Tennessee Titans"},{"name":"Gerrit Cole","aliases":[],"rank":96,"value":"$38M","note":"Baseball, New York Yankees"},{"name":"Oscar Piastri","aliases":[],"rank":96,"value":"$38M","note":"Formula 1, McLaren"},{"name":"Robert Lewandowski","aliases":["Lewy"],"rank":96,"value":"$38M","note":"Football, Barcelona"},{"name":"OG Anunoby","aliases":["O.G. Anunoby"],"rank":100,"value":"$37.9M","note":"Basketball, New York Knicks"}]},{"id":"04-instagram-followers","title":"Most followers on Instagram","description":"Name an Instagram account: people, clubs and brands all count. Ranked by followers.","source":"NoxInfluencer (12 December 2026) and Social Blade (16 December 2026); Instagram's own account from Wikipedia (November 2026)","updated":"16 December 2026","match":"names","unit":"followers","items":[{"name":"Instagram","aliases":[],"rank":1,"value":"686M","note":"Instagram's own account"},{"name":"Cristiano Ronaldo","aliases":["Ronaldo","CR7"],"rank":2,"value":"679M","note":"Footballer"},{"name":"Lionel Messi","aliases":["Messi","Leo Messi"],"rank":3,"value":"516M","note":"Footballer"},{"name":"Selena Gomez","aliases":[],"rank":4,"value":"400M","note":"Singer and actress"},{"name":"Kylie Jenner","aliases":["Kylie"],"rank":5,"value":"379M","note":"Reality TV and make-up brand"},{"name":"Dwayne Johnson","aliases":["The Rock","Rock"],"rank":6,"value":"378M","note":"Actor"},{"name":"Ariana Grande","aliases":["Ariana"],"rank":7,"value":"360M","note":"Singer"},{"name":"Kim Kardashian","aliases":["Kim K"],"rank":8,"value":"342M","note":"Reality TV"},{"name":"Beyoncé","aliases":[],"rank":9,"value":"297M","note":"Singer"},{"name":"Nike","aliases":[],"rank":10,"value":"290M","note":"Brand"},{"name":"Khloé Kardashian","aliases":["Khloe"],"rank":11,"value":"290M","note":"Reality TV"},{"name":"Justin Bieber","aliases":["Bieber"],"rank":12,"value":"284M","note":"Singer"},{"name":"Kendall Jenner","aliases":["Kendall"],"rank":13,"value":"276M","note":"Model"},{"name":"Taylor Swift","aliases":["Taylor"],"rank":14,"value":"271M","note":"Singer"},{"name":"Virat Kohli","aliases":["Kohli"],"rank":15,"value":"270M","note":"Cricketer, India"},{"name":"National Geographic","aliases":["Nat Geo","NatGeo"],"rank":16,"value":"267M","note":"Magazine and TV channel"},{"name":"Neymar","aliases":["Neymar Jr"],"rank":17,"value":"240M","note":"Footballer"},{"name":"Jennifer Lopez","aliases":["J.Lo","JLo","J Lo"],"rank":18,"value":"238M","note":"Singer and actress"},{"name":"Kourtney Kardashian","aliases":["Kourtney"],"rank":19,"value":"208M","note":"Reality TV"},{"name":"Miley Cyrus","aliases":["Miley"],"rank":20,"value":"204M","note":"Singer"},{"name":"Katy Perry","aliases":[],"rank":21,"value":"194M","note":"Singer"},{"name":"Real Madrid","aliases":["Real Madrid CF"],"rank":22,"value":"183M","note":"Football club"},{"name":"Zendaya","aliases":[],"rank":23,"value":"177M","note":"Actress"},{"name":"Kevin Hart","aliases":[],"rank":24,"value":"171M","note":"Comedian and actor"},{"name":"Cardi B","aliases":[],"rank":25,"value":"160M","note":"Rapper"},{"name":"LeBron James","aliases":["LeBron"],"rank":26,"value":"153M","note":"Basketball player"},{"name":"FC Barcelona","aliases":["Barcelona","Barca","Barça"],"rank":27,"value":"150M","note":"Football club"},{"name":"Demi Lovato","aliases":[],"rank":28,"value":"147M","note":"Singer"},{"name":"Rihanna","aliases":["RiRi"],"rank":29,"value":"145M","note":"Singer"},{"name":"Drake","aliases":[],"rank":30,"value":"139M","note":"Rapper"},{"name":"Chris Brown","aliases":[],"rank":31,"value":"139M","note":"Singer"},{"name":"Kylian Mbappé","aliases":[],"rank":32,"value":"137M","note":"Footballer"},{"name":"Ellen DeGeneres","aliases":["Ellen"],"rank":33,"value":"129M","note":"TV host"},{"name":"Billie Eilish","aliases":["Billie"],"rank":34,"value":"123M","note":"Singer"},{"name":"UEFA Champions League","aliases":["Champions League","UCL"],"rank":35,"value":"121M","note":"Football competition"},{"name":"Narendra Modi","aliases":["Modi"],"rank":36,"value":"107M","note":"Prime Minister of India"},{"name":"Lisa","aliases":["Lisa Blackpink","Lalisa Manobal"],"rank":37,"value":"106M","note":"K-pop singer (BLACKPINK)"},{"name":"NASA","aliases":[],"rank":38,"value":"104M","note":"US space agency"},{"name":"Vin Diesel","aliases":[],"rank":39,"value":"103M","note":"Actor"},{"name":"Shakira","aliases":[],"rank":40,"value":"103M","note":"Singer"},{"name":"Gal Gadot","aliases":[],"rank":41,"value":"103M","note":"Actress"},{"name":"Shraddha Kapoor","aliases":[],"rank":42,"value":"93M","note":"Bollywood actress"},{"name":"Priyanka Chopra","aliases":[],"rank":43,"value":"92M","note":"Actress"},{"name":"MrBeast","aliases":["Mr Beast","Jimmy Donaldson"],"rank":44,"value":"92M","note":"YouTuber"},{"name":"Jennie","aliases":["Jennie Kim","Jennie Blackpink"],"rank":45,"value":"89M","note":"K-pop singer (BLACKPINK)"},{"name":"Dua Lipa","aliases":[],"rank":46,"value":"89M","note":"Singer"},{"name":"NBA","aliases":[],"rank":47,"value":"88M","note":"Basketball league"},{"name":"David Beckham","aliases":["Beckham"],"rank":48,"value":"87M","note":"Former footballer"},{"name":"Snoop Dogg","aliases":["Snoop"],"rank":49,"value":"87M","note":"Rapper"},{"name":"Alia Bhatt","aliases":[],"rank":50,"value":"85M","note":"Bollywood actress"},{"name":"Rosé","aliases":["Rose Blackpink","Rosé Blackpink"],"rank":51,"value":"83M","note":"K-pop singer (BLACKPINK)"},{"name":"BTS","aliases":[],"rank":52,"value":"82M","note":"K-pop band"},{"name":"Ronaldinho","aliases":[],"rank":53,"value":"81M","note":"Former footballer"},{"name":"Premier League","aliases":["EPL"],"rank":54,"value":"81M","note":"Football league"},{"name":"Jisoo","aliases":["Kim Jisoo","Jisoo Blackpink"],"rank":55,"value":"80M","note":"K-pop singer (BLACKPINK)"},{"name":"433","aliases":["Four Three Three"],"rank":56,"value":"80M","note":"Football media account"},{"name":"Victoria's Secret","aliases":[],"rank":57,"value":"79M","note":"Brand"},{"name":"Katrina Kaif","aliases":[],"rank":58,"value":"78M","note":"Bollywood actress"},{"name":"V","aliases":["Kim Taehyung","Taehyung","V BTS"],"rank":59,"value":"78M","note":"K-pop singer (BTS)"},{"name":"Deepika Padukone","aliases":[],"rank":60,"value":"78M","note":"Bollywood actress"},{"name":"Khaby Lame","aliases":["Khaby","Khabane Lame"],"rank":61,"value":"77M","note":"TikTok creator"},{"name":"Georgina Rodríguez","aliases":["Georgina"],"rank":62,"value":"77M","note":"Model, Ronaldo's partner"},{"name":"The Weeknd","aliases":["Weeknd","Abel Tesfaye"],"rank":63,"value":"77M","note":"Singer"},{"name":"Erling Haaland","aliases":["Haaland"],"rank":64,"value":"76M","note":"Footballer"},{"name":"Neha Kakkar","aliases":[],"rank":65,"value":"76M","note":"Singer, India"},{"name":"Raffi & Nagita","aliases":["Raffi Ahmad & Nagita Slavina","Raffi Ahmad","Nagita Slavina","Raffi and Nagita"],"rank":66,"value":"74M","note":"Indonesian TV couple"},{"name":"Karim Benzema","aliases":[],"rank":67,"value":"74M","note":"Footballer"},{"name":"Gigi Hadid","aliases":[],"rank":68,"value":"73M","note":"Model"},{"name":"Salman Khan","aliases":[],"rank":69,"value":"73M","note":"Bollywood actor"},{"name":"Emma Watson","aliases":[],"rank":70,"value":"71M","note":"Actress"},{"name":"Karol G","aliases":[],"rank":71,"value":"71M","note":"Singer"},{"name":"Millie Bobby Brown","aliases":[],"rank":72,"value":"70M","note":"Actress"},{"name":"Sergio Ramos","aliases":[],"rank":73,"value":"69M","note":"Footballer"},{"name":"Justin Timberlake","aliases":[],"rank":74,"value":"68M","note":"Singer"},{"name":"Tom Holland","aliases":[],"rank":75,"value":"68M","note":"Actor"},{"name":"Shawn Mendes","aliases":[],"rank":76,"value":"68M","note":"Singer"},{"name":"Mohamed Salah","aliases":["Mo Salah"],"rank":77,"value":"68M","note":"Footballer"},{"name":"Paris Saint-Germain","aliases":["PSG","Paris SG"],"rank":78,"value":"68M","note":"Football club"},{"name":"Jacqueline Fernandez","aliases":[],"rank":79,"value":"67M","note":"Bollywood actress"},{"name":"Marcelo","aliases":["Marcelo Vieira"],"rank":80,"value":"67M","note":"Former footballer"},{"name":"Will Smith","aliases":[],"rank":81,"value":"67M","note":"Actor"},{"name":"FIFA World Cup","aliases":["World Cup"],"rank":82,"value":"67M","note":"Football tournament"},{"name":"Anushka Sharma","aliases":[],"rank":83,"value":"67M","note":"Bollywood actress"},{"name":"Urvashi Rautela","aliases":[],"rank":84,"value":"66M","note":"Bollywood actress"},{"name":"Manchester United","aliases":["Man United","Man Utd"],"rank":85,"value":"66M","note":"Football club"},{"name":"Marvel","aliases":["Marvel Entertainment"],"rank":86,"value":"65M","note":"Film studio"},{"name":"Zlatan Ibrahimović","aliases":["Zlatan"],"rank":87,"value":"65M","note":"Former footballer"},{"name":"Akshay Kumar","aliases":[],"rank":88,"value":"64M","note":"Bollywood actor"},{"name":"Maluma","aliases":[],"rank":89,"value":"64M","note":"Singer"},{"name":"Vinícius Júnior","aliases":["Vinicius","Vini Jr","Vini"],"rank":90,"value":"63M","note":"Footballer"},{"name":"Paul Pogba","aliases":[],"rank":91,"value":"63M","note":"Footballer"},{"name":"Zara","aliases":[],"rank":92,"value":"62M","note":"Brand"},{"name":"Camila Cabello","aliases":[],"rank":93,"value":"61M","note":"Singer"},{"name":"Jimin","aliases":["Park Jimin","Jimin BTS"],"rank":94,"value":"61M","note":"K-pop singer (BTS)"},{"name":"Anitta","aliases":[],"rank":95,"value":"61M","note":"Singer"},{"name":"Lady Gaga","aliases":["Gaga"],"rank":96,"value":"61M","note":"Singer"},{"name":"Disha Patani","aliases":[],"rank":97,"value":"60M","note":"Bollywood actress"},{"name":"Robert Downey Jr.","aliases":["Robert Downey","RDJ"],"rank":98,"value":"60M","note":"Actor"},{"name":"Lamine Yamal","aliases":["Yamal"],"rank":99,"value":"59M","note":"Footballer"},{"name":"Chanel","aliases":[],"rank":100,"value":"59M","note":"Brand"},{"name":"Juventus","aliases":["Juve"],"rank":101,"value":"59M","note":"Football club"}]},{"id":"05-spotify-most-streamed","title":"Most streamed songs on Spotify","description":"Name a song (the title is enough). Ranked by total Spotify streams, all time.","source":"kworb.net, Spotify all-time most streamed songs, 16 December 2026","updated":"16 December 2026","match":"exact","unit":"streams","items":[{"name":"Blinding Lights","aliases":[],"rank":1,"value":"5,723,363,628","note":"The Weeknd"},{"name":"Shape of You","aliases":[],"rank":2,"value":"5,233,847,438","note":"Ed Sheeran"},{"name":"Sweater Weather","aliases":[],"rank":3,"value":"5,104,488,775","note":"The Neighbourhood"},{"name":"Starboy","aliases":[],"rank":4,"value":"4,922,602,456","note":"The Weeknd"},{"name":"As It Was","aliases":[],"rank":5,"value":"4,753,359,845","note":"Harry Styles"},{"name":"One Dance","aliases":[],"rank":6,"value":"4,616,953,967","note":"Drake"},{"name":"Sunflower","aliases":[],"rank":7,"value":"4,600,031,746","note":"Post Malone"},{"name":"Someone You Loved","aliases":[],"rank":8,"value":"4,528,558,441","note":"Lewis Capaldi"},{"name":"Perfect","aliases":[],"rank":9,"value":"4,223,668,043","note":"Ed Sheeran"},{"name":"Die With A Smile","aliases":[],"rank":10,"value":"4,217,461,051","note":"Lady Gaga"},{"name":"I Wanna Be Yours","aliases":[],"rank":11,"value":"4,174,749,863","note":"Arctic Monkeys"},{"name":"STAY","aliases":[],"rank":12,"value":"4,166,768,473","note":"The Kid LAROI"},{"name":"BIRDS OF A FEATHER","aliases":[],"rank":13,"value":"4,165,887,385","note":"Billie Eilish"},{"name":"Yellow","aliases":[],"rank":14,"value":"4,136,266,896","note":"Coldplay"},{"name":"The Night We Met","aliases":[],"rank":15,"value":"4,091,473,297","note":"Lord Huron"},{"name":"Riptide","aliases":[],"rank":16,"value":"4,058,123,122","note":"Vance Joy"},{"name":"Believer","aliases":[],"rank":17,"value":"4,042,926,192","note":"Imagine Dragons"},{"name":"Heat Waves","aliases":[],"rank":18,"value":"4,030,619,165","note":"Glass Animals"},{"name":"Closer","aliases":[],"rank":19,"value":"3,997,486,284","note":"The Chainsmokers"},{"name":"lovely","aliases":[],"rank":20,"value":"3,968,341,720","note":"Billie Eilish"},{"name":"Every Breath You Take","aliases":[],"rank":21,"value":"3,938,328,820","note":"The Police"},{"name":"Iris","aliases":[],"rank":22,"value":"3,937,578,855","note":"The Goo Goo Dolls"},{"name":"Something Just Like This","aliases":[],"rank":23,"value":"3,871,995,884","note":"The Chainsmokers"},{"name":"Another Love","aliases":[],"rank":24,"value":"3,810,914,907","note":"Tom Odell"},{"name":"Counting Stars","aliases":[],"rank":25,"value":"3,771,685,822","note":"OneRepublic"},{"name":"Say You Won't Let Go","aliases":[],"rank":26,"value":"3,766,909,384","note":"James Arthur"},{"name":"Take Me To Church","aliases":[],"rank":27,"value":"3,685,802,861","note":"Hozier"},{"name":"Mr. Brightside","aliases":["Mister Brightside"],"rank":28,"value":"3,666,479,406","note":"The Killers"},{"name":"Locked Out of Heaven","aliases":[],"rank":29,"value":"3,660,806,542","note":"Bruno Mars"},{"name":"Viva La Vida","aliases":[],"rank":30,"value":"3,654,031,733","note":"Coldplay"},{"name":"Photograph","aliases":[],"rank":31,"value":"3,646,591,138","note":"Ed Sheeran"},{"name":"Can't Hold Us","aliases":["Cant Hold Us"],"rank":32,"value":"3,624,978,595","note":"Macklemore"},{"name":"Just the Way You Are","aliases":[],"rank":33,"value":"3,611,963,975","note":"Bruno Mars"},{"name":"Dance Monkey","aliases":[],"rank":34,"value":"3,561,090,230","note":"Tones And I"},{"name":"Cruel Summer","aliases":[],"rank":35,"value":"3,560,108,325","note":"Taylor Swift"},{"name":"Die For You","aliases":[],"rank":36,"value":"3,548,454,334","note":"The Weeknd"},{"name":"That's What I Like","aliases":[],"rank":37,"value":"3,519,010,046","note":"Bruno Mars"},{"name":"In the End","aliases":[],"rank":38,"value":"3,511,461,564","note":"Linkin Park"},{"name":"rockstar","aliases":[],"rank":39,"value":"3,503,319,887","note":"Post Malone"},{"name":"Señorita","aliases":["Senorita"],"rank":40,"value":"3,497,299,226","note":"Shawn Mendes"},{"name":"Watermelon Sugar","aliases":[],"rank":41,"value":"3,462,122,946","note":"Harry Styles"},{"name":"Love Yourself","aliases":[],"rank":42,"value":"3,459,901,736","note":"Justin Bieber"},{"name":"Billie Jean","aliases":[],"rank":43,"value":"3,431,910,636","note":"Michael Jackson"},{"name":"When I Was Your Man","aliases":[],"rank":44,"value":"3,400,253,163","note":"Bruno Mars"},{"name":"Don’t Start Now","aliases":[],"rank":45,"value":"3,385,168,881","note":"Dua Lipa"},{"name":"Circles","aliases":[],"rank":46,"value":"3,369,259,898","note":"Post Malone"},{"name":"Bohemian Rhapsody","aliases":[],"rank":47,"value":"3,364,991,808","note":"Queen"},{"name":"Let Me Love You","aliases":[],"rank":48,"value":"3,339,436,940","note":"DJ Snake"},{"name":"Without Me","aliases":[],"rank":49,"value":"3,334,424,880","note":"Eminem"},{"name":"Treat You Better","aliases":[],"rank":50,"value":"3,321,915,556","note":"Shawn Mendes"},{"name":"Wake Me Up","aliases":[],"rank":51,"value":"3,318,558,964","note":"Avicii"},{"name":"Creep","aliases":[],"rank":52,"value":"3,314,798,184","note":"Radiohead"},{"name":"Thinking out Loud","aliases":[],"rank":53,"value":"3,301,640,638","note":"Ed Sheeran"},{"name":"goosebumps","aliases":["Goosebumps"],"rank":54,"value":"3,296,819,208","note":"Travis Scott"},{"name":"All The Stars","aliases":[],"rank":55,"value":"3,294,610,808","note":"Kendrick Lamar"},{"name":"Beautiful Things","aliases":[],"rank":56,"value":"3,293,733,081","note":"Benson Boone"},{"name":"Espresso","aliases":[],"rank":57,"value":"3,288,185,988","note":"Sabrina Carpenter"},{"name":"All Of Me","aliases":[],"rank":58,"value":"3,275,726,744","note":"John Legend"},{"name":"Do I Wanna Know?","aliases":[],"rank":59,"value":"3,271,600,616","note":"Arctic Monkeys"},{"name":"Stressed Out","aliases":[],"rank":60,"value":"3,267,149,812","note":"Twenty One Pilots"},{"name":"God's Plan","aliases":[],"rank":61,"value":"3,263,233,533","note":"Drake"},{"name":"The Hills","aliases":[],"rank":62,"value":"3,249,952,746","note":"The Weeknd"},{"name":"Wonderwall","aliases":[],"rank":63,"value":"3,248,240,647","note":"Oasis"},{"name":"See You Again","aliases":[],"rank":64,"value":"3,237,635,746","note":"Tyler, The Creator"},{"name":"Shallow","aliases":[],"rank":65,"value":"3,236,989,207","note":"Lady Gaga"},{"name":"Demons","aliases":[],"rank":66,"value":"3,225,654,194","note":"Imagine Dragons"},{"name":"Smells Like Teen Spirit","aliases":[],"rank":67,"value":"3,219,622,490","note":"Nirvana"},{"name":"Unforgettable","aliases":[],"rank":68,"value":"3,188,233,871","note":"French Montana"},{"name":"505","aliases":[],"rank":69,"value":"3,187,265,258","note":"Arctic Monkeys"},{"name":"Thunder","aliases":[],"rank":70,"value":"3,181,821,920","note":"Imagine Dragons"},{"name":"Lucid Dreams","aliases":[],"rank":71,"value":"3,175,621,835","note":"Juice WRLD"},{"name":"Seven","aliases":["7"],"rank":72,"value":"3,174,252,283","note":"Jung Kook"},{"name":"Sorry","aliases":[],"rank":73,"value":"3,174,076,184","note":"Justin Bieber"},{"name":"Clean Baby Sleep White Noise","aliases":["Clean Baby Sleep White Noise (Loopable)","Baby Sleep White Noise","White Noise"],"rank":74,"value":"3,162,808,937","note":"Dream Supplier"},{"name":"End of Beginning","aliases":[],"rank":75,"value":"3,143,115,080","note":"Djo"},{"name":"No Role Modelz","aliases":[],"rank":76,"value":"3,132,481,684","note":"J. Cole"},{"name":"There's Nothing Holdin' Me Back","aliases":["There's Nothing Holding Me Back","Nothing Holdin' Me Back"],"rank":77,"value":"3,108,585,678","note":"Shawn Mendes"},{"name":"Lose Yourself","aliases":[],"rank":78,"value":"3,104,178,656","note":"Eminem"},{"name":"The Scientist","aliases":[],"rank":79,"value":"3,099,354,863","note":"Coldplay"},{"name":"Don't Stop Believin'","aliases":["Don't Stop Believing"],"rank":80,"value":"3,096,914,428","note":"Journey"},{"name":"Dreams","aliases":[],"rank":81,"value":"3,071,540,582","note":"Fleetwood Mac"},{"name":"Flowers","aliases":[],"rank":82,"value":"3,054,641,542","note":"Miley Cyrus"},{"name":"drivers license","aliases":["Driver's License"],"rank":83,"value":"3,045,764,288","note":"Olivia Rodrigo"},{"name":"HUMBLE.","aliases":[],"rank":84,"value":"3,039,058,543","note":"Kendrick Lamar"},{"name":"Take on Me","aliases":["Take On Me"],"rank":85,"value":"3,033,032,928","note":"a-ha"},{"name":"Numb","aliases":[],"rank":86,"value":"3,032,652,153","note":"Linkin Park"},{"name":"One Of The Girls","aliases":[],"rank":87,"value":"3,020,499,892","note":"The Weeknd"},{"name":"bad guy","aliases":[],"rank":88,"value":"3,017,810,580","note":"Billie Eilish"},{"name":"Sweet Child O' Mine","aliases":["Sweet Child of Mine"],"rank":89,"value":"3,003,975,913","note":"Guns N' Roses"},{"name":"7 rings","aliases":["Seven Rings"],"rank":90,"value":"2,995,981,708","note":"Ariana Grande"},{"name":"Kill Bill","aliases":[],"rank":91,"value":"2,968,934,662","note":"SZA"},{"name":"Let Her Go","aliases":[],"rank":92,"value":"2,960,834,941","note":"Passenger"},{"name":"Save Your Tears","aliases":[],"rank":93,"value":"2,935,218,380","note":"The Weeknd"},{"name":"Payphone","aliases":[],"rank":94,"value":"2,915,199,882","note":"Maroon 5"},{"name":"Cold Heart","aliases":[],"rank":95,"value":"2,877,290,010","note":"Elton John"},{"name":"Uptown Funk","aliases":["Uptown Funk!"],"rank":96,"value":"2,876,313,679","note":"Mark Ronson"},{"name":"Lean On","aliases":[],"rank":97,"value":"2,876,124,168","note":"Major Lazer"},{"name":"Africa","aliases":[],"rank":98,"value":"2,863,498,007","note":"TOTO"},{"name":"We Don't Talk Anymore","aliases":[],"rank":99,"value":"2,853,846,717","note":"Charlie Puth"},{"name":"One Kiss","aliases":[],"rank":100,"value":"2,852,599,552","note":"Calvin Harris"},{"name":"Don't Stop Me Now","aliases":[],"rank":101,"value":"2,850,228,572","note":"Queen"},{"name":"Somewhere Only We Know","aliases":[],"rank":102,"value":"2,827,861,974","note":"Keane"},{"name":"Night Changes","aliases":[],"rank":103,"value":"2,822,313,059","note":"One Direction"},{"name":"Everybody Wants To Rule The World","aliases":["Everybody Wants to Rule the World"],"rank":104,"value":"2,811,655,048","note":"Tears For Fears"},{"name":"LA CANCIÓN","aliases":["La Cancion"],"rank":105,"value":"2,810,863,247","note":"J Balvin"},{"name":"Hips Don't Lie","aliases":["Hips Dont Lie"],"rank":106,"value":"2,800,897,846","note":"Shakira"},{"name":"Someone Like You","aliases":[],"rank":107,"value":"2,786,325,679","note":"Adele"},{"name":"We Found Love","aliases":[],"rank":108,"value":"2,784,352,926","note":"Calvin Harris"},{"name":"good 4 u","aliases":[],"rank":109,"value":"2,774,574,380","note":"Olivia Rodrigo"},{"name":"Lose Control","aliases":[],"rank":110,"value":"2,763,434,096","note":"Teddy Swims"},{"name":"Happier","aliases":[],"rank":111,"value":"2,758,152,201","note":"Marshmello"},{"name":"APT.","aliases":[],"rank":112,"value":"2,743,540,984","note":"ROSÉ"},{"name":"Gangsta's Paradise","aliases":["Gangstas Paradise"],"rank":113,"value":"2,741,068,358","note":"Coolio"},{"name":"Lush Life","aliases":[],"rank":114,"value":"2,730,865,030","note":"Zara Larsson"},{"name":"Levitating","aliases":[],"rank":115,"value":"2,730,364,357","note":"Dua Lipa"},{"name":"SICKO MODE","aliases":[],"rank":116,"value":"2,729,723,784","note":"Travis Scott"},{"name":"Attention","aliases":[],"rank":117,"value":"2,720,558,326","note":"Charlie Puth"},{"name":"Me Rehúso","aliases":["Me Rehuso"],"rank":118,"value":"2,720,166,677","note":"Danny Ocean"},{"name":"All I Want for Christmas Is You","aliases":["All I Want for Christmas"],"rank":119,"value":"2,719,085,723","note":"Mariah Carey"},{"name":"The Less I Know The Better","aliases":["Less I Know the Better"],"rank":120,"value":"2,717,629,149","note":"Tame Impala"}]},{"id":"06-highest-market-value","title":"Highest market value ever","description":"Name a footballer. Ranked by the highest market value Transfermarkt has ever given him. Ties share a rank.","source":"Transfermarkt, record market values (transfermarkt.com), 17 December 2026","updated":"17 December 2026","match":"names","unit":"peak market value","items":[{"name":"Lamine Yamal","aliases":[],"rank":1,"value":"€250M","note":"Spanish right winger, Barcelona (2026)"},{"name":"Erling Haaland","aliases":[],"rank":2,"value":"€220M","note":"Norwegian centre-forward, Manchester City (2026)"},{"name":"Jude Bellingham","aliases":[],"rank":3,"value":"€200M","note":"English attacking midfielder, Real Madrid (2026)"},{"name":"Michael Olise","aliases":[],"rank":3,"value":"€200M","note":"French right winger, Bayern Munich (2026)"},{"name":"Vinicius Junior","aliases":["Vini Jr","Vinicius","Vini","Vinícius Júnior"],"rank":3,"value":"€200M","note":"Brazilian left winger, Real Madrid (2024)"},{"name":"Kylian Mbappé","aliases":[],"rank":3,"value":"€200M","note":"French centre-forward, Paris Saint-Germain (2018)"},{"name":"Neymar","aliases":[],"rank":7,"value":"€180M","note":"Brazilian attacking midfielder, Paris Saint-Germain (2018)"},{"name":"Lionel Messi","aliases":[],"rank":7,"value":"€180M","note":"Argentinian right winger, Barcelona (2018)"},{"name":"Raheem Sterling","aliases":[],"rank":9,"value":"€160M","note":"English right winger, Manchester City (2019)"},{"name":"Pedri","aliases":[],"rank":10,"value":"€150M","note":"Spanish central midfielder, Barcelona (2026)"},{"name":"Bukayo Saka","aliases":[],"rank":10,"value":"€150M","note":"English right winger, Arsenal (2024)"},{"name":"Phil Foden","aliases":[],"rank":10,"value":"€150M","note":"English attacking midfielder, Manchester City (2024)"},{"name":"Sadio Mané","aliases":[],"rank":10,"value":"€150M","note":"Senegalese left winger, Liverpool (2019)"},{"name":"Mohamed Salah","aliases":["Mo Salah"],"rank":10,"value":"€150M","note":"Egyptian right winger, Liverpool (2018)"},{"name":"Harry Kane","aliases":[],"rank":10,"value":"€150M","note":"English centre-forward, Tottenham Hotspur (2018)"},{"name":"Antoine Griezmann","aliases":[],"rank":10,"value":"€150M","note":"French second striker, Atlético de Madrid (2018)"},{"name":"Kevin De Bruyne","aliases":["KDB"],"rank":10,"value":"€150M","note":"Belgian attacking midfielder, Manchester City (2018)"},{"name":"Philippe Coutinho","aliases":[],"rank":10,"value":"€150M","note":"Brazilian attacking midfielder, Barcelona (2018)"},{"name":"Eden Hazard","aliases":[],"rank":10,"value":"€150M","note":"Belgian left winger, Chelsea (2018)"},{"name":"João Neves","aliases":[],"rank":20,"value":"€140M","note":"Portuguese central midfielder, Paris Saint-Germain (2026)"},{"name":"Florian Wirtz","aliases":[],"rank":20,"value":"€140M","note":"German attacking midfielder, Bayer Leverkusen (2024)"},{"name":"Jamal Musiala","aliases":["Bambi"],"rank":20,"value":"€140M","note":"German attacking midfielder, Bayern Munich (2024)"},{"name":"Khvicha Kvaratskhelia","aliases":["Kvara"],"rank":20,"value":"€140M","note":"Georgian left winger, Paris Saint-Germain (2026)"},{"name":"Vitinha","aliases":[],"rank":20,"value":"€140M","note":"Portuguese defensive midfielder, Paris Saint-Germain (2026)"},{"name":"Alexander Isak","aliases":[],"rank":20,"value":"€140M","note":"Swedish centre-forward, Liverpool (2025)"},{"name":"Cole Palmer","aliases":[],"rank":26,"value":"€130M","note":"English attacking midfielder, Chelsea (2024)"},{"name":"Jadon Sancho","aliases":[],"rank":26,"value":"€130M","note":"English left winger, Borussia Dortmund (2020)"},{"name":"Federico Valverde","aliases":[],"rank":26,"value":"€130M","note":"Uruguayan central midfielder, Real Madrid (2024)"},{"name":"Rodri","aliases":[],"rank":26,"value":"€130M","note":"Spanish defensive midfielder, Manchester City (2024)"},{"name":"Yan Diomande","aliases":[],"rank":30,"value":"€120M","note":"Ivorian right winger, Real Madrid (2026)"},{"name":"Désiré Doué","aliases":[],"rank":30,"value":"€120M","note":"French right winger, Paris Saint-Germain (2026)"},{"name":"Arda Güler","aliases":[],"rank":30,"value":"€120M","note":"Turkish attacking midfielder, Real Madrid (2026)"},{"name":"Enzo Fernández","aliases":[],"rank":30,"value":"€120M","note":"Argentinian central midfielder, Manchester City (2026)"},{"name":"Fermín López","aliases":[],"rank":30,"value":"€120M","note":"Spanish attacking midfielder, Barcelona (2026)"},{"name":"Julián Álvarez","aliases":[],"rank":30,"value":"€120M","note":"Argentinian centre-forward, Atlético de Madrid (2026)"},{"name":"Elliot Anderson","aliases":[],"rank":30,"value":"€120M","note":"English defensive midfielder, Manchester City (2026)"},{"name":"Morgan Rogers","aliases":[],"rank":30,"value":"€120M","note":"English left winger, Chelsea (2026)"},{"name":"Victor Osimhen","aliases":[],"rank":30,"value":"€120M","note":"Nigerian centre-forward, Napoli (2023)"},{"name":"Declan Rice","aliases":[],"rank":30,"value":"€120M","note":"English central midfielder, Arsenal (2024)"},{"name":"Ousmane Dembélé","aliases":[],"rank":30,"value":"€120M","note":"French centre-forward, Barcelona (2019)"},{"name":"Cristiano Ronaldo","aliases":["CR7"],"rank":30,"value":"€120M","note":"Portuguese centre-forward, Real Madrid (2014)"},{"name":"Moisés Caicedo","aliases":[],"rank":42,"value":"€110M","note":"Ecuadorian defensive midfielder, Chelsea (2025)"},{"name":"Rayan Cherki","aliases":[],"rank":42,"value":"€110M","note":"French attacking midfielder, Manchester City (2026)"},{"name":"Rodrygo","aliases":[],"rank":42,"value":"€110M","note":"Brazilian right winger, Real Madrid (2024)"},{"name":"Lautaro Martínez","aliases":["Lautaro"],"rank":42,"value":"€110M","note":"Argentinian centre-forward, Inter Milan (2023)"},{"name":"Martin Ødegaard","aliases":[],"rank":42,"value":"€110M","note":"Norwegian attacking midfielder, Arsenal (2024)"},{"name":"Trent Alexander-Arnold","aliases":["TAA","Trent"],"rank":42,"value":"€110M","note":"English right-back, Liverpool (2019)"},{"name":"Paulo Dybala","aliases":[],"rank":42,"value":"€110M","note":"Argentinian second striker, Juventus (2018)"},{"name":"Pau Cubarsí","aliases":[],"rank":49,"value":"€100M","note":"Spanish centre-back, Barcelona (2026)"},{"name":"Aleksandar Pavlović","aliases":[],"rank":49,"value":"€100M","note":"German defensive midfielder, Bayern Munich (2026)"},{"name":"Bradley Barcola","aliases":[],"rank":49,"value":"€100M","note":"French left winger, Liverpool (2026)"},{"name":"Eduardo Camavinga","aliases":[],"rank":49,"value":"€100M","note":"French central midfielder, Real Madrid (2024)"},{"name":"João Pedro","aliases":[],"rank":49,"value":"€100M","note":"Brazilian centre-forward, Chelsea (2026)"},{"name":"Alexis Mac Allister","aliases":[],"rank":49,"value":"€100M","note":"Argentinian central midfielder, Liverpool (2025)"},{"name":"William Saliba","aliases":[],"rank":49,"value":"€100M","note":"French centre-back, Arsenal (2026)"},{"name":"João Félix","aliases":[],"rank":49,"value":"€100M","note":"Portuguese second striker, Atlético de Madrid (2019)"},{"name":"Dominik Szoboszlai","aliases":[],"rank":49,"value":"€100M","note":"Hungarian central midfielder, Liverpool (2026)"},{"name":"Aurélien Tchouaméni","aliases":[],"rank":49,"value":"€100M","note":"French defensive midfielder, Real Madrid (2024)"},{"name":"Bernardo Silva","aliases":[],"rank":49,"value":"€100M","note":"Portuguese attacking midfielder, Manchester City (2019)"},{"name":"N'Golo Kanté","aliases":[],"rank":49,"value":"€100M","note":"French defensive midfielder, Chelsea (2018)"},{"name":"Dele Alli","aliases":[],"rank":49,"value":"€100M","note":"English attacking midfielder, Tottenham Hotspur (2018)"},{"name":"Jack Grealish","aliases":[],"rank":49,"value":"€100M","note":"English left winger, Manchester City (2021)"},{"name":"Leroy Sané","aliases":[],"rank":49,"value":"€100M","note":"German right winger, Manchester City (2018)"},{"name":"Virgil van Dijk","aliases":["VVD"],"rank":49,"value":"€100M","note":"Dutch centre-back, Liverpool (2019)"},{"name":"Paul Pogba","aliases":[],"rank":49,"value":"€100M","note":"French central midfielder, Manchester United (2019)"},{"name":"Jan Oblak","aliases":[],"rank":49,"value":"€100M","note":"Slovenian goalkeeper, Atlético de Madrid (2019)"},{"name":"Romelu Lukaku","aliases":[],"rank":49,"value":"€100M","note":"Belgian centre-forward, Manchester United (2018)"},{"name":"Christian Eriksen","aliases":[],"rank":49,"value":"€100M","note":"Danish attacking midfielder, Tottenham Hotspur (2019)"},{"name":"Mauro Icardi","aliases":[],"rank":49,"value":"€100M","note":"Argentinian centre-forward, Inter Milan (2018)"},{"name":"Ayyoub Bouaddi","aliases":[],"rank":70,"value":"€90M","note":"Moroccan defensive midfielder, Manchester City (2026)"},{"name":"Hugo Ekitiké","aliases":[],"rank":70,"value":"€90M","note":"French centre-forward, Liverpool (2026)"},{"name":"Gavi","aliases":[],"rank":70,"value":"€90M","note":"Spanish central midfielder, Barcelona (2022)"},{"name":"Ryan Gravenberch","aliases":[],"rank":70,"value":"€90M","note":"Dutch defensive midfielder, Liverpool (2025)"},{"name":"Raphinha","aliases":[],"rank":70,"value":"€90M","note":"Brazilian centre-forward, Barcelona (2025)"},{"name":"Sandro Tonali","aliases":[],"rank":70,"value":"€90M","note":"Italian defensive midfielder, Tottenham Hotspur (2026)"},{"name":"Rafael Leão","aliases":["Rafa Leão"],"rank":70,"value":"€90M","note":"Portuguese left winger, AC Milan (2023)"},{"name":"Frenkie de Jong","aliases":[],"rank":70,"value":"€90M","note":"Dutch central midfielder, Barcelona (2019)"},{"name":"Kai Havertz","aliases":[],"rank":70,"value":"€90M","note":"German centre-forward, Bayer Leverkusen (2019)"},{"name":"Marco Asensio","aliases":[],"rank":70,"value":"€90M","note":"Spanish attacking midfielder, Real Madrid (2018)"},{"name":"Sergej Milinković-Savić","aliases":[],"rank":70,"value":"€90M","note":"Serbian central midfielder, SS Lazio (2018)"},{"name":"Bruno Fernandes","aliases":[],"rank":70,"value":"€90M","note":"Portuguese attacking midfielder, Manchester United (2020)"},{"name":"Joshua Kimmich","aliases":[],"rank":70,"value":"€90M","note":"German defensive midfielder, Bayern Munich (2021)"},{"name":"Serge Gnabry","aliases":[],"rank":70,"value":"€90M","note":"German second striker, Bayern Munich (2020)"},{"name":"Saúl Ñíguez","aliases":[],"rank":70,"value":"€90M","note":"Spanish central midfielder, Atlético de Madrid (2018)"},{"name":"Roberto Firmino","aliases":[],"rank":70,"value":"€90M","note":"Brazilian attacking midfielder, Liverpool (2019)"},{"name":"Alisson","aliases":[],"rank":70,"value":"€90M","note":"Brazilian goalkeeper, Liverpool (2019)"},{"name":"Heung-min Son","aliases":["Son Heung-min","Sonny"],"rank":70,"value":"€90M","note":"South Korean left winger, Tottenham Hotspur (2020)"},{"name":"Isco","aliases":[],"rank":70,"value":"€90M","note":"Spanish attacking midfielder, Real Madrid (2018)"},{"name":"Marc-André ter Stegen","aliases":[],"rank":70,"value":"€90M","note":"German goalkeeper, Barcelona (2019)"},{"name":"Luis Suárez","aliases":[],"rank":70,"value":"€90M","note":"Uruguayan centre-forward, Barcelona (2015)"},{"name":"Gareth Bale","aliases":[],"rank":70,"value":"€90M","note":"Welsh right winger, Real Madrid (2016)"},{"name":"Robert Lewandowski","aliases":["Lewy"],"rank":70,"value":"€90M","note":"Polish centre-forward, Bayern Munich (2018)"},{"name":"Gabriel Martinelli","aliases":[],"rank":93,"value":"€85M","note":"Brazilian left winger, Arsenal (2023)"},{"name":"Bruno Guimarães","aliases":[],"rank":93,"value":"€85M","note":"Brazilian central midfielder, Newcastle United (2023)"},{"name":"Luis Díaz","aliases":[],"rank":93,"value":"€85M","note":"Colombian left winger, Liverpool (2024)"},{"name":"Dušan Vlahović","aliases":[],"rank":93,"value":"€85M","note":"Serbian centre-forward, Juventus (2022)"},{"name":"Marcus Rashford","aliases":[],"rank":93,"value":"€85M","note":"English left winger, Manchester United (2021)"},{"name":"Estêvão","aliases":[],"rank":98,"value":"€80M","note":"Brazilian right winger, Chelsea (2025)"},{"name":"Nico Paz","aliases":[],"rank":98,"value":"€80M","note":"Argentinian attacking midfielder, Como 1907 (2026)"},{"name":"Warren Zaïre-Emery","aliases":[],"rank":98,"value":"€80M","note":"French central midfielder, Paris Saint-Germain (2026)"},{"name":"Willian Pacho","aliases":[],"rank":98,"value":"€80M","note":"Ecuadorian centre-back, Paris Saint-Germain (2026)"},{"name":"Nuno Mendes","aliases":[],"rank":98,"value":"€80M","note":"Portuguese left-back, Paris Saint-Germain (2026)"},{"name":"Antoine Semenyo","aliases":[],"rank":98,"value":"€80M","note":"Ghanaian right winger, Manchester City (2026)"},{"name":"Xavi Simons","aliases":[],"rank":98,"value":"€80M","note":"Dutch attacking midfielder, RB Leipzig (2024)"},{"name":"Anthony Gordon","aliases":[],"rank":98,"value":"€80M","note":"English left winger, Barcelona (2026)"},{"name":"Randal Kolo Muani","aliases":[],"rank":98,"value":"€80M","note":"French centre-forward, Eintracht Frankfurt (2023)"},{"name":"Josko Gvardiol","aliases":[],"rank":98,"value":"€80M","note":"Croatian left-back, Manchester City (2023)"},{"name":"Ansu Fati","aliases":[],"rank":98,"value":"€80M","note":"Spanish left winger, Barcelona (2020)"},{"name":"Morgan Gibbs-White","aliases":[],"rank":98,"value":"€80M","note":"English attacking midfielder, Nottingham Forest (2026)"},{"name":"Alphonso Davies","aliases":[],"rank":98,"value":"€80M","note":"Canadian left-back, Bayern Munich (2020)"},{"name":"Martín Zubimendi","aliases":[],"rank":98,"value":"€80M","note":"Spanish defensive midfielder, Arsenal (2026)"},{"name":"Bryan Mbeumo","aliases":[],"rank":98,"value":"€80M","note":"Cameroonian right winger, Manchester United (2026)"},{"name":"Achraf Hakimi","aliases":[],"rank":98,"value":"€80M","note":"Moroccan right-back, Paris Saint-Germain (2025)"},{"name":"Gabriel Jesus","aliases":[],"rank":98,"value":"€80M","note":"Brazilian centre-forward, Manchester City (2018)"},{"name":"Christopher Nkunku","aliases":[],"rank":98,"value":"€80M","note":"French centre-forward, RB Leipzig (2022)"},{"name":"Alessandro Bastoni","aliases":[],"rank":98,"value":"€80M","note":"Italian centre-back, Inter Milan (2025)"},{"name":"Marcos Llorente","aliases":[],"rank":98,"value":"€80M","note":"Spanish right-back, Atlético de Madrid (2021)"},{"name":"Rúben Dias","aliases":[],"rank":98,"value":"€80M","note":"Portuguese centre-back, Manchester City (2023)"},{"name":"Nicolò Barella","aliases":[],"rank":98,"value":"€80M","note":"Italian central midfielder, Inter Milan (2024)"},{"name":"Andrew Robertson","aliases":[],"rank":98,"value":"€80M","note":"Scottish left-back, Liverpool (2019)"},{"name":"Timo Werner","aliases":[],"rank":98,"value":"€80M","note":"German centre-forward, RB Leipzig (2020)"},{"name":"Raphaël Varane","aliases":[],"rank":98,"value":"€80M","note":"French centre-back, Real Madrid (2018)"},{"name":"James Rodríguez","aliases":[],"rank":98,"value":"€80M","note":"Colombian attacking midfielder, Real Madrid (2015)"},{"name":"Sergio Busquets","aliases":[],"rank":98,"value":"€80M","note":"Spanish defensive midfielder, Barcelona (2018)"},{"name":"Toni Kroos","aliases":[],"rank":98,"value":"€80M","note":"German central midfielder, Real Madrid (2018)"},{"name":"Sergio Agüero","aliases":[],"rank":98,"value":"€80M","note":"Argentinian centre-forward, Manchester City (2018)"},{"name":"Casemiro","aliases":[],"rank":98,"value":"€80M","note":"Brazilian defensive midfielder, Real Madrid (2020)"},{"name":"Ronaldinho","aliases":[],"rank":98,"value":"€80M","note":"Brazilian attacking midfielder, Barcelona (2007)"},{"name":"Kenan Yıldız","aliases":[],"rank":129,"value":"€75M","note":"Turkish left winger, Juventus (2025)"},{"name":"Kobbie Mainoo","aliases":[],"rank":129,"value":"€75M","note":"English central midfielder, Manchester United (2026)"},{"name":"Adam Wharton","aliases":[],"rank":129,"value":"€75M","note":"English defensive midfielder, Crystal Palace (2026)"},{"name":"Benjamin Šeško","aliases":[],"rank":129,"value":"€75M","note":"Slovenian centre-forward, Manchester United (2026)"},{"name":"Antony","aliases":[],"rank":129,"value":"€75M","note":"Brazilian right winger, Manchester United (2022)"},{"name":"Matheus Cunha","aliases":[],"rank":129,"value":"€75M","note":"Brazilian left winger, Manchester United (2026)"},{"name":"Jérémy Doku","aliases":[],"rank":129,"value":"€75M","note":"Belgian left winger, Manchester City (2026)"},{"name":"Omar Marmoush","aliases":[],"rank":129,"value":"€75M","note":"Egyptian centre-forward, Manchester City (2025)"},{"name":"Gabriel","aliases":[],"rank":129,"value":"€75M","note":"Brazilian centre-back, Arsenal (2024)"},{"name":"Cody Gakpo","aliases":[],"rank":129,"value":"€75M","note":"Dutch left winger, Liverpool (2026)"},{"name":"Marc Guéhi","aliases":[],"rank":129,"value":"€75M","note":"English centre-back, Manchester City (2026)"},{"name":"Mason Mount","aliases":[],"rank":129,"value":"€75M","note":"English attacking midfielder, Chelsea (2021)"},{"name":"Dayot Upamecano","aliases":[],"rank":129,"value":"€75M","note":"French centre-back, Bayern Munich (2026)"},{"name":"Nicolas Pépé","aliases":[],"rank":129,"value":"€75M","note":"Ivorian right winger, Arsenal (2019)"},{"name":"Matthijs de Ligt","aliases":[],"rank":129,"value":"€75M","note":"Dutch centre-back, Ajax Amsterdam (2019)"},{"name":"Viktor Gyökeres","aliases":[],"rank":129,"value":"€75M","note":"Swedish centre-forward, Sporting CP (2024)"},{"name":"Marcus Thuram","aliases":[],"rank":129,"value":"€75M","note":"French centre-forward, Inter Milan (2024)"},{"name":"Marquinhos","aliases":[],"rank":129,"value":"€75M","note":"Brazilian centre-back, Paris Saint-Germain (2021)"},{"name":"Aymeric Laporte","aliases":[],"rank":129,"value":"€75M","note":"Spanish centre-back, Manchester City (2019)"},{"name":"Lorenzo Insigne","aliases":[],"rank":129,"value":"€75M","note":"Italian left winger, Napoli (2018)"},{"name":"Thibaut Courtois","aliases":[],"rank":129,"value":"€75M","note":"Belgian goalkeeper, Real Madrid (2020)"},{"name":"Marco Verratti","aliases":[],"rank":129,"value":"€75M","note":"Italian central midfielder, Paris Saint-Germain (2019)"}]}];
+</script>
+<script>
+/* Top 100: a party quiz on one screen. The host types each team's answer; the TV shows everything. */
+(function () {
+  'use strict';
+
+  const BOARD = 100;
+  const STORE = 'top100.game.v1';
+  const SOUND_STORE = 'top100.sound';
+  const COLORS = ['#d62839', '#1e8f50', '#2f6fdf', '#b37400', '#7b4fd6', '#d9620f', '#0f8481', '#c7337f'];
+  const CATEGORIES = Array.isArray(window.CATEGORIES) ? window.CATEGORIES : [];
+  const CAT = {};
+  CATEGORIES.forEach(c => {
+    CAT[c.id] = c;
+    c.items.forEach((it, i) => {
+      if (it.rank == null) it.rank = i + 1;
+      if (it.value == null) it.value = it.info || '';
+      if (it.note == null) it.note = '';
+    });
+    // A tie at #100 puts more than 100 answers inside the top 100; the board grows to fit them.
+    c.size = c.items.filter(it => it.rank <= BOARD).length;
+  });
+
+  const $app = document.getElementById('app');
+  const $layer = document.getElementById('layer');
+  const $toast = document.getElementById('toast');
+  const $confetti = document.getElementById('confetti');
+
+  const storageOk = (() => {
+    try { localStorage.setItem('top100.check', '1'); localStorage.removeItem('top100.check'); return true; }
+    catch (e) { return false; }
+  })();
+
+  let S = load() || fresh();
+  let soundOn = readSound();
+  let busy = false;           // a reveal is on screen
+  let layerKind = null;       // what the overlay shows: 'reveal', 'modal' or null
+  let layerKeys = null;       // key handler while the overlay is open
+  let layerClick = null;      // click handler for the reveal
+  let layerOpenedAt = 0;
+  let pendingTyped = '';      // answer waiting for "which one do they mean?"
+  let pendingConfirm = null;  // action waiting for a yes in the confirm dialog
+  let lastHit = null;         // board cell to pulse after a reveal
+
+  // ---------- state ----------
+
+  function fresh() {
+    return {
+      v: 1, title: 'Julebord', phase: 'setup', prev: null, teams: [], nextId: 1,
+      settings: { answers: 3, jokers: true }, rounds: [], adjust: [], draft: null,
+    };
+  }
+
+  function load() {
+    if (!storageOk) return null;
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE));
+      if (!s || s.v !== 1 || !Array.isArray(s.teams) || !Array.isArray(s.rounds)) return null;
+      s.rounds = s.rounds.filter(r => CAT[r.cat]);
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function save() {
+    if (!storageOk) return;
+    try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* storage full: keep playing */ }
+  }
+
+  function readSound() {
+    try { return localStorage.getItem(SOUND_STORE) !== '0'; } catch (e) { return true; }
+  }
+
+  const round = () => S.rounds[S.rounds.length - 1] || null;
+  const team = id => S.teams.find(t => t.id === id);
+  const teamName = id => (team(id) || { name: 'Removed team' }).name;
+  const teamColor = id => (team(id) || { color: '#555' }).color;
+  const itemOf = (r, t) => (t.item == null ? null : CAT[r.cat].items[t.item]);
+  const isHit = (r, t) => { const it = itemOf(r, t); return !!it && it.rank <= BOARD; };
+  const mult = (r, id) => (r.double ? 2 : 1) * (r.jokers.indexOf(id) >= 0 ? 2 : 1);
+  const turnPoints = (r, t) => (isHit(r, t) ? itemOf(r, t).rank * mult(r, t.team) : 0);
+  const jokerUsed = id => S.rounds.some(r => r.jokers.indexOf(id) >= 0);
+  const totalTurns = r => r.answers * S.teams.length;
+
+  function roundPoints(r, id) {
+    let sum = 0;
+    r.turns.forEach(t => { if (t.team === id) sum += turnPoints(r, t); });
+    return sum;
+  }
+
+  function score(id) {
+    let sum = 0;
+    S.rounds.forEach(r => { sum += roundPoints(r, id); });
+    S.adjust.forEach(a => { if (a.team === id) sum += a.points; });
+    return sum;
+  }
+
+  function standings() {
+    return S.teams.map(t => ({ t, score: score(t.id) })).sort((a, b) => b.score - a.score);
+  }
+
+  // Teams answer in list order; each round the first team moves one place along.
+  function playOrder(r) {
+    const ids = S.teams.map(t => t.id);
+    if (!ids.length) return [];
+    const k = r.start % ids.length;
+    return ids.slice(k).concat(ids.slice(0, k));
+  }
+
+  function currentTeam(r) {
+    const order = playOrder(r);
+    return order.length ? order[r.turns.length % order.length] : null;
+  }
+
+  function home() {
+    const r = round();
+    if (!S.teams.length) return 'setup';
+    return r && !r.done ? 'round' : 'picker';
+  }
+
+  // ---------- matching what the host types against a list ----------
+
+  function norm(s) {
+    return String(s).toLowerCase()
+      .replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/œ/g, 'oe').replace(/ß/g, 'ss')
+      .replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ı/g, 'i')
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/&/g, ' and ')
+      .replace(/['’‘`´.]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+      .replace(/^the /, '');
+  }
+
+  const indexes = {};
+  function indexFor(cat) {
+    if (indexes[cat.id]) return indexes[cat.id];
+    const full = new Map();   // whole names and aliases
+    const tail = new Map();   // trailing words of names: "de bruyne", "bruyne"
+    const words = [];         // every word of every name, per item
+    const add = (map, key, i) => {
+      if (!key) return;
+      // Also without spaces, so "debruyne" and "vandijk" count as written.
+      [key, key.replace(/ /g, '')].forEach(k => {
+        if (!map.has(k)) map.set(k, new Set());
+        map.get(k).add(i);
+      });
+    };
+    cat.items.forEach((item, i) => {
+      const w = new Set();
+      [item.name].concat(item.aliases || []).forEach(n => {
+        const k = norm(n);
+        add(full, k, i);
+        k.split(' ').forEach(x => { if (x) w.add(x); });
+      });
+      words[i] = w;
+      if (cat.match !== 'exact') {
+        const parts = norm(item.name).split(' ');
+        for (let j = 1; j < parts.length; j++) {
+          const k = parts.slice(j).join(' ');
+          if (k.length >= 3) add(tail, k, i);
+        }
+      }
+    });
+    return (indexes[cat.id] = { full, tail, words });
+  }
+
+  // What the typed text could mean. items: candidate indexes (several = ambiguous);
+  // confirm: ask the host even for one candidate, e.g. a first name on its own ("Harry").
+  function lookup(cat, text) {
+    const q = norm(text);
+    if (!q) return { items: [], confirm: false };
+    const ix = indexFor(cat);
+    if (ix.full.has(q)) return { items: Array.from(ix.full.get(q)), confirm: false };
+    if (cat.match !== 'exact') {
+      // Surnames ("cole") plus names containing every typed word ("kevin bruyne", "harry").
+      const qw = q.split(' ');
+      const tail = ix.tail.get(q);
+      const items = tail ? Array.from(tail) : [];
+      ix.words.forEach((w, i) => {
+        if (items.indexOf(i) < 0 && qw.every(x => w.has(x))) items.push(i);
+      });
+      if (items.length) return { items, confirm: items.length === 1 && !tail && qw.length === 1 };
+    }
+    // Typos. Whole names: one wrong letter from 5 letters, two from 9.
+    // Surnames alone need more letters (6 and 10), so "Harry" never turns into "Barry".
+    // The host always confirms a typo match: real names can be one letter apart (Hernández, Fernández).
+    let best = 3;
+    let found = [];
+    const scan = (map, one, two) => map.forEach((set, key) => {
+      const allowed = key.length >= two ? 2 : key.length >= one ? 1 : 0;
+      if (!allowed) return;
+      const d = distance(q, key, allowed);
+      if (d > allowed || d > best) return;
+      if (d < best) { best = d; found = []; }
+      set.forEach(i => { if (found.indexOf(i) < 0) found.push(i); });
+    });
+    scan(ix.full, 5, 9);
+    scan(ix.tail, 6, 10);
+    return { items: found, confirm: found.length > 0, typo: found.length > 0 };
+  }
+
+  // Edit distance with swapped letters counted as one edit; gives up once it exceeds max.
+  function distance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev2 = null;
+    let prev = [];
+    for (let j = 0; j <= b.length; j++) prev.push(j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      let rowMin = i;
+      for (let j = 1; j <= b.length; j++) {
+        let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+        cur.push(v);
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > max) return max + 1;
+      prev2 = prev;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  // ---------- sound (generated, so the file works offline) ----------
+
+  let audioCtx = null;
+  function audio() {
+    if (!soundOn) return null;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function tone(freq, start, dur, type, vol) {
+    const a = audio();
+    if (!a) return;
+    const t0 = a.currentTime + start;
+    const osc = a.createOscillator();
+    const gain = a.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(a.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+  }
+
+  const sfx = {
+    tick(n) { tone(220 * Math.pow(2, n / 36), 0, 0.05, 'square', 0.03); },
+    hit(rank) {
+      const notes = rank >= 90 ? [523, 659, 784, 1047, 1319] : [523, 659, 784];
+      notes.forEach((f, i) => tone(f, i * 0.09, 0.4, 'triangle', 0.22));
+      if (rank === BOARD) [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 0.55 + i * 0.13, 0.6, 'triangle', 0.18));
+    },
+    bust() {
+      tone(196, 0, 0.32, 'sawtooth', 0.14);
+      tone(147, 0.3, 0.65, 'sawtooth', 0.14);
+    },
+    nope() {
+      tone(330, 0, 0.12, 'square', 0.05);
+      tone(262, 0.12, 0.2, 'square', 0.05);
+    },
+  };
+
+  // ---------- helpers ----------
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  // Shrink long names so they fit beside their number on the board.
+  function sizeClass(name, value) {
+    const len = name.length + (value ? value.length + 1 : 0);
+    return len > 25 ? 'xxl' : len > 21 ? 'xl' : len > 17 ? 'l' : '';
+  }
+
+  // sizeClass guesses from the name's length; screens differ, so measure each name and shrink any that
+  // doesn't fit its cell. Widths are read exactly: the browser cuts a name with "..." for a fraction of a pixel.
+  function fitNames() {
+    const names = Array.from(document.querySelectorAll('.cell .nm'));
+    if (!names.length) return;
+    names.forEach(el => { el.style.fontSize = ''; });
+    const base = names.map(el => parseFloat(getComputedStyle(el).fontSize));
+    const room = names.map(el => el.getBoundingClientRect().width);
+    document.body.classList.add('measuring');                // each name at its natural one-line width
+    const need = names.map(el => el.getBoundingClientRect().width);
+    document.body.classList.remove('measuring');
+    names.forEach((el, i) => {
+      if (el.classList.contains('xxl') || need[i] <= room[i] + 0.1) return;
+      el.style.fontSize = `${(base[i] * Math.max(0.6, (room[i] / need[i]) * 0.98)).toFixed(2)}px`;
+    });
+    // The longest names wrap onto two lines instead: shrink any that would need a third, and any name
+    // taller than its cell (a big tie makes more rows, so shorter cells). + 2: rounding, not a line.
+    names.forEach((el, i) => {
+      const start = parseFloat(el.style.fontSize) || base[i];
+      const tooBig = () => (el.classList.contains('xxl') && el.scrollHeight > el.clientHeight + 2)
+        || el.getBoundingClientRect().height > el.parentElement.clientHeight + 0.5;
+      for (let k = 0.94; k > 0.5 && tooBig(); k -= 0.06) el.style.fontSize = `${(start * k).toFixed(2)}px`;
+    });
+  }
+
+  // Big plain numbers get a short form on the board: 5,723,363,628 -> 5.72B. Anything else is shown as written.
+  function compact(value) {
+    const v = String(value || '');
+    const money = v.match(/^([$€£]?)(\d+)\.\d+([kMB])$/);   // $102.5M -> $103M
+    if (money && Number(money[2]) >= 10) return money[1] + Math.round(parseFloat(v.slice(money[1].length))) + money[3];
+    if (!/^\d{1,3}(,\d{3})+$|^\d{5,}$/.test(v)) return v;
+    const n = Number(v.replace(/,/g, ''));
+    const fmt = (x, d) => String(Number(x.toFixed(d)));
+    if (n >= 1e9) return fmt(n / 1e9, 2) + 'B';
+    if (n >= 1e6) return fmt(n / 1e6, n >= 1e8 ? 0 : 1) + 'M';
+    return fmt(n / 1e3, n >= 1e5 ? 0 : 1) + 'k';
+  }
+
+  // "260 goals · England": the item's number and note, for the reveal.
+  function statLine(cat, item) {
+    if (!item || (!item.value && !item.note)) return '';
+    const value = item.value ? `<b>${esc(item.value)}</b>${cat.unit ? ' ' + esc(cat.unit) : ''}` : '';
+    return `<span class="info">${value}${value && item.note ? ' · ' : ''}${esc(item.note)}</span>`;
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    $toast.textContent = msg;
+    $toast.className = 'toast';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $toast.className = 'toast hidden'; }, 3500);
+  }
+
+  function focusAnswer(select) {
+    const input = document.getElementById('answer');
+    if (!input) return;
+    input.focus();
+    if (select) input.select();
+  }
+
+  function go(phase) {
+    S.phase = phase;
+    save();
+    render();
+  }
+
+  function commit() {
+    save();
+    render();
+  }
+
+  function openLayer(kind, html, onKey, onClick) {
+    layerKind = kind;
+    layerKeys = onKey || null;
+    layerClick = onClick || null;
+    layerOpenedAt = Date.now();
+    $layer.innerHTML = html;
+    $layer.className = 'layer';
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+
+  function closeLayer() {
+    layerKind = null;
+    layerKeys = null;
+    layerClick = null;
+    $layer.className = 'layer hidden';
+    $layer.innerHTML = '';
+  }
+
+  function confirmThen(title, text, yes, fn) {
+    pendingConfirm = fn;
+    openLayer('modal', `
+      <div class="modal">
+        <h2>${esc(title)}</h2>
+        <p>${esc(text)}</p>
+        <div class="row">
+          <button class="btn ghost" data-act="close-layer">Cancel</button>
+          <button class="btn danger" data-act="confirm-yes">${esc(yes)}</button>
+        </div>
+      </div>`, e => { if (e.key === 'Escape') { closeLayer(); focusAnswer(); } });
+  }
+
+  function toggleFullscreen() {
+    const d = document;
+    const el = d.documentElement;
+    try {
+      const p = d.fullscreenElement || d.webkitFullscreenElement
+        ? (d.exitFullscreen || d.webkitExitFullscreen).call(d)
+        : (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      if (p && p.catch) p.catch(() => toast('Use the browser menu or F11 for full screen'));
+    } catch (e) {
+      toast('Use the browser menu or F11 for full screen');
+    }
+  }
+
+  // ---------- answering ----------
+
+  function submit(text) {
+    const r = round();
+    if (!r || r.done || busy || layerKind) return;
+    const typed = text.trim();
+    if (!typed) return;
+    const found = lookup(CAT[r.cat], typed);
+    if (found.items.length > 1 || found.confirm) showChoice(r, typed, found.items, found.typo);
+    else commitAnswer(typed, found.items.length ? found.items[0] : null);
+  }
+
+  function commitAnswer(typed, item) {
+    const r = round();
+    const cat = CAT[r.cat];
+    const q = norm(typed);
+    const dupe = item != null
+      ? r.turns.find(t => t.item === item)
+      : r.turns.find(t => t.item == null && !t.skipped && norm(t.input) === q);
+    if (dupe) {
+      sfx.nope();
+      const what = item != null ? cat.items[item].name : `"${typed}"`;
+      toast(`${what} was already said by ${teamName(dupe.team)}. Try another answer.`);
+      focusAnswer(true);
+      return;
+    }
+    const turn = { team: currentTeam(r), input: typed, item };
+    r.turns.push(turn);
+    if (r.turns.length >= totalTurns(r)) r.done = true;
+    save();
+    reveal(r, turn);
+  }
+
+  function pass() {
+    const r = round();
+    if (!r || r.done || busy) return;
+    r.turns.push({ team: currentTeam(r), input: '', item: null, skipped: true });
+    if (r.turns.length >= totalTurns(r)) r.done = true;
+    commit();
+  }
+
+  function undo() {
+    const r = round();
+    if (busy || !r || S.phase !== 'round') return;
+    if (!r.turns.length) { toast('Nothing to undo in this round'); return; }
+    const t = r.turns.pop();
+    r.done = false;
+    commit();
+    toast(`Undid ${teamName(t.team)}'s ${t.skipped ? 'pass' : `answer "${t.input}"`}`);
+  }
+
+  function reveal(r, t) {
+    const cat = CAT[r.cat];
+    const item = itemOf(r, t);
+    const rank = item ? item.rank : null;
+    const hit = rank != null && rank <= BOARD;
+    const m = mult(r, t.team);
+    const target = hit ? rank : BOARD + 1;
+    let n = 0;
+    let timer = null;
+    let finished = false;
+
+    busy = true;
+    openLayer('reveal', `
+      <div class="reveal" style="--team:${teamColor(t.team)}">
+        <div class="pill">${esc(teamName(t.team))}</div>
+        <div class="answer">${esc(t.input)}</div>
+        <div class="count" id="rv-count">?</div>
+        <div class="result" id="rv-result"></div>
+        <div class="hint" id="rv-hint">Enter skips ahead</div>
+      </div>`,
+      e => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
+          e.preventDefault();
+          if (finished) close(); else finish();
+        }
+      },
+      () => { if (finished) close(); else finish(); });
+
+    const $count = document.getElementById('rv-count');
+    const $result = document.getElementById('rv-result');
+    const $hint = document.getElementById('rv-hint');
+
+    // Same speed whatever the answer, slowing down near 100, so the pace gives nothing away.
+    const delay = k => (k <= 85 ? 32 : 32 + (k - 85) * 8);
+
+    function step() {
+      n += 1;
+      $count.textContent = n;
+      $count.className = 'count' + (n > BOARD ? ' over' : n > 80 ? ' hot' : '');
+      sfx.tick(n);
+      if (n >= target) finish();
+      else timer = setTimeout(step, delay(n + 1));
+    }
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      const info = statLine(cat, item);
+      if (hit) {
+        $count.textContent = rank;
+        $count.className = 'count win';
+        $result.innerHTML = `${esc(item.name)} <span class="pts">+${rank * m}</span>` +
+          (m > 1 ? ` <span class="mult">×${m}</span>` : '') + info;
+        sfx.hit(rank);
+        if (rank >= 90) confetti(rank === BOARD ? 280 : 150);
+      } else {
+        $count.textContent = rank != null ? rank : '✗';
+        $count.className = 'count bust';
+        $result.innerHTML = item
+          ? `${esc(item.name)} is #${rank}: outside the top 100, 0 points${info}`
+          : 'Not in the top 100: 0 points';
+        sfx.bust();
+      }
+      $hint.textContent = 'Press Enter to continue';
+    }
+
+    function close() {
+      busy = false;
+      closeLayer();
+      lastHit = hit ? t.item : null;
+      render();
+    }
+
+    timer = setTimeout(step, 800);
+  }
+
+  function showChoice(r, typed, items, typo) {
+    const cat = CAT[r.cat];
+    pendingTyped = typed;
+    openLayer('modal', `
+      <div class="modal">
+        <h2>${items.length > 1 ? 'Which one do they mean?' : 'Do they mean this one?'}</h2>
+        <p class="muted">"${esc(typed)}" ${typo ? `isn't on the list as written, but ${items.length > 1 ? 'these are' : 'this is'} close`
+          : items.length > 1 ? 'matches more than one answer' : 'is only part of a name'}.</p>
+        <div class="choices">
+          ${items.map((i, k) => `<button class="btn ghost" data-act="choose" data-item="${i}">${
+            k < 9 ? `<span class="key">${k + 1}</span>` : ''}${esc(cat.items[i].name)}</button>`).join('')}
+          <button class="btn ghost" data-act="choose" data-item="none"><span class="key">0</span>Someone else (0 points)</button>
+        </div>
+        <div class="row"><button class="btn" data-act="close-layer">Back to typing</button></div>
+      </div>`,
+      e => {
+        if (e.key === 'Escape') { closeLayer(); focusAnswer(true); return; }
+        if (!/^[0-9]$/.test(e.key)) return;
+        const k = Number(e.key);
+        if (k === 0) choose('none');
+        else if (k <= items.length && k <= 9) choose(items[k - 1]);
+      });
+  }
+
+  function choose(item) {
+    const typed = pendingTyped;
+    closeLayer();
+    commitAnswer(typed, item === 'none' ? null : Number(item));
+  }
+
+  function showAdjust(id) {
+    openLayer('modal', `
+      <form class="modal" data-form="adjust" data-team="${id}">
+        <h2>Adjust ${esc(teamName(id))}</h2>
+        <p class="muted">Points to add. Use a minus sign to take points away.</p>
+        <input class="field" name="points" type="number" step="1" placeholder="e.g. 25 or -10" required>
+        <div class="row">
+          <button class="btn ghost" type="button" data-act="close-layer">Cancel</button>
+          <button class="btn" type="submit">Apply</button>
+        </div>
+      </form>`, e => { if (e.key === 'Escape') { closeLayer(); focusAnswer(); } });
+    $layer.querySelector('input').focus();
+  }
+
+  // ---------- confetti ----------
+
+  let parts = [];
+  let confettiRunning = false;
+  function confetti(count) {
+    const w = ($confetti.width = window.innerWidth);
+    const h = ($confetti.height = window.innerHeight);
+    const colors = ['#ffcc4d', '#ff4d5e', '#3ddc84', '#4da3ff', '#ffffff', '#c77dff'];
+    for (let i = 0; i < count; i++) {
+      parts.push({
+        x: w / 2 + (Math.random() - 0.5) * w * 0.4, y: h * 0.4,
+        vx: (Math.random() - 0.5) * 20, vy: -Math.random() * 17 - 6,
+        size: Math.random() * 6 + 4, color: colors[i % colors.length],
+        angle: Math.random() * 6, spin: (Math.random() - 0.5) * 0.3, age: 0,
+      });
+    }
+    if (!confettiRunning) {
+      confettiRunning = true;
+      requestAnimationFrame(confettiFrame);
+    }
+  }
+
+  function confettiFrame() {
+    const g = $confetti.getContext('2d');
+    g.clearRect(0, 0, $confetti.width, $confetti.height);
+    parts = parts.filter(p => p.y < $confetti.height + 40 && p.age < 400);
+    parts.forEach(p => {
+      p.age += 1;
+      p.vy += 0.35;
+      p.vx *= 0.99;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.angle += p.spin;
+      g.save();
+      g.translate(p.x, p.y);
+      g.rotate(p.angle);
+      g.fillStyle = p.color;
+      g.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
+      g.restore();
+    });
+    if (parts.length) requestAnimationFrame(confettiFrame);
+    else { confettiRunning = false; g.clearRect(0, 0, $confetti.width, $confetti.height); }
+  }
+
+  // ---------- screens ----------
+
+  function corner() {
+    const inGame = S.teams.length > 0;
+    return `<div class="corner">
+      ${inGame && S.phase !== 'scores' ? '<button class="icon" data-act="menu-scores">Scores</button>' : ''}
+      ${S.phase !== 'setup' ? '<button class="icon" data-act="menu-teams">Teams</button>' : ''}
+      <button class="icon" data-act="sound">${soundOn ? 'Sound on' : 'Sound off'}</button>
+      <button class="icon" data-act="fullscreen">Full screen</button>
+    </div>`;
+  }
+
+  function miniStandings() {
+    if (!S.rounds.length) return '';
+    return `<div class="mini">${standings().map(x =>
+      `<span class="chip static" style="--team:${x.t.color}">${esc(x.t.name)} <b>${x.score}</b></span>`).join('')}</div>`;
+  }
+
+  const screens = {};
+  const after = {};
+
+  screens.setup = () => {
+    const inGame = S.rounds.length > 0;
+    const a = S.settings.answers;
+    return `
+    <div class="page setup">
+      ${corner()}
+      <div class="brand">
+        <div class="logo">TOP <span>100</span></div>
+        <input class="event-title" data-field="title" value="${esc(S.title)}" maxlength="40" placeholder="Event name">
+      </div>
+      <div class="cols">
+        <section class="card">
+          <h2>Teams</h2>
+          <form class="add-team" data-form="add-team">
+            <input class="field" name="name" placeholder="Team name" maxlength="24" autocomplete="off">
+            <button class="btn" type="submit">Add team</button>
+          </form>
+          <ul class="team-list">
+            ${S.teams.map(t => `
+              <li style="--team:${t.color}">
+                <button class="swatch" data-act="color" data-team="${t.id}" title="Change colour"></button>
+                <input class="field" data-field="team-name" data-team="${t.id}" value="${esc(t.name)}" maxlength="24">
+                ${inGame ? `<span class="muted">${score(t.id)} pts</span>` : ''}
+                <button class="icon" data-act="remove-team" data-team="${t.id}" title="Remove team">✕</button>
+              </li>`).join('') || '<li class="muted">Add at least two teams. Click a colour dot to change it.</li>'}
+          </ul>
+        </section>
+        <section class="card">
+          <h2>Rules</h2>
+          <div class="setting">
+            <div><b>Answers per team per round</b><div class="muted">Teams take turns until each has answered this many times.</div></div>
+            <div class="stepper">
+              <button class="btn small ghost" data-act="answers-minus">−</button><span>${a}</span><button class="btn small ghost" data-act="answers-plus">+</button>
+            </div>
+          </div>
+          <div class="setting">
+            <div><b>Jokers</b><div class="muted">Each team can double its points in one round of its choice.</div></div>
+            <button class="btn small toggle ${S.settings.jokers ? 'on' : 'ghost'}" data-act="toggle-jokers">${S.settings.jokers ? 'On' : 'Off'}</button>
+          </div>
+          <ul class="howto">
+            <li>Points = the answer's rank. Outside the top 100 = 0.</li>
+            <li>Type what the team says and press Enter. Enter again moves on.</li>
+            <li>Ctrl+Z (or Undo) takes back the last answer. Click a score to adjust it.</li>
+            <li>You can make any round the double-points final when you pick it.</li>
+          </ul>
+          <div class="actions">
+            ${inGame
+              ? '<button class="btn ghost" data-act="new-game">New game</button><button class="btn big" data-act="resume">Back to the game</button>'
+              : `<button class="btn big" data-act="start-game" ${S.teams.length ? '' : 'disabled'}>Start game</button>`}
+          </div>
+          <p class="muted small">${CATEGORIES.length} ${CATEGORIES.length === 1 ? 'category' : 'categories'} loaded. ${storageOk
+            ? 'The game is saved in this browser as you play.'
+            : '<b>This browser is not saving the game, so avoid reloading the page mid-game.</b>'}</p>
+        </section>
+      </div>
+    </div>`;
+  };
+
+  after.setup = () => {
+    if (S.teams.length < 2) {
+      const input = document.querySelector('.add-team input');
+      if (input) input.focus();
+    }
+  };
+
+  screens.picker = () => {
+    const played = {};
+    S.rounds.forEach((r, i) => { played[r.cat] = i + 1; });
+    return `
+    <div class="page picker">
+      ${corner()}
+      <header class="top"><div class="logo small">TOP <span>100</span></div><div class="event">${esc(S.title)}</div></header>
+      <h1>Round ${S.rounds.length + 1}: pick a category</h1>
+      <div class="cats">
+        ${CATEGORIES.map(c => `
+          <button class="cat ${played[c.id] ? 'played' : ''}" data-act="pick" data-cat="${esc(c.id)}">
+            <span class="cat-title">${esc(c.title)}</span>
+            ${c.description ? `<span class="cat-desc">${esc(c.description)}</span>` : ''}
+            <span class="cat-meta">${played[c.id]
+              ? `Played in round ${played[c.id]}`
+              : esc([c.source, c.updated].filter(Boolean).join(' · '))}</span>
+          </button>`).join('')}
+      </div>
+      ${miniStandings()}
+    </div>`;
+  };
+
+  screens.intro = () => {
+    const d = S.draft;
+    const c = CAT[d.cat];
+    const a = S.settings.answers;
+    return `
+    <div class="page intro">
+      ${corner()}
+      <div class="round-no">Round ${S.rounds.length + 1}${d.double ? ' · <span class="badge gold">Double points</span>' : ''}</div>
+      <h1 class="big-title">${esc(c.title)}</h1>
+      ${c.description ? `<p class="lead">${esc(c.description)}</p>` : ''}
+      <p class="rules">Each team gives <b>${a}</b> answer${a === 1 ? '' : 's'}. Points = the answer's rank. Outside the top 100 = <b>0</b>.</p>
+      ${S.settings.jokers ? `
+        <div class="jokers">
+          <span class="muted">Play a joker this round (double points):</span>
+          ${S.teams.map(t => {
+            const used = jokerUsed(t.id);
+            const on = d.jokers.indexOf(t.id) >= 0;
+            return `<button class="chip ${on ? 'on' : ''}" style="--team:${t.color}" data-act="toggle-joker" data-team="${t.id}" ${used ? 'disabled' : ''}>${
+              esc(t.name)}${used ? ' · used' : on ? ' · JOKER' : ''}</button>`;
+          }).join('')}
+        </div>` : ''}
+      <div class="actions">
+        <button class="btn ghost" data-act="back-to-picker">Back</button>
+        <button class="btn ${d.double ? 'gold' : 'ghost'}" data-act="toggle-double">${d.double ? 'Double points: on' : 'Make it the double-points final'}</button>
+        <button class="btn big" data-act="start-round">Start round</button>
+      </div>
+    </div>`;
+  };
+
+  screens.round = () => {
+    const r = round();
+    const c = CAT[r.cat];
+    const byItem = {};
+    r.turns.forEach(t => { if (isHit(r, t)) byItem[t.item] = t; });
+    const rows = Math.max(20, Math.ceil(c.size / 5));
+    const cells = [];
+    for (let i = 0; i < c.size; i++) {
+      const t = byItem[i];
+      const it = c.items[i];
+      const val = compact(it.value);
+      const rk = `<span class="rk">${it.rank}</span>`;
+      const tier = (it.rank === BOARD ? ' gold c100' : it.rank > 80 ? ' gold' : '');
+      const body = `<span class="nm ${sizeClass(it.name, val)}">${esc(it.name)}</span>` +
+        (val ? `<span class="val">${esc(val)}</span>` : '');
+      if (t) {
+        cells.push(`<div class="cell hit${lastHit === i ? ' last' : ''}${tier}" style="--team:${teamColor(t.team)}">${rk}${body}</div>`);
+      } else if (r.revealAll) {
+        const delay = Math.floor(i / rows) * 120 + (i % rows) * 25;
+        cells.push(`<div class="cell rest${tier}" style="animation-delay:${delay}ms">${rk}${body}</div>`);
+      } else {
+        cells.push(`<div class="cell${tier}">${rk}</div>`);
+      }
+    }
+    const cur = r.done ? null : currentTeam(r);
+    const misses = r.turns.filter(t => !isHit(r, t) && !t.skipped).reverse();
+    return `
+    <div class="round-screen">
+      <header class="top">
+        <div class="logo small">TOP <span>100</span></div>
+        <div class="cat-name">${esc(c.title)}</div>
+        ${r.double ? '<span class="badge gold">Double points</span>' : ''}
+        <div class="progress">Round ${S.rounds.length} · ${r.done ? 'round over' : `answer ${r.turns.length + 1} of ${totalTurns(r)}`}</div>
+        ${corner()}
+      </header>
+      <main class="board" style="--rows:${rows}">${cells.join('')}</main>
+      <aside class="side">
+        ${S.teams.map(t => {
+          const rp = roundPoints(r, t.id);
+          const joker = r.jokers.indexOf(t.id) >= 0;
+          return `
+          <div class="team${t.id === cur ? ' current' : ''}" style="--team:${t.color}">
+            <div class="team-row">
+              <span class="tname">${esc(t.name)}</span>
+              <button class="tscore" data-act="adjust" data-team="${t.id}" title="Adjust score">${score(t.id)}</button>
+            </div>
+            <div class="tmeta">${rp ? `+${rp} this round` : ''}${joker ? ' <span class="badge">JOKER ×2</span>' : ''}</div>
+          </div>`;
+        }).join('')}
+        ${misses.length ? `
+          <div class="misses">
+            <div class="muted">Not in the top 100</div>
+            ${misses.map(t => `<div class="miss" style="--team:${teamColor(t.team)}">${esc(t.item != null
+              ? `${c.items[t.item].name} (#${c.items[t.item].rank})` : t.input)}</div>`).join('')}
+          </div>` : ''}
+      </aside>
+      <footer class="bar">
+        ${r.done ? `
+          <div class="over">Round over</div>
+          <button class="btn ghost" data-act="undo">Undo</button>
+          <button class="btn ghost" data-act="more-lap">One more lap</button>
+          <button class="btn ghost" data-act="reveal-all">${r.revealAll ? 'Hide the rest' : 'Show the whole list'}</button>
+          <button class="btn big" data-act="to-scores">Scores</button>` : `
+          <div class="who" style="--team:${teamColor(cur)}">${esc(teamName(cur))}</div>
+          <input id="answer" class="answer-input" style="--team:${teamColor(cur)}" placeholder="Type their answer, then Enter"
+            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <button class="btn ghost" data-act="pass" title="No answer: 0 points">Pass</button>
+          ${r.turns.length
+            ? '<button class="btn ghost" data-act="undo" title="Take back the last answer (Ctrl+Z)">Undo</button>'
+            : '<button class="btn ghost" data-act="change-category">Change category</button>'}
+          <button class="btn ghost" data-act="end-round">End round</button>`}
+      </footer>
+    </div>`;
+  };
+
+  after.round = () => {
+    fitNames();
+    const input = document.getElementById('answer');
+    if (!input) return;
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); submit(input.value); }
+    });
+    if (!layerKind) input.focus();
+  };
+
+  screens.scores = () => {
+    const r = round();
+    const st = standings();
+    const max = Math.max(1, ...st.map(x => x.score));
+    return `
+    <div class="page scores">
+      ${corner()}
+      <h1>${S.rounds.length ? `Scores after round ${S.rounds.length}` : 'Scores'}</h1>
+      <div class="bars">
+        ${st.map((x, i) => {
+          const rp = r ? roundPoints(r, x.t.id) : 0;
+          return `
+          <div class="bar-row" style="--team:${x.t.color}">
+            <div class="place">${i + 1}</div>
+            <div class="bar-name">${esc(x.t.name)}</div>
+            <div class="bar-track"><div class="bar-fill" style="--w:${Math.max(1.5, (Math.max(0, x.score) / max) * 100)}%"></div></div>
+            <div class="bar-score">${x.score}${rp ? `<small>+${rp}</small>` : ''}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="actions">
+        ${S.prev
+          ? '<button class="btn big" data-act="back">Back</button>'
+          : '<button class="btn ghost" data-act="finish">Finish the game</button><button class="btn big" data-act="next-category">Next category</button>'}
+      </div>
+    </div>`;
+  };
+
+  screens.final = () => {
+    const st = standings();
+    const best = st.length ? st[0].score : 0;
+    const winners = st.filter(x => x.score === best);
+    const color = winners.length === 1 ? winners[0].t.color : 'var(--gold)';
+    return `
+    <div class="page final">
+      ${corner()}
+      <div class="crown">🏆</div>
+      <div class="muted">${winners.length > 1 ? "It's a tie!" : 'The winner is'}</div>
+      <h1 class="winner" style="--team:${color}">${winners.map(x => esc(x.t.name)).join(' &amp; ')}</h1>
+      <div class="winner-score">${best} points</div>
+      <ol class="podium">
+        ${st.filter(x => winners.indexOf(x) < 0).map((x, i) => `
+          <li style="--team:${x.t.color}"><span>${winners.length + i + 1}.</span> ${esc(x.t.name)} <b>${x.score}</b></li>`).join('')}
+      </ol>
+      <div class="actions">
+        <button class="btn ghost" data-act="back-to-scores">Scores</button>
+        <button class="btn ghost" data-act="new-game">New game</button>
+      </div>
+    </div>`;
+  };
+
+  after.final = () => confetti(320);
+
+  function noCategories() {
+    return `
+    <div class="page">
+      <div class="logo">TOP <span>100</span></div>
+      <h1>No categories found</h1>
+      <p>Put category files in the <b>categories</b> folder and run <b>python3 build.py</b>.</p>
+    </div>`;
+  }
+
+  function render() {
+    if (!CATEGORIES.length) { $app.innerHTML = noCategories(); return; }
+    if (!S.teams.length && S.phase !== 'setup') S.phase = 'setup';
+    if (S.phase === 'round' && !round()) S.phase = 'picker';
+    if (S.phase === 'intro' && !(S.draft && CAT[S.draft.cat])) S.phase = 'picker';
+    if (!screens[S.phase]) S.phase = 'setup';
+    document.body.className = 'phase-' + S.phase;
+    $app.innerHTML = screens[S.phase]();
+    if (after[S.phase]) after[S.phase]();
+    lastHit = null;
+  }
+
+  // ---------- actions ----------
+
+  function resume() {
+    const p = S.prev && S.prev !== 'setup' && S.prev !== 'scores' ? S.prev : home();
+    S.prev = null;
+    go(p);
+  }
+
+  function openFromMenu(phase) {
+    if (S.phase !== 'setup' && S.phase !== 'scores') S.prev = S.phase;
+    go(phase);
+  }
+
+  const act = {
+    color(d) {
+      const t = team(Number(d.team));
+      if (!t) return;
+      const used = S.teams.map(x => x.color);
+      const start = COLORS.indexOf(t.color);
+      for (let k = 1; k <= COLORS.length; k++) {
+        const c = COLORS[(start + k) % COLORS.length];
+        if (used.indexOf(c) < 0 || k === COLORS.length) { t.color = c; break; }
+      }
+      commit();
+    },
+    'remove-team'(d) {
+      const id = Number(d.team);
+      const remove = () => { S.teams = S.teams.filter(t => t.id !== id); closeLayer(); commit(); };
+      if (S.rounds.length) confirmThen(`Remove ${teamName(id)}?`, 'Their points disappear from the scoreboard.', 'Remove', remove);
+      else remove();
+    },
+    'answers-minus'() { S.settings.answers = Math.max(1, S.settings.answers - 1); commit(); },
+    'answers-plus'() { S.settings.answers = Math.min(20, S.settings.answers + 1); commit(); },
+    'toggle-jokers'() { S.settings.jokers = !S.settings.jokers; commit(); },
+    'start-game'() { if (S.teams.length) go('picker'); },
+    resume,
+    'new-game'() {
+      confirmThen('Start a new game?', 'All scores are wiped. The teams and settings stay.', 'New game', () => {
+        const keep = S;
+        S = fresh();
+        S.title = keep.title;
+        S.teams = keep.teams;
+        S.nextId = keep.nextId;
+        S.settings = keep.settings;
+        closeLayer();
+        go('setup');
+      });
+    },
+    pick(d) { S.draft = { cat: d.cat, double: false, jokers: [] }; go('intro'); },
+    'toggle-double'() { S.draft.double = !S.draft.double; commit(); },
+    'toggle-joker'(d) {
+      const id = Number(d.team);
+      const j = S.draft.jokers;
+      const k = j.indexOf(id);
+      if (k >= 0) j.splice(k, 1); else j.push(id);
+      commit();
+    },
+    'back-to-picker'() { S.draft = null; go('picker'); },
+    'start-round'() {
+      const d = S.draft;
+      S.rounds.push({
+        cat: d.cat, double: d.double, jokers: S.settings.jokers ? d.jokers.filter(id => !jokerUsed(id)) : [],
+        start: S.rounds.length, answers: S.settings.answers, turns: [], done: false, revealAll: false,
+      });
+      S.draft = null;
+      go('round');
+    },
+    pass,
+    undo,
+    'change-category'() {
+      const r = round();
+      if (!r || r.turns.length) return;
+      S.rounds.pop();
+      go('picker');
+    },
+    'end-round'() {
+      confirmThen('End this round now?', "Teams that haven't answered yet lose their turn.", 'End round', () => {
+        round().done = true;
+        closeLayer();
+        commit();
+      });
+    },
+    'more-lap'() { const r = round(); r.answers += 1; r.done = false; commit(); },
+    'reveal-all'() { const r = round(); r.revealAll = !r.revealAll; commit(); },
+    'to-scores'() { S.prev = null; go('scores'); },
+    adjust(d) { showAdjust(Number(d.team)); },
+    'next-category'() { go('picker'); },
+    finish() {
+      confirmThen('Finish the game?', 'This shows the winner. You can still go back to the scores.', 'Finish', () => {
+        closeLayer();
+        go('final');
+      });
+    },
+    back: resume,
+    'back-to-scores'() { go('scores'); },
+    'menu-scores'() { openFromMenu('scores'); },
+    'menu-teams'() { openFromMenu('setup'); },
+    sound() {
+      soundOn = !soundOn;
+      try { localStorage.setItem(SOUND_STORE, soundOn ? '1' : '0'); } catch (e) { /* ignore */ }
+      render();
+    },
+    fullscreen: toggleFullscreen,
+    choose(d) { choose(d.item); },
+    'close-layer'() { closeLayer(); focusAnswer(true); },
+    'confirm-yes'() {
+      const fn = pendingConfirm;
+      pendingConfirm = null;
+      if (fn) fn(); else closeLayer();
+    },
+  };
+
+  // ---------- wiring ----------
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (!el || el.disabled) return;
+    const fn = act[el.dataset.act];
+    if (!fn) return;
+    e.preventDefault();
+    fn(el.dataset, el);
+  });
+
+  $layer.addEventListener('click', e => {
+    if (layerKind === 'reveal' && layerClick && !e.target.closest('[data-act]')) layerClick();
+  });
+
+  document.addEventListener('submit', e => {
+    const form = e.target;
+    e.preventDefault();
+    if (form.dataset.form === 'add-team') {
+      const name = form.elements.name.value.trim();
+      if (!name) return;
+      if (S.teams.length >= COLORS.length) { toast(`At most ${COLORS.length} teams`); return; }
+      const used = S.teams.map(t => t.color);
+      S.teams.push({ id: S.nextId++, name, color: COLORS.find(c => used.indexOf(c) < 0) || COLORS[0] });
+      commit();
+      const input = document.querySelector('.add-team input');
+      if (input) input.focus();
+    } else if (form.dataset.form === 'adjust') {
+      const id = Number(form.dataset.team);
+      const points = parseInt(form.elements.points.value, 10);
+      closeLayer();
+      if (!isNaN(points) && points !== 0) {
+        S.adjust.push({ team: id, points });
+        toast(`${teamName(id)} ${points > 0 ? '+' : ''}${points}`);
+      }
+      commit();
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset.field === 'team-name') {
+      const t = team(Number(el.dataset.team));
+      if (t && el.value.trim()) t.name = el.value.trim();
+      save();
+    } else if (el.dataset.field === 'title') {
+      S.title = el.value.trim() || 'Julebord';
+      save();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (layerKind) {
+      // Ignore the keypress that opened the layer (the Enter that submitted the answer).
+      if (layerKeys && Date.now() - layerOpenedAt > 250) layerKeys(e);
+      return;
+    }
+    if (S.phase === 'round' && (e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) {
+      const input = document.getElementById('answer');
+      if (!input || !input.value) { e.preventDefault(); undo(); }
+    }
+  });
+
+  let fitTimer = null;
+  window.addEventListener('resize', () => {
+    if (parts.length) { $confetti.width = window.innerWidth; $confetti.height = window.innerHeight; }
+    clearTimeout(fitTimer);
+    if (S.phase === 'round') fitTimer = setTimeout(fitNames, 120);
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>

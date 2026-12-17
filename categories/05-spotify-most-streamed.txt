@@ -1,0 +1,127 @@
+title: Most streamed songs on Spotify
+description: Name a song (the title is enough). Ranked by total Spotify streams, all time.
+source: kworb.net, Spotify all-time most streamed songs, 16 December 2026
+updated: 16 December 2026
+match: exact
+unit: streams
+---
+1. Blinding Lights = 5,723,363,628 = The Weeknd
+2. Shape of You = 5,233,847,438 = Ed Sheeran
+3. Sweater Weather = 5,104,488,775 = The Neighbourhood
+4. Starboy = 4,922,602,456 = The Weeknd
+5. As It Was = 4,753,359,845 = Harry Styles
+6. One Dance = 4,616,953,967 = Drake
+7. Sunflower = 4,600,031,746 = Post Malone
+8. Someone You Loved = 4,528,558,441 = Lewis Capaldi
+9. Perfect = 4,223,668,043 = Ed Sheeran
+10. Die With A Smile = 4,217,461,051 = Lady Gaga
+11. I Wanna Be Yours = 4,174,749,863 = Arctic Monkeys
+12. STAY = 4,166,768,473 = The Kid LAROI
+13. BIRDS OF A FEATHER = 4,165,887,385 = Billie Eilish
+14. Yellow = 4,136,266,896 = Coldplay
+15. The Night We Met = 4,091,473,297 = Lord Huron
+16. Riptide = 4,058,123,122 = Vance Joy
+17. Believer = 4,042,926,192 = Imagine Dragons
+18. Heat Waves = 4,030,619,165 = Glass Animals
+19. Closer = 3,997,486,284 = The Chainsmokers
+20. lovely = 3,968,341,720 = Billie Eilish
+21. Every Breath You Take = 3,938,328,820 = The Police
+22. Iris = 3,937,578,855 = The Goo Goo Dolls
+23. Something Just Like This = 3,871,995,884 = The Chainsmokers
+24. Another Love = 3,810,914,907 = Tom Odell
+25. Counting Stars = 3,771,685,822 = OneRepublic
+26. Say You Won't Let Go = 3,766,909,384 = James Arthur
+27. Take Me To Church = 3,685,802,861 = Hozier
+28. Mr. Brightside | Mister Brightside = 3,666,479,406 = The Killers
+29. Locked Out of Heaven = 3,660,806,542 = Bruno Mars
+30. Viva La Vida = 3,654,031,733 = Coldplay
+31. Photograph = 3,646,591,138 = Ed Sheeran
+32. Can't Hold Us | Cant Hold Us = 3,624,978,595 = Macklemore
+33. Just the Way You Are = 3,611,963,975 = Bruno Mars
+34. Dance Monkey = 3,561,090,230 = Tones And I
+35. Cruel Summer = 3,560,108,325 = Taylor Swift
+36. Die For You = 3,548,454,334 = The Weeknd
+37. That's What I Like = 3,519,010,046 = Bruno Mars
+38. In the End = 3,511,461,564 = Linkin Park
+39. rockstar = 3,503,319,887 = Post Malone
+40. Señorita | Senorita = 3,497,299,226 = Shawn Mendes
+41. Watermelon Sugar = 3,462,122,946 = Harry Styles
+42. Love Yourself = 3,459,901,736 = Justin Bieber
+43. Billie Jean = 3,431,910,636 = Michael Jackson
+44. When I Was Your Man = 3,400,253,163 = Bruno Mars
+45. Don’t Start Now = 3,385,168,881 = Dua Lipa
+46. Circles = 3,369,259,898 = Post Malone
+47. Bohemian Rhapsody = 3,364,991,808 = Queen
+48. Let Me Love You = 3,339,436,940 = DJ Snake
+49. Without Me = 3,334,424,880 = Eminem
+50. Treat You Better = 3,321,915,556 = Shawn Mendes
+51. Wake Me Up = 3,318,558,964 = Avicii
+52. Creep = 3,314,798,184 = Radiohead
+53. Thinking out Loud = 3,301,640,638 = Ed Sheeran
+54. goosebumps | Goosebumps = 3,296,819,208 = Travis Scott
+55. All The Stars = 3,294,610,808 = Kendrick Lamar
+56. Beautiful Things = 3,293,733,081 = Benson Boone
+57. Espresso = 3,288,185,988 = Sabrina Carpenter
+58. All Of Me = 3,275,726,744 = John Legend
+59. Do I Wanna Know? = 3,271,600,616 = Arctic Monkeys
+60. Stressed Out = 3,267,149,812 = Twenty One Pilots
+61. God's Plan = 3,263,233,533 = Drake
+62. The Hills = 3,249,952,746 = The Weeknd
+63. Wonderwall = 3,248,240,647 = Oasis
+64. See You Again = 3,237,635,746 = Tyler, The Creator
+65. Shallow = 3,236,989,207 = Lady Gaga
+66. Demons = 3,225,654,194 = Imagine Dragons
+67. Smells Like Teen Spirit = 3,219,622,490 = Nirvana
+68. Unforgettable = 3,188,233,871 = French Montana
+69. 505 = 3,187,265,258 = Arctic Monkeys
+70. Thunder = 3,181,821,920 = Imagine Dragons
+71. Lucid Dreams = 3,175,621,835 = Juice WRLD
+72. Seven | 7 = 3,174,252,283 = Jung Kook
+73. Sorry = 3,174,076,184 = Justin Bieber
+74. Clean Baby Sleep White Noise | Clean Baby Sleep White Noise (Loopable) | Baby Sleep White Noise | White Noise = 3,162,808,937 = Dream Supplier
+75. End of Beginning = 3,143,115,080 = Djo
+76. No Role Modelz = 3,132,481,684 = J. Cole
+77. There's Nothing Holdin' Me Back | There's Nothing Holding Me Back | Nothing Holdin' Me Back = 3,108,585,678 = Shawn Mendes
+78. Lose Yourself = 3,104,178,656 = Eminem
+79. The Scientist = 3,099,354,863 = Coldplay
+80. Don't Stop Believin' | Don't Stop Believing = 3,096,914,428 = Journey
+81. Dreams = 3,071,540,582 = Fleetwood Mac
+82. Flowers = 3,054,641,542 = Miley Cyrus
+83. drivers license | Driver's License = 3,045,764,288 = Olivia Rodrigo
+84. HUMBLE. = 3,039,058,543 = Kendrick Lamar
+85. Take on Me | Take On Me = 3,033,032,928 = a-ha
+86. Numb = 3,032,652,153 = Linkin Park
+87. One Of The Girls = 3,020,499,892 = The Weeknd
+88. bad guy = 3,017,810,580 = Billie Eilish
+89. Sweet Child O' Mine | Sweet Child of Mine = 3,003,975,913 = Guns N' Roses
+90. 7 rings | Seven Rings = 2,995,981,708 = Ariana Grande
+91. Kill Bill = 2,968,934,662 = SZA
+92. Let Her Go = 2,960,834,941 = Passenger
+93. Save Your Tears = 2,935,218,380 = The Weeknd
+94. Payphone = 2,915,199,882 = Maroon 5
+95. Cold Heart = 2,877,290,010 = Elton John
+96. Uptown Funk | Uptown Funk! = 2,876,313,679 = Mark Ronson
+97. Lean On = 2,876,124,168 = Major Lazer
+98. Africa = 2,863,498,007 = TOTO
+99. We Don't Talk Anymore = 2,853,846,717 = Charlie Puth
+100. One Kiss = 2,852,599,552 = Calvin Harris
+101. Don't Stop Me Now = 2,850,228,572 = Queen
+102. Somewhere Only We Know = 2,827,861,974 = Keane
+103. Night Changes = 2,822,313,059 = One Direction
+104. Everybody Wants To Rule The World | Everybody Wants to Rule the World = 2,811,655,048 = Tears For Fears
+105. LA CANCIÓN | La Cancion = 2,810,863,247 = J Balvin
+106. Hips Don't Lie | Hips Dont Lie = 2,800,897,846 = Shakira
+107. Someone Like You = 2,786,325,679 = Adele
+108. We Found Love = 2,784,352,926 = Calvin Harris
+109. good 4 u = 2,774,574,380 = Olivia Rodrigo
+110. Lose Control = 2,763,434,096 = Teddy Swims
+111. Happier = 2,758,152,201 = Marshmello
+112. APT. = 2,743,540,984 = ROSÉ
+113. Gangsta's Paradise | Gangstas Paradise = 2,741,068,358 = Coolio
+114. Lush Life = 2,730,865,030 = Zara Larsson
+115. Levitating = 2,730,364,357 = Dua Lipa
+116. SICKO MODE = 2,729,723,784 = Travis Scott
+117. Attention = 2,720,558,326 = Charlie Puth
+118. Me Rehúso | Me Rehuso = 2,720,166,677 = Danny Ocean
+119. All I Want for Christmas Is You | All I Want for Christmas = 2,719,085,723 = Mariah Carey
+120. The Less I Know The Better | Less I Know the Better = 2,717,629,149 = Tame Impala

@@ -1,0 +1,107 @@
+title: Highest-paid athletes
+description: Name an athlete. Ranked by total earnings in 2025: salary, prize money and endorsements.
+source: Sportico, 100 highest-paid athletes in the world (2025 earnings, published January 2026)
+updated: 14 January 2026
+match: names
+unit: earned in 2025
+---
+1. Cristiano Ronaldo | Ronaldo | CR7 = $260M = Football, Al-Nassr
+2. Canelo Álvarez | Canelo | Saúl Álvarez = $137M = Boxing
+3. Lionel Messi | Messi | Leo Messi = $130M = Football, Inter Miami
+4. Juan Soto = $129.2M = Baseball, New York Mets
+5. LeBron James | LeBron = $128.7M = Basketball, Los Angeles Lakers
+6. Karim Benzema = $115M = Football, Al-Ittihad
+7. Stephen Curry | Steph Curry | Steph = $105.4M = Basketball, Golden State Warriors
+8. Shohei Ohtani | Ohtani = $102.5M = Baseball, Los Angeles Dodgers
+9. Kevin Durant | KD = $100.8M = Basketball, Houston Rockets
+10. Jon Rahm | Rahm = $100.7M = Golf
+11. Lewis Hamilton | Hamilton = $100M = Formula 1, Ferrari
+12. Kylian Mbappé | Mbappe = $95M = Football, Real Madrid
+13. Giannis Antetokounmpo | Giannis = $94.3M = Basketball, Milwaukee Bucks
+14. Rory McIlroy | Rory = $91.2M = Golf
+15. Max Verstappen | Verstappen = $83M = Formula 1, Red Bull Racing
+16. Scottie Scheffler = $82.9M = Golf
+17. Patrick Mahomes = $80.3M = American football, Kansas City Chiefs
+18. Erling Haaland = $77.9M = Football, Manchester City
+19. Josh Allen = $73.2M = American football, Buffalo Bills
+20. Justin Herbert = $71.1M = American football, Los Angeles Chargers
+21. Terence Crawford = $66M = Boxing
+21. Blake Snell = $66M = Baseball, Los Angeles Dodgers
+23. Bryson DeChambeau = $62.6M = Golf
+24. Anthony Edwards = $62.2M = Basketball, Minnesota Timberwolves
+25. Naoya Inoue = $62M = Boxing
+26. Joel Embiid = $61M = Basketball, Philadelphia 76ers
+27. Jayson Tatum = $60.4M = Basketball, Boston Celtics
+28. Jimmy Butler = $60.3M = Basketball, Golden State Warriors
+29. Nikola Jokic | Jokić | Joker = $60.2M = Basketball, Denver Nuggets
+30. Jake Paul = $60M = Boxing
+30. Neymar | Neymar Jr = $60M = Football, Santos
+32. Devin Booker = $59M = Basketball, Phoenix Suns
+32. Lando Norris = $59M = Formula 1, McLaren
+34. Vinícius Júnior | Vinicius | Vini Jr | Vini = $58M = Football, Real Madrid
+35. Dak Prescott = $57.8M = American football, Dallas Cowboys
+35. Carlos Alcaraz = $57.8M = Tennis
+37. Luka Dončić | Luka | Doncic = $57.7M = Basketball, Los Angeles Lakers
+38. Shai Gilgeous-Alexander | SGA = $56.5M = Basketball, Oklahoma City Thunder
+39. Damian Lillard = $56.4M = Basketball, Portland Trail Blazers
+40. Karl-Anthony Towns | KAT = $54.7M = Basketball, New York Knicks
+41. Tiger Woods | Tiger = $54.4M = Golf
+42. Kawhi Leonard = $54.1M = Basketball, Los Angeles Clippers
+43. Tua Tagovailoa | Tua = $54M = American football, Miami Dolphins
+43. Mohamed Salah | Mo Salah = $54M = Football, Liverpool
+45. Riyad Mahrez | Mahrez = $53.5M = Football, Al-Ahli
+46. Tyrese Haliburton = $53.4M = Basketball, Indiana Pacers
+47. Paul George = $53.3M = Basketball, Philadelphia 76ers
+48. James Harden = $50.9M = Basketball, Los Angeles Clippers
+49. Jaylen Brown = $50.7M = Basketball, Boston Celtics
+50. Brock Purdy = $50.1M = American football, San Francisco 49ers
+50. Jannik Sinner = $50.1M = Tennis
+52. Anthony Davis = $50M = Basketball, Dallas Mavericks
+52. Sadio Mané | Mane = $50M = Football, Al-Nassr
+54. Travis Kelce = $49.6M = American football, Kansas City Chiefs
+55. Donovan Mitchell = $49.3M = Basketball, Cleveland Cavaliers
+55. Micah Parsons = $49.3M = American football, Green Bay Packers
+57. Jalen Hurts = $48.9M = American football, Philadelphia Eagles
+58. Matthew Stafford = $48.1M = American football, Los Angeles Rams
+59. Trevor Lawrence = $48M = American football, Jacksonville Jaguars
+60. Trae Young = $47.7M = Basketball, Washington Wizards
+61. Zach LaVine = $47.6M = Basketball, Sacramento Kings
+62. Zion Williamson = $47.4M = Basketball, New Orleans Pelicans
+63. Joaquin Niemann = $47.2M = Golf
+64. Aaron Judge = $47.1M = Baseball, New York Yankees
+65. Kyrie Irving = $46.9M = Basketball, Dallas Mavericks
+66. Deshaun Watson = $46.8M = American football, Cleveland Browns
+67. Lamar Jackson = $46.4M = American football, Baltimore Ravens
+68. T.J. Watt | TJ Watt = $46.1M = American football, Pittsburgh Steelers
+69. Ja Morant = $44.5M = Basketball, Memphis Grizzlies
+69. Bradley Beal = $44.5M = Basketball, Los Angeles Clippers
+71. Ja'Marr Chase = $44.4M = American football, Cincinnati Bengals
+72. Jamal Murray = $44.3M = Basketball, Denver Nuggets
+73. Pascal Siakam = $44M = Basketball, Indiana Pacers
+74. Lauri Markkanen = $43.9M = Basketball, Utah Jazz
+75. Harry Kane = $43.2M = Football, Bayern Munich
+76. Franz Wagner = $42.5M = Basketball, Orlando Magic
+77. Zack Wheeler = $42.3M = Baseball, Philadelphia Phillies
+78. Geno Smith = $41.5M = American football, Las Vegas Raiders
+79. LaMelo Ball = $41M = Basketball, Charlotte Hornets
+79. Domantas Sabonis = $41M = Basketball, Sacramento Kings
+81. Michael Porter Jr. | Michael Porter = $40.6M = Basketball, Brooklyn Nets
+82. Joe Burrow = $40.3M = American football, Cincinnati Bengals
+82. Jacob deGrom | deGrom = $40.3M = Baseball, Texas Rangers
+84. De'Aaron Fox = $39.6M = Basketball, San Antonio Spurs
+84. Rudy Gobert = $39.6M = Basketball, Minnesota Timberwolves
+86. Justin Jefferson = $39.5M = American football, Minnesota Vikings
+86. Mike Trout = $39.5M = Baseball, Los Angeles Angels
+86. Sam Darnold = $39.5M = American football, Seattle Seahawks
+86. Jude Bellingham = $39.5M = Football, Real Madrid
+90. Baker Mayfield = $39.4M = American football, Tampa Bay Buccaneers
+91. Darius Garland = $38.6M = Basketball, Cleveland Cavaliers
+92. Tyrese Maxey = $38.5M = Basketball, Philadelphia 76ers
+93. Cade Cunningham = $38.2M = Basketball, Detroit Pistons
+94. Anthony Rendon = $38.1M = Baseball, Los Angeles Angels
+94. Rashawn Slater = $38.1M = American football, Los Angeles Chargers
+96. Cam Ward = $38M = American football, Tennessee Titans
+96. Gerrit Cole = $38M = Baseball, New York Yankees
+96. Oscar Piastri = $38M = Formula 1, McLaren
+96. Robert Lewandowski | Lewy = $38M = Football, Barcelona
+100. OG Anunoby | O.G. Anunoby = $37.9M = Basketball, New York Knicks
