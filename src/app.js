@@ -44,7 +44,7 @@
 
   function fresh() {
     return {
-      v: 1, title: 'Julebord', phase: 'setup', prev: null, teams: [], nextId: 1,
+      v: 1, title: 'New Year\'s Eve', phase: 'setup', prev: null, teams: [], nextId: 1,
       settings: { answers: 3, jokers: true }, rounds: [], adjust: [], draft: null,
     };
   }
@@ -572,7 +572,7 @@
   function confetti(count) {
     const w = ($confetti.width = window.innerWidth);
     const h = ($confetti.height = window.innerHeight);
-    const colors = ['#ffcc4d', '#ff4d5e', '#3ddc84', '#4da3ff', '#ffffff', '#c77dff'];
+    const colors = ['#ffcc4d', '#ffe6a8', '#d9a02b', '#ffffff', '#c9d2e6', '#ff8fa0'];
     for (let i = 0; i < count; i++) {
       parts.push({
         x: w / 2 + (Math.random() - 0.5) * w * 0.4, y: h * 0.4,
@@ -1063,7 +1063,7 @@
       if (t && el.value.trim()) t.name = el.value.trim();
       save();
     } else if (el.dataset.field === 'title') {
-      S.title = el.value.trim() || 'Julebord';
+      S.title = el.value.trim() || 'New Year\'s Eve';
       save();
     }
   });

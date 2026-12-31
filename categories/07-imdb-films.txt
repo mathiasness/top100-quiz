@@ -1,0 +1,310 @@
+title: Highest-rated films on IMDb
+description: Name an English-language film. Ranked by IMDb user rating, at least 100,000 votes. Ties share a rank.
+source: IMDb non-commercial datasets (datasets.imdbws.com), 31 December 2026; film language from Wikidata
+updated: 31 December 2026
+match: exact
+unit: on IMDb
+---
+1. The Shawshank Redemption | Frihetens regn | Shawshank = 9.3 = 1994, directed by Frank Darabont
+2. The Godfather | Gudfaren = 9.2 = 1972, directed by Francis Ford Coppola
+3. The Dark Knight | Batman = 9.1 = 2008
+4. 12 Angry Men | 12 edsvorne menn | Twelve Angry Men | Tolv edsvorne menn = 9.0 = 1957, directed by Sidney Lumet
+4. LOTR: Return of the King | The Lord of the Rings: The Return of the King | Ringenes herre: Atter en konge | The Lord of the Rings | The Return of the King | Ringenes herre | Atter en konge | Lord of the Rings 3 | LOTR 3 | Ringenes herre 3 = 9.0 = 2003, directed by Peter Jackson
+4. Schindler's List | Schindlers liste = 9.0 = 1993, directed by Steven Spielberg
+4. The Godfather Part II | Gudfaren 2 | The Godfather 2 | Godfather II = 9.0 = 1974, directed by Francis Ford Coppola
+8. LOTR: Fellowship of the Ring | The Lord of the Rings: The Fellowship of the Ring | Ringenes herre: Ringens brorskap | The Lord of the Rings | The Fellowship of the Ring | Ringenes herre | Ringens brorskap | Lord of the Rings 1 | LOTR 1 | Ringenes herre 1 = 8.9 = 2001, directed by Peter Jackson
+9. Fight Club = 8.8 = 1999, directed by David Fincher
+9. Forrest Gump = 8.8 = 1994, directed by Robert Zemeckis
+9. Inception = 8.8 = 2010
+9. LOTR: The Two Towers | The Lord of the Rings: The Two Towers | Ringenes herre: To tårn | The Lord of the Rings | The Two Towers | Ringenes herre | To tårn | Lord of the Rings 2 | LOTR 2 | Ringenes herre 2 = 8.8 = 2002, directed by Peter Jackson
+9. Pulp Fiction = 8.8 = 1994, directed by Quentin Tarantino
+9. The Good, the Bad and the Ugly | Il buono, il brutto, il cattivo | Den gode, den onde og den grusomme | Good Bad and Ugly | The Good Bad and the Ugly = 8.8 = 1966, directed by Sergio Leone
+15. Goodfellas | Mafiabrødre = 8.7 = 1990, directed by Martin Scorsese
+15. Interstellar = 8.7 = 2014
+15. The Empire Strikes Back | Star Wars: Episode V - The Empire Strikes Back | Star Wars Episode V: Imperiet slår tilbake | Star Wars | Star Wars Episode V | Imperiet slår tilbake | Star Wars 5 | Star Wars Episode 5 | Empire = 8.7 = 1980, directed by Irvin Kershner
+15. The Matrix = 8.7 = 1999, directed by Lana Wachowski and Lilly Wachowski
+19. It's a Wonderful Life | Livet er vidunderlig = 8.6 = 1946, directed by Frank Capra
+19. One Flew Over the Cuckoo's Nest | Gjøkeredet | Cuckoo's Nest = 8.6 = 1975, directed by Miloš Forman
+19. Saving Private Ryan | Redd menig Ryan = 8.6 = 1998, directed by Steven Spielberg
+19. Seven | Se7en = 8.6 = 1995, directed by David Fincher
+19. Terminator 2: Judgment Day | Terminator II – Dommens dag | T2 | Terminator II | Terminator 2 = 8.6 = 1991, directed by James Cameron
+19. The Green Mile | Den grønne mil = 8.6 = 1999, directed by Frank Darabont
+19. The Silence of the Lambs | Nattsvermeren = 8.6 = 1991, directed by Jonathan Demme
+19. You Can See Everything = 8.6 = 2026, directed by Nathan Fielder and Lance Oppenheim
+27. American History X = 8.5 = 1998, directed by Tony Kaye
+27. Back to the Future | Tilbake til fremtiden = 8.5 = 1985, directed by Robert Zemeckis
+27. Casablanca = 8.5 = 1942, directed by Michael Curtiz
+27. City Lights | Byens lys = 8.5 = 1931, directed by Charlie Chaplin
+27. Django Unchained = 8.5 = 2012, directed by Quentin Tarantino
+27. Gladiator = 8.5 = 2000, directed by Ridley Scott
+27. Léon: The Professional | Léon | The Professional = 8.5 = 1994, directed by Luc Besson
+27. Modern Times | Moderne tider = 8.5 = 1936, directed by Charlie Chaplin
+27. Once Upon a Time in the West | C'era una volta il West | Ondt blod i Vesten = 8.5 = 1968, directed by Sergio Leone
+27. Psycho = 8.5 = 1960, directed by Alfred Hitchcock
+27. Spider-Man: Across the Spider-Verse | Spider-Man | Across the Spider-Verse = 8.5 = 2023, directed by Joaquim Dos Santos and Justin K. Thompson
+27. Star Wars: A New Hope | Star Wars: Episode IV - A New Hope | Star Wars | Star Wars Episode IV: Et nytt håp | A New Hope | Star Wars Episode IV | Et nytt håp | Star Wars 4 | Star Wars Episode 4 | Star Wars 1977 = 8.5 = 1977, directed by George Lucas
+27. The Departed = 8.5 = 2006, directed by Martin Scorsese
+27. The Lion King | Løvenes konge = 8.5 = 1994, directed by Roger Allers and Rob Minkoff
+27. The Pianist | Pianisten = 8.5 = 2002, directed by Roman Polanski
+27. The Prestige = 8.5 = 2006
+27. The Usual Suspects | De mistenkte = 8.5 = 1995, directed by Bryan Singer
+27. Whiplash = 8.5 = 2014, directed by Damien Chazelle
+45. Alien | Alien – den 8. passasjeren = 8.4 = 1979, directed by Ridley Scott
+45. Aliens = 8.4 = 1986, directed by James Cameron
+45. Apocalypse Now | Apokalypse nå! Redux = 8.4 = 1979, directed by Francis Ford Coppola
+45. Avengers: Endgame | Avengers | Endgame | Avengers 4 = 8.4 = 2019, directed by Joe Russo and Anthony Russo
+45. Avengers: Infinity War | Avengers | Infinity War | Avengers 3 = 8.4 = 2018, directed by Joe Russo and Anthony Russo
+45. Coco = 8.4 = 2017, directed by Lee Unkrich and Adrian Molina
+45. Dune: Part Two | Dune | Dune 2 = 8.4 = 2024, directed by Denis Villeneuve
+45. Good Will Hunting | Den enestående Will Hunting = 8.4 = 1997, directed by Gus Van Sant
+45. Inglourious Basterds = 8.4 = 2009, directed by Quentin Tarantino
+45. Memento = 8.4 = 2000
+45. Paths of Glory | Ærens vei = 8.4 = 1957, directed by Stanley Kubrick
+45. Raiders of the Lost Ark | Jakten på den forsvunne skatten | Indiana Jones | Indiana Jones 1 | Indiana Jones and the Raiders of the Lost Ark = 8.4 = 1981, directed by Steven Spielberg
+45. Rear Window | Vinduet mot bakgården = 8.4 = 1954, directed by Alfred Hitchcock
+45. Spider-Man: Into the Spider-Verse | Spider-Man | Into the Spider-Verse = 8.4 = 2018, directed by Peter Ramsey and Rodney Rothman
+45. Sunset Boulevard = 8.4 = 1950, directed by Billy Wilder
+45. The Dark Knight Rises | Batman = 8.4 = 2012
+45. The Great Dictator | Diktatoren = 8.4 = 1940, directed by Charlie Chaplin
+45. The Shining | Ondskapens hotell = 8.4 = 1980, directed by Stanley Kubrick
+45. WALL·E = 8.4 = 2008, directed by Andrew Stanton
+45. Witness for the Prosecution | Anklagerens vitne = 8.4 = 1957, directed by Billy Wilder
+65. 2001: A Space Odyssey | 2001: En romodyssé | 2001 | Space Odyssey = 8.3 = 1968, directed by Stanley Kubrick
+65. Amadeus = 8.3 = 1984, directed by Miloš Forman
+65. American Beauty = 8.3 = 1999, directed by Sam Mendes
+65. Braveheart = 8.3 = 1995, directed by Mel Gibson
+65. Double Indemnity | Dobbelt erstatning = 8.3 = 1944, directed by Billy Wilder
+65. Dr. Strangelove | Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb | Doctor Strangelove = 8.3 = 1964, directed by Stanley Kubrick
+65. Eternal Sunshine | Eternal Sunshine of the Spotless Mind | Evig solskinn i et plettfritt sinn | Evig solskinn = 8.3 = 2004, directed by Michel Gondry
+65. Hamilton = 8.3 = 2020, directed by Thomas Kail
+65. Heat = 8.3 = 1995, directed by Michael Mann
+65. Joker = 8.3 = 2019, directed by Todd Phillips
+65. Lawrence of Arabia = 8.3 = 1962, directed by David Lean
+65. Once Upon a Time in America | C'era una volta in America | Ondt blod i Amerika = 8.3 = 1984, directed by Sergio Leone
+65. Requiem for a Dream = 8.3 = 2000, directed by Darren Aronofsky
+65. Return of the Jedi | Star Wars: Episode VI - Return of the Jedi | Star Wars Episode VI: Jediridderen vender tilbake | Star Wars | Star Wars Episode VI | Jediridderen vender tilbake | Star Wars 6 | Star Wars Episode 6 = 8.3 = 1983, directed by Richard Marquand
+65. Scarface = 8.3 = 1983, directed by Brian De Palma
+65. Singin' in the Rain = 8.3 = 1952, directed by Stanley Donen and Gene Kelly
+65. The Apartment | Ungkarsleiligheten = 8.3 = 1960, directed by Billy Wilder
+65. The Odyssey = 8.3 = 2026
+65. Toy Story = 8.3 = 1995, directed by John Lasseter
+65. Toy Story 3 = 8.3 = 2010, directed by Lee Unkrich
+65. Up | Se opp = 8.3 = 2009, directed by Pete Docter and Bob Peterson
+86. 1917 | Nineteen Seventeen = 8.2 = 2019, directed by Sam Mendes
+86. A Beautiful Mind | Et vakkert sinn = 8.2 = 2001, directed by Ron Howard
+86. A Clockwork Orange = 8.2 = 1971, directed by Stanley Kubrick
+86. All About Eve | Alt om Eva = 8.2 = 1950, directed by Joseph L. Mankiewicz
+86. Batman Begins | Batman = 8.2 = 2005
+86. Casino = 8.2 = 1995, directed by Martin Scorsese
+86. Citizen Kane = 8.2 = 1941, directed by Orson Welles
+86. Die Hard = 8.2 = 1988
+86. Finding Nemo | Oppdrag Nemo | Nemo = 8.2 = 2003, directed by Andrew Stanton and Lee Unkrich
+86. For a Few Dollars More | Per qualche dollaro in più | For noen få dollar mer = 8.2 = 1965, directed by Sergio Leone
+86. Full Metal Jacket = 8.2 = 1987, directed by Stanley Kubrick
+86. Gone with the Wind | Tatt av vinden = 8.2 = 1939, directed by George Cukor and Victor Fleming
+86. Green Book = 8.2 = 2018, directed by Peter Farrelly
+86. Indiana Jones and the Last Crusade | Indiana Jones og det siste korstog | Indiana Jones | Indiana Jones 3 | The Last Crusade = 8.2 = 1989, directed by Steven Spielberg
+86. Jurassic Park = 8.2 = 1993, directed by Steven Spielberg
+86. Kill Bill: Vol. 1 | Kill Bill Vol. 1 | Kill Bill | Kill Bill 1 = 8.2 = 2003, directed by Quentin Tarantino
+86. Klaus = 8.2 = 2019, directed by Sergio Pablos
+86. L.A. Confidential = 8.2 = 1997, directed by Curtis Hanson
+86. No Country for Old Men = 8.2 = 2007, directed by Ethan Coen and Joel Coen
+86. North by Northwest | Med hjertet i halsen = 8.2 = 1959, directed by Alfred Hitchcock
+86. Oppenheimer = 8.2 = 2023
+86. Prisoners = 8.2 = 2013, directed by Denis Villeneuve
+86. Project Hail Mary = 8.2 = 2026, directed by Phil Lord and Christopher Miller
+86. Reservoir Dogs | De hensynsløse = 8.2 = 1992, directed by Quentin Tarantino
+86. Shutter Island = 8.2 = 2010, directed by Martin Scorsese
+86. Snatch = 8.2 = 2000, directed by Guy Ritchie
+86. Some Like It Hot | Noen har det hett = 8.2 = 1959, directed by Billy Wilder
+86. Taxi Driver = 8.2 = 1976, directed by Martin Scorsese
+86. The Elephant Man | Elefantmannen = 8.2 = 1980, directed by David Lynch
+86. The Father = 8.2 = 2020, directed by Florian Zeller
+86. The Great Escape | Den store flukten = 8.2 = 1963, directed by John Sturges
+86. The Kid | Småen = 8.2 = 1921, directed by Charlie Chaplin
+86. The Sixth Sense | Den sjette sansen = 8.2 = 1999, directed by M. Night Shyamalan
+86. The Sting | Stikket = 8.2 = 1973, directed by George Roy Hill
+86. The Thing | Tingen fra en annen verden = 8.2 = 1982, directed by John Carpenter
+86. The Treasure of the Sierra Madre | Sierra Madres skatt = 8.2 = 1948, directed by John Huston
+86. The Truman Show = 8.2 = 1998, directed by Peter Weir
+86. The Wolf of Wall Street | Wolf of Wall Street = 8.2 = 2013, directed by Martin Scorsese
+86. There Will Be Blood = 8.2 = 2007, directed by Paul Thomas Anderson
+86. To Kill a Mockingbird | Drep ikke en sangfugl = 8.2 = 1962, directed by Robert Mulligan
+86. Top Gun: Maverick | Top Gun | Maverick | Top Gun 2 = 8.2 = 2022, directed by Joseph Kosinski
+86. Unforgiven | Nådeløse menn = 8.2 = 1992, directed by Clint Eastwood
+86. Vertigo = 8.2 = 1958, directed by Alfred Hitchcock
+129. 12 Years a Slave | Twelve Years a Slave = 8.1 = 2013, directed by Steve McQueen
+129. Barry Lyndon = 8.1 = 1975, directed by Stanley Kubrick
+129. Before Sunrise | Før Soloppgang = 8.1 = 1995, directed by Richard Linklater
+129. Before Sunset | Før solnedgang = 8.1 = 2004, directed by Richard Linklater
+129. Ben-Hur = 8.1 = 1959, directed by William Wyler
+129. Blade Runner = 8.1 = 1982, directed by Ridley Scott
+129. Catch Me If You Can = 8.1 = 2002, directed by Steven Spielberg
+129. Chinatown = 8.1 = 1974, directed by Roman Polanski
+129. Dead Poets Society | Dagen er din = 8.1 = 1989, directed by Peter Weir
+129. Dial M for Murder | Ring politiet! = 8.1 = 1954, directed by Alfred Hitchcock
+129. Fargo = 8.1 = 1996, directed by Joel Coen and Ethan Coen
+129. Ford v Ferrari | Le Mans 66 | Ford vs Ferrari = 8.1 = 2019, directed by James Mangold
+129. Gone Girl = 8.1 = 2014, directed by David Fincher
+129. Gran Torino = 8.1 = 2008, directed by Clint Eastwood
+129. Hachi: A Dog's Tale | Hachi | A Dog's Tale | Hachiko = 8.1 = 2009, directed by Lasse Hallström
+129. Hacksaw Ridge = 8.1 = 2016, directed by Mel Gibson
+129. Harry Potter: Deathly Hallows 2 | Harry Potter and the Deathly Hallows: Part 2 | Harry Potter og dødstalismanene – del 2 | Harry Potter and the Deathly Hallows | Harry Potter | Harry Potter 8 | Deathly Hallows = 8.1 = 2011, directed by David Yates
+129. Hotel Rwanda = 8.1 = 2004, directed by Terry George
+129. How to Train Your Dragon | Dragetreneren = 8.1 = 2010, directed by Chris Sanders and Dean DeBlois
+129. In the Name of the Father | I fars navn = 8.1 = 1993, directed by Jim Sheridan
+129. Inside Out | Innsiden ut = 8.1 = 2015, directed by Pete Docter and Ronnie del Carmen
+129. It Happened One Night | Det hendte en natt = 8.1 = 1934, directed by Frank Capra
+129. Jaws | Haisommer = 8.1 = 1975, directed by Steven Spielberg
+129. Lock, Stock and Two Smoking Barrels | Lock Stock = 8.1 = 1998, directed by Guy Ritchie
+129. Logan = 8.1 = 2017, directed by James Mangold
+129. Mad Max: Fury Road | Mad Max | Fury Road = 8.1 = 2015, directed by George Miller
+129. Mary and Max | Mary and Max. | Mary og Max = 8.1 = 2009, directed by Adam Elliot
+129. Million Dollar Baby = 8.1 = 2004, directed by Clint Eastwood
+129. Monsters, Inc. | Monsterbedriften = 8.1 = 2001, directed by Pete Docter and Lee Unkrich
+129. Monty Python and the Holy Grail | Monty Python og ridderne av det runde bord | Holy Grail | Monty Python = 8.1 = 1975, directed by Terry Gilliam and Terry Jones
+129. Mr. Smith Goes to Washington | Mr. Smith kommer til Washington = 8.1 = 1939, directed by Frank Capra
+129. On the Waterfront | Storbyhavnen = 8.1 = 1954, directed by Elia Kazan
+129. Pirates of the Caribbean | Pirates of the Caribbean: The Curse of the Black Pearl | The Curse of the Black Pearl = 8.1 = 2003, directed by Gore Verbinski
+129. Raging Bull | Den rasende oksen = 8.1 = 1980, directed by Martin Scorsese
+129. Ratatouille | Rottatouille = 8.1 = 2007, directed by Brad Bird and Jan Pinkava
+129. Rocky = 8.1 = 1976, directed by John G. Avildsen
+129. Room = 8.1 = 2015, directed by Lenny Abrahamson
+129. Rush = 8.1 = 2013, directed by Ron Howard
+129. Spider-Man: No Way Home | Spider-Man | No Way Home = 8.1 = 2021, directed by Jon Watts
+129. Spotlight = 8.1 = 2015, directed by Tom McCarthy
+129. Stand by Me | Venner for livet = 8.1 = 1986, directed by Rob Reiner
+129. The Big Lebowski | Den store Lebowski = 8.1 = 1998, directed by Joel Coen and Ethan Coen
+129. The Bridge on the River Kwai | Broen over Kwai = 8.1 = 1957, directed by David Lean
+129. The Deer Hunter | Hjortejegeren = 8.1 = 1978, directed by Michael Cimino
+129. The Exorcist | Exorcisten = 8.1 = 1973, directed by William Friedkin
+129. The General | Generalen = 8.1 = 1926, directed by Buster Keaton and Clyde Bruckman
+129. The Gold Rush | Gullfeber = 8.1 = 1925, directed by Charlie Chaplin
+129. The Grand Budapest Hotel = 8.1 = 2014, directed by Wes Anderson
+129. The Grapes of Wrath | Vredens druer = 8.1 = 1940, directed by John Ford
+129. The Help | Barnepiken = 8.1 = 2011, directed by Tate Taylor
+129. The Iron Giant | Gutten og jernkjempen = 8.1 = 1999, directed by Brad Bird
+129. The Sound of Music | Sound of Music = 8.1 = 1965, directed by Robert Wise
+129. The Terminator | Terminator 1 = 8.1 = 1984, directed by James Cameron
+129. The Third Man | Den tredje mann = 8.1 = 1949, directed by Carol Reed
+129. The Wild Robot | Den ville roboten = 8.1 = 2024, directed by Chris Sanders
+129. The Wizard of Oz | Trollmannen fra Oz = 8.1 = 1939, directed by King Vidor and Victor Fleming
+129. Three Billboards | Three Billboards Outside Ebbing, Missouri = 8.1 = 2017, directed by Martin McDonagh
+129. Trainspotting = 8.1 = 1996, directed by Danny Boyle
+129. V for Vendetta = 8.1 = 2005, directed by James McTeigue
+129. Warrior = 8.1 = 2011, directed by Gavin O'Connor
+189. Aladdin = 8.0 = 1992, directed by Ron Clements and John Musker
+189. Beauty and the Beast | Skjønnheten og udyret = 8.0 = 1991, directed by Kirk Wise and Gary Trousdale
+189. Black Swan = 8.0 = 2010, directed by Darren Aronofsky
+189. Blade Runner 2049 = 8.0 = 2017, directed by Denis Villeneuve
+189. Blood Diamond = 8.0 = 2006, directed by Edward Zwick
+189. Butch Cassidy and the Sundance Kid = 8.0 = 1969, directed by George Roy Hill
+189. CODA = 8.0 = 2021, directed by Siân Héder
+189. Casino Royale = 8.0 = 2006, directed by Martin Campbell
+189. Cinderella Man = 8.0 = 2005, directed by Ron Howard
+189. Cool Hand Luke | Rebell i lenker = 8.0 = 1967, directed by Stuart Rosenberg
+189. Dances with Wolves | Danser med ulver = 8.0 = 1990, directed by Kevin Costner
+189. Deadpool = 8.0 = 2016, directed by Tim Miller
+189. Dog Day Afternoon | Het ettermiddag = 8.0 = 1975, directed by Sidney Lumet
+189. Dogville = 8.0 = 2003, directed by Lars von Trier
+189. Donnie Darko = 8.0 = 2001, directed by Richard Kelly
+189. Dune | Dune: Part One = 8.0 = 2021, directed by Denis Villeneuve
+189. Gandhi = 8.0 = 1982, directed by Richard Attenborough
+189. Groundhog Day | En ny dag truer = 8.0 = 1993, directed by Harold Ramis
+189. Guardians of the Galaxy = 8.0 = 2014, directed by James Gunn
+189. Harry Potter: Prisoner of Azkaban | Harry Potter and the Prisoner of Azkaban | Harry Potter og fangen fra Azkaban | Harry Potter | Harry Potter 3 | Prisoner of Azkaban = 8.0 = 2004, directed by Alfonso Cuarón
+189. Into the Wild = 8.0 = 2007, directed by Sean Penn
+189. JFK | J.F.K. – saken fortsetter = 8.0 = 1991, directed by Oliver Stone
+189. Kill Bill: Vol. 2 | Kill Bill Vol. 2 | Kill Bill | Kill Bill 2 = 8.0 = 2004, directed by Quentin Tarantino
+189. La La Land = 8.0 = 2016, directed by Damien Chazelle
+189. Life of Brian | Profeten Brians liv og historie | Monty Python | Monty Python Life of Brian = 8.0 = 1979, directed by Terry Jones
+189. Lion = 8.0 = 2016, directed by Garth Davis
+189. Magnolia = 8.0 = 1999, directed by Paul Thomas Anderson
+189. Network = 8.0 = 1976, directed by Sidney Lumet
+189. Papillon = 8.0 = 1973, directed by Franklin J. Schaffner
+189. Paris, Texas = 8.0 = 1984, directed by Wim Wenders
+189. Planet of the Apes | Apeplaneten = 8.0 = 1968, directed by Franklin J. Schaffner
+189. Platoon = 8.0 = 1986, directed by Oliver Stone
+189. Rain Man = 8.0 = 1988, directed by Barry Levinson
+189. Rebecca = 8.0 = 1940, directed by Alfred Hitchcock
+189. Roman Holiday | Prinsesse på vift = 8.0 = 1953, directed by William Wyler
+189. Rosemary's Baby = 8.0 = 1968, directed by Roman Polanski
+189. Scent of a Woman | Duften av kvinne = 8.0 = 1992, directed by Martin Brest
+189. Sin City = 8.0 = 2005, directed by Quentin Tarantino and Robert Rodriguez
+189. Sling Blade = 8.0 = 1996, directed by Billy Bob Thornton
+189. Slumdog Millionaire | Slumdog Millionaire – Han som hadde svar på alt = 8.0 = 2008, directed by Danny Boyle and Loveleen Tandan
+189. Soul | Sjel = 8.0 = 2020, directed by Pete Docter
+189. The Avengers | Avengers 1 = 8.0 = 2012, directed by Joss Whedon
+189. The Bourne Ultimatum | Jason Bournes ultimatum = 8.0 = 2007, directed by Paul Greengrass
+189. The Graduate | Manndomsprøven = 8.0 = 1967, directed by Mike Nichols
+189. The Imitation Game = 8.0 = 2014, directed by Morten Tyldum
+189. The Incredibles | De utrolige = 8.0 = 2004, directed by Brad Bird
+189. The King's Speech | Kongens tale = 8.0 = 2010, directed by Tom Hooper
+189. The Martian = 8.0 = 2015, directed by Ridley Scott
+189. The Princess Bride | Prinsessebruden = 8.0 = 1987, directed by Rob Reiner
+189. The Pursuit of Happyness | Jakten på lykke = 8.0 = 2006, directed by Gabriele Muccino
+189. The Revenant = 8.0 = 2015, directed by Alejandro González Iñárritu
+189. The Straight Story = 8.0 = 1999, directed by David Lynch
+189. Titanic | Titanic (1997) = 8.0 = 1997, directed by James Cameron
+189. Young Frankenstein | Frankenstein Junior = 8.0 = 1974, directed by Mel Brooks
+189. Zootopia | Zootropolis – Dyreriket = 8.0 = 2016, directed by Byron Howard and Jared Bush
+244. 12 Monkeys | Twelve Monkeys = 7.9 = 1995, directed by Terry Gilliam
+244. A Christmas Story = 7.9 = 1983, directed by Bob Clark
+244. A Fistful of Dollars | Per un pugno di dollari | For en neve dollars = 7.9 = 1964, directed by Sergio Leone and Monte Hellman
+244. A Streetcar Named Desire | En sporvogn til Begjær = 7.9 = 1951, directed by Elia Kazan
+244. All the President's Men | Alle presidentens menn = 7.9 = 1976, directed by Alan J. Pakula
+244. Almost Famous = 7.9 = 2000, directed by Cameron Crowe
+244. Annie Hall | Annie og jeg = 7.9 = 1977, directed by Woody Allen
+244. Arrival = 7.9 = 2016, directed by Denis Villeneuve
+244. Avatar = 7.9 = 2009, directed by James Cameron
+244. Before Midnight = 7.9 = 2013, directed by Richard Linklater
+244. Big Fish = 7.9 = 2003, directed by Tim Burton
+244. Bohemian Rhapsody = 7.9 = 2018, directed by Bryan Singer
+244. Boogie Nights = 7.9 = 1997, directed by Paul Thomas Anderson
+244. Bowling for Columbine = 7.9 = 2002, directed by Michael Moore
+244. Boyhood = 7.9 = 2014, directed by Richard Linklater
+244. Carlito's Way = 7.9 = 1993, directed by Brian De Palma
+244. Children of Men | Menneskenes barn = 7.9 = 2006, directed by Alfonso Cuarón
+244. Dallas Buyers Club = 7.9 = 2013, directed by Jean-Marc Vallée
+244. Dancer in the Dark = 7.9 = 2000, directed by Lars von Trier
+244. District 9 = 7.9 = 2009, directed by Neill Blomkamp
+244. Do the Right Thing | Gjør det rette = 7.9 = 1989, directed by Spike Lee
+244. E.T. the Extra-Terrestrial | E.T. | ET = 7.9 = 1982, directed by Steven Spielberg
+244. Edge of Tomorrow | All You Need Is Kill = 7.9 = 2014, directed by Doug Liman
+244. Fantastic Mr. Fox | Den fantastiske Mikkel Rev = 7.9 = 2009, directed by Wes Anderson
+244. Guardians of the Galaxy Vol. 3 | Guardians of the Galaxy 3 = 7.9 = 2023, directed by James Gunn
+244. Her = 7.9 = 2013, directed by Spike Jonze
+244. High Noon | Sheriffen = 7.9 = 1952, directed by Fred Zinnemann
+244. In Bruges = 7.9 = 2008, directed by Martin McDonagh
+244. Iron Man = 7.9 = 2008, directed by Jon Favreau
+244. Jojo Rabbit = 7.9 = 2019, directed by Taika Waititi
+244. Knives Out = 7.9 = 2019, directed by Rian Johnson
+244. Life of Pi | Historien om Pi = 7.9 = 2012, directed by Ang Lee
+244. Marriage Story = 7.9 = 2019, directed by Noah Baumbach
+244. Mulholland Drive | Mulholland Dr. = 7.9 = 2001, directed by David Lynch
+244. Mystic River = 7.9 = 2003, directed by Clint Eastwood
+244. Notorious = 7.9 = 1946, directed by Alfred Hitchcock
+244. Patton | Patton – menneske og soldat = 7.9 = 1970, directed by Franklin J. Schaffner
+244. Puss in Boots: The Last Wish | Pus med støvler: Et siste ønske | Puss in Boots | The Last Wish | Pus med støvler | Et siste ønske = 7.9 = 2022, directed by Joel Crawford
+244. Rope | Repet = 7.9 = 1948, directed by Alfred Hitchcock
+244. Shrek = 7.9 = 2001, directed by Andrew Adamson and Vicky Jenson
+244. Sing Street = 7.9 = 2016, directed by John Carney
+244. Spartacus = 7.9 = 1960, directed by Stanley Kubrick
+244. Star Trek = 7.9 = 2009, directed by J. J. Abrams
+244. Strangers on a Train | Farlig reisefølge = 7.9 = 1951, directed by Alfred Hitchcock
+244. The Blues Brothers = 7.9 = 1980, directed by John Landis
+244. The Holdovers = 7.9 = 2023, directed by Alexander Payne
+244. The Killing | Spillet er tapt = 7.9 = 1956, directed by Stanley Kubrick
+244. The Maltese Falcon | Malteserfalken = 7.9 = 1941, directed by John Huston
+244. The Night of the Hunter | Jegeren i mørket = 7.9 = 1955, directed by Charles Laughton
+244. The Nightmare Before Christmas | Et førjulsmareritt = 7.9 = 1993, directed by Henry Selick
+244. The Perks of Being a Wallflower = 7.9 = 2012, directed by Stephen Chbosky
+244. The Wrestler = 7.9 = 2008, directed by Darren Aronofsky
+244. This Is Spinal Tap = 7.9 = 1984, directed by Rob Reiner
+244. Thor: Ragnarok | Thor | Ragnarok = 7.9 = 2017, directed by Taika Waititi
+244. Touch of Evil | Med alle midler = 7.9 = 1958, directed by Orson Welles
+244. Toy Story 2 = 7.9 = 1999, directed by John Lasseter and Lee Unkrich
+244. True Romance = 7.9 = 1993, directed by Tony Scott
+244. Wonder = 7.9 = 2017, directed by Stephen Chbosky
+244. X-Men: Days of Future Past | X-Men | Days of Future Past = 7.9 = 2014, directed by Bryan Singer
+244. Zack Snyder's Justice League = 7.9 = 2021, directed by Zack Snyder

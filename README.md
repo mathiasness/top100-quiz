@@ -1,4 +1,4 @@
-# Top 100: the julebord quiz
+# Top 100: the party quiz
 
 Teams take turns naming something from a top-100 list. An answer scores its rank: #80 gives 80 points. Anything outside the top 100 scores 0, so the best answers are the ones just inside the list.
 
@@ -32,8 +32,13 @@ Try it once on the party computer before the night, to check the screen size and
 | `03-highest-paid-athletes.txt` | Highest-paid athletes (2025 earnings) | Sportico's top 100, published Jan 2026 | 14 Jan 2026 |
 | `04-instagram-followers.txt` | Most followers on Instagram (all accounts) | NoxInfluencer and Social Blade | 16 Dec 2026 |
 | `05-spotify-most-streamed.txt` | Most streamed songs on Spotify | kworb.net (Spotify's own counts) | 16 Dec 2026 |
-| `06-highest-market-value.txt` | Highest market value ever (each player's peak) | Transfermarkt's record market values, pages saved in `transfermarkt/` | 17 Dec 2026 |
-| `90-demo-elements.txt` | Chemical elements (for trying the game) | Periodic table | |
+| `06-highest-market-value.txt` | Highest market value ever (each player's peak) | Transfermarkt's record market values, from pages saved by hand | 17 Dec 2026 |
+| `07-imdb-films.txt` | Highest-rated films on IMDb (English-language, at least 100,000 votes) | IMDb's own datasets; language from Wikidata, a few corrected by hand | 31 Dec 2026 |
+| `08-boys-names-norway.txt` | Most common boys' names in Norway (everyone alive, all ages) | Statistics Norway, table 10501 | end of 2025 |
+| `09-girls-names-norway.txt` | Most common girls' names in Norway (everyone alive, all ages) | Statistics Norway, table 10501 | end of 2025 |
+| `10-countries-population.txt` | Countries by population (no territories) | World Bank, 2025; Taiwan and Vatican City via Wikipedia | 31 Dec 2026 |
+
+First names must be spelled the way the team means them: Kristian and Christian are separate entries, as in the official statistics.
 
 The Premier League lists change every matchday, so check them again shortly before the party.
 
@@ -41,7 +46,7 @@ Transfermarkt blocks automated access, so its list was made from pages saved by 
 
 ## Adding a category
 
-Each `.txt` file in `categories/` is one category. `categories/90-demo-elements.txt` is a short example and `categories/01-pl-goals.txt` a full one.
+Each `.txt` file in `categories/` is one category. `categories/01-pl-goals.txt` is a good example.
 
 ```
 title: Shown on the category card and above the board
@@ -75,6 +80,5 @@ It checks every category file and rebuilds `dist/top100.html` (add `--open` to o
 ## Files
 
 - `categories/`: the lists
-- `transfermarkt/`: the saved Transfermarkt pages the market-value list was made from
 - `src/`: the game itself (`app.js`, `style.css`, `template.html`)
 - `build.py`: bundles everything into `dist/top100.html`

@@ -1,0 +1,204 @@
+title: Countries by population
+description: Name a country. Ranked by number of people. Territories such as Hong Kong and Greenland are not counted.
+source: World Bank, 2025 (Taiwan and Vatican City: official figures via Wikipedia)
+updated: 31 December 2026
+match: exact
+unit: people
+---
+1. India = 1,463,865,525 = capital: New Delhi
+2. China | Kina | People's Republic of China = 1,406,585,000 = capital: Beijing
+3. United States | USA | US | America | United States of America | Amerika = 341,784,857 = capital: Washington D.C.
+4. Indonesia = 285,721,236 = capital: Jakarta
+5. Pakistan = 255,219,554 = capital: Islamabad
+6. Nigeria = 237,527,782 = capital: Abuja
+7. Brazil | Brasil = 212,812,405 = capital: Brasilia
+8. Bangladesh = 175,686,899 = capital: Dhaka
+9. Russia | Russland | Russian Federation = 143,513,328 = capital: Moscow
+10. Ethiopia | Etiopia = 135,472,051 = capital: Addis Ababa
+11. Mexico = 131,946,900 = capital: Mexico City
+12. Japan = 123,366,734 = capital: Tokyo
+13. Egypt = 118,365,995 = capital: Cairo
+14. Philippines | Filippinene = 116,786,962 = capital: Manila
+15. DR Congo | Kongo | Democratic Republic of the Congo | Congo | DRC | Congo Kinshasa | Den demokratiske republikken Kongo = 112,832,473 = capital: Kinshasa
+16. Vietnam = 101,598,527 = capital: Hanoi
+17. Iran = 92,417,681 = capital: Tehran
+18. Turkey | Tyrkia | Türkiye = 85,878,556 = capital: Ankara
+19. Germany | Tyskland = 83,522,129 = capital: Berlin
+20. Thailand = 71,619,863 = capital: Bangkok
+21. Tanzania = 70,545,865 = capital: Dodoma
+22. United Kingdom | Storbritannia | UK | Great Britain | England | Britain = 69,502,000 = capital: London
+23. France | Frankrike = 68,997,455 = capital: Paris
+24. South Africa | Sør-Afrika = 64,747,319 = capital: Pretoria
+25. Italy | Italia = 58,943,146 = capital: Rome
+26. Kenya = 57,532,493 = capital: Nairobi
+27. Myanmar | Burma = 54,850,648 = capital: Naypyidaw
+28. Colombia = 53,425,635 = capital: Bogota
+29. South Korea | Sør-Korea | Korea = 51,684,564 = capital: Seoul
+30. Sudan = 51,662,147 = capital: Khartoum
+31. Uganda = 51,384,894 = capital: Kampala
+32. Spain | Spania = 49,359,198 = capital: Madrid
+33. Algeria | Algerie = 47,435,312 = capital: Algiers
+34. Iraq | Irak = 47,020,774 = capital: Baghdad
+35. Argentina = 45,851,378 = capital: Buenos Aires
+36. Afghanistan = 43,844,111 = capital: Kabul
+37. Yemen | Jemen = 41,773,878 = capital: Sana'a
+38. Canada = 41,651,653 = capital: Ottawa
+39. Angola = 39,040,039 = capital: Luanda
+40. Ukraine | Ukraina = 38,980,376 = capital: Kiev
+41. Morocco | Marokko = 38,430,770 = capital: Rabat
+42. Uzbekistan | Usbekistan = 37,053,428 = capital: Tashkent
+43. Saudi Arabia | Saudi-Arabia | Saudi = 36,973,555 = capital: Riyadh
+44. Poland | Polen = 36,415,130 = capital: Warsaw
+45. Malaysia = 35,977,838 = capital: Kuala Lumpur
+46. Mozambique | Mosambik = 35,631,653 = capital: Maputo
+47. Ghana = 35,064,272 = capital: Accra
+48. Peru = 34,576,665 = capital: Lima
+49. Madagascar | Madagaskar = 32,740,678 = capital: Antananarivo
+50. Ivory Coast | Elfenbenskysten | Cote d'Ivoire = 32,711,547 = capital: Yamoussoukro
+51. Cameroon | Kamerun = 29,879,337 = capital: Yaounde
+52. Nepal = 29,618,118 = capital: Kathmandu
+53. Venezuela = 28,516,896 = capital: Caracas
+54. Niger = 27,917,831 = capital: Niamey
+55. Australia = 27,611,026 = capital: Canberra
+56. North Korea | Nord-Korea | Korea = 26,571,036 = capital: Pyongyang
+57. Syria = 25,731,836 = capital: Damascus
+58. Mali = 25,198,821 = capital: Bamako
+59. Burkina Faso = 24,074,580 = capital: Ouagadougou
+60. Taiwan = 23,204,000 = capital: Taipei
+61. Malawi = 22,216,120 = capital: Lilongwe
+62. Zambia = 21,913,874 = capital: Lusaka
+63. Sri Lanka = 21,756,000 = capital: Colombo
+64. Chad | Tsjad = 21,003,705 = capital: N'Djamena
+65. Kazakhstan | Kasakhstan = 20,843,754 = capital: Astana
+66. Chile = 19,859,921 = capital: Santiago
+67. Somalia = 19,654,739 = capital: Mogadishu
+68. Romania = 19,042,237 = capital: Bucharest
+69. Senegal = 18,931,966 = capital: Dakar
+70. Guatemala = 18,687,881 = capital: Guatemala City
+71. Ecuador = 18,289,896 = capital: Quito
+72. Netherlands | Kongeriket Nederlandene | Kingdom of the Netherlands | Holland | Nederland = 18,087,118 = capital: Amsterdam
+73. Cambodia | Kambodsja | Kampuchea = 17,847,982 = capital: Phnom Penh
+74. Zimbabwe = 16,950,795 = capital: Harare
+75. Guinea = 15,099,727 = capital: Conakry
+76. Benin = 14,814,460 = capital: Porto-Novo
+77. Rwanda = 14,569,341 = capital: Kigali
+78. Burundi = 14,390,003 = capital: Bujumbura
+79. Bolivia = 12,581,843 = capital: La Paz
+80. Tunisia = 12,348,573 = capital: Tunis
+81. South Sudan | Sør-Sudan = 12,188,788 = capital: Juba
+82. Belgium | Belgia = 11,919,402 = capital: Brussels
+83. Haiti = 11,906,095 = capital: Port-au-Prince
+84. Jordan = 11,520,684 = capital: Amman
+85. Dominican Republic | Den dominikanske republikk | Den dominikanske republikken = 11,520,487 = capital: Santo Domingo
+86. United Arab Emirates | De forente arabiske emirater | UAE | Emirates | Emiratene | De arabiske emirater = 11,513,149 = capital: Abu Dhabi
+87. Portugal = 11,405,627 = capital: Lisbon
+88. Honduras = 11,005,850 = capital: Tegucigalpa
+89. Cuba = 10,937,203 = capital: Havana
+90. Czechia | Tsjekkia | Czech Republic = 10,912,670 = capital: Prague
+91. Tajikistan | Tadsjikistan = 10,786,734 = capital: Dushanbe
+92. Papua New Guinea | Papua Ny-Guinea | Papua = 10,762,817 = capital: Port Moresby
+93. Sweden | Sverige = 10,596,620 = capital: Stockholm
+94. Greece | Hellas = 10,369,461 = capital: Athens
+95. Azerbaijan | Aserbajdsjan = 10,243,620 = capital: Baku
+96. Israel = 10,122,800
+97. Hungary | Ungarn = 9,513,965 = capital: Budapest
+98. Austria | Østerrike = 9,206,585 = capital: Vienna
+99. Switzerland | Sveits = 9,087,659 = capital: Bern
+100. Belarus | Hviterussland = 9,082,690 = capital: Minsk
+101. Sierra Leone = 8,819,794 = capital: Freetown
+102. Togo = 8,591,626 = capital: Lome
+103. Laos = 7,873,046 = capital: Vientiane
+104. Turkmenistan = 7,618,847 = capital: Ashgabat
+105. Libya = 7,458,555 = capital: Tripoli
+106. Kyrgyzstan | Kirgisistan | Kirgistan = 7,343,064 = capital: Bishkek
+107. Paraguay = 7,013,078 = capital: Asuncion
+108. Nicaragua = 7,007,502 = capital: Managua
+109. Serbia = 6,549,901 = capital: Belgrade
+110. Congo | Republikken Kongo | Republic of the Congo | Kongo | Congo Brazzaville = 6,484,437 = capital: Brazzaville
+111. Bulgaria = 6,430,284 = capital: Sofia
+112. El Salvador = 6,365,503 = capital: San Salvador
+113. Singapore = 6,111,175 = capital: Singapore
+114. Denmark | Danmark = 6,009,169 = capital: Copenhagen
+115. Lebanon | Libanon = 5,849,421 = capital: Beirut
+116. Liberia = 5,731,206 = capital: Monrovia
+117. Finland = 5,644,426 = capital: Helsinki
+118. Norway | Norge = 5,610,870 = capital: Oslo
+119. Central African Republic | Den sentralafrikanske republikk | Den sentralafrikanske republikken | CAR = 5,513,282 = capital: Bangui
+120. Oman = 5,494,691 = capital: Muscat
+121. Ireland | Irland | Republic of Ireland = 5,475,422 = capital: Dublin
+122. Slovakia = 5,414,429 = capital: Bratislava
+123. Palestine | Staten Palestina | Palestina | West Bank and Gaza = 5,413,596
+124. New Zealand | Ny-Zealand = 5,324,700 = capital: Wellington
+125. Mauritania = 5,315,065 = capital: Nouakchott
+126. Costa Rica = 5,152,950 = capital: San Jose
+127. Kuwait = 4,865,298 = capital: Kuwait City
+128. Panama = 4,571,189 = capital: Panama City
+129. Georgia = 3,935,766 = capital: Tbilisi
+130. Croatia | Kroatia = 3,874,993 = capital: Zagreb
+131. Eritrea = 3,607,003 = capital: Asmara
+132. Mongolia = 3,572,835 = capital: Ulaanbaatar
+133. Uruguay = 3,384,688 = capital: Montevideo
+134. Bosnia and Herzegovina | Bosnia-Hercegovina | Bosnia | Bosnia og Hercegovina | Bosnia Herzegovina = 3,140,095 = capital: Sarajevo
+135. Namibia = 3,092,816 = capital: Windhoek
+136. Armenia = 3,086,600 = capital: Yerevan
+137. Lithuania | Litauen = 2,889,128 = capital: Vilnius
+138. Qatar = 2,873,401 = capital: Doha
+139. Jamaica = 2,837,077 = capital: Kingston
+140. Gambia | The Gambia = 2,822,093 = capital: Banjul
+141. Gabon = 2,593,130 = capital: Libreville
+142. Botswana = 2,562,122 = capital: Gaborone
+143. Moldova = 2,377,108 = capital: Chisinau
+144. Lesotho = 2,363,325 = capital: Maseru
+145. Albania = 2,349,622 = capital: Tirane
+146. Guinea-Bissau = 2,249,515 = capital: Bissau
+147. Slovenia = 2,132,979 = capital: Ljubljana
+148. Equatorial Guinea | Ekvatorial-Guinea = 1,938,431 = capital: Malabo
+149. Latvia = 1,852,831 = capital: Riga
+150. North Macedonia | Nord-Makedonia | Macedonia | Makedonia = 1,820,509 = capital: Skopje
+151. Bahrain = 1,603,260 = capital: Manama
+152. Kosovo = 1,583,956 = capital: Pristina
+153. Timor-Leste | Øst-Timor | East Timor = 1,418,517 = capital: Dili
+154. Cyprus | Kypros = 1,370,754 = capital: Nicosia
+155. Trinidad and Tobago | Trinidad og Tobago | Trinidad = 1,367,764 = capital: Port-of-Spain
+156. Estonia | Estland = 1,365,370 = capital: Tallinn
+157. Eswatini | Swaziland = 1,256,174 = capital: Mbabane
+158. Mauritius = 1,243,741 = capital: Port Louis
+159. Djibouti = 1,184,076 = capital: Djibouti
+160. Fiji = 933,154 = capital: Suva
+161. Comoros | Komorene = 882,847 = capital: Moroni
+162. Solomon Islands | Salomonøyene = 838,645 = capital: Honiara
+163. Guyana = 835,986 = capital: Georgetown
+164. Bhutan = 796,682 = capital: Thimphu
+165. Luxembourg = 686,466 = capital: Luxembourg
+166. Suriname | Surinam = 639,850 = capital: Paramaribo
+167. Montenegro = 623,115 = capital: Podgorica
+168. Malta = 581,252 = capital: Valletta
+169. Maldives | Maldivene = 529,676 = capital: Male
+170. Cape Verde | Kapp Verde | Cabo Verde = 527,326 = capital: Praia
+171. Brunei = 466,330 = capital: Bandar Seri Begawan
+172. Belize = 422,924 = capital: Belmopan
+173. Bahamas | The Bahamas = 403,033 = capital: Nassau
+174. Iceland | Island = 391,884 = capital: Reykjavik
+175. Vanuatu = 335,169 = capital: Port-Vila
+176. Barbados = 282,623 = capital: Bridgetown
+177. São Tomé and Príncipe | São Tomé og Príncipe | Sao Tome = 240,254 = capital: Sao Tome
+178. Samoa = 219,306 = capital: Apia
+179. Saint Lucia | St Lucia = 180,149 = capital: Castries
+180. Kiribati = 136,488 = capital: Tarawa
+181. Seychelles | Seychellene = 122,730 = capital: Victoria
+182. Grenada = 117,303 = capital: Saint George's
+183. Micronesia | Mikronesiaføderasjonen | Federated States of Micronesia | Mikronesia = 113,683 = capital: Palikir
+184. Tonga = 103,742 = capital: Nuku'alofa
+185. Saint Vincent and the Grenadines | Saint Vincent og Grenadinene | St Vincent = 99,924 = capital: Kingstown
+186. Antigua and Barbuda | Antigua og Barbuda | Antigua = 94,209 = capital: Saint John's
+187. Andorra = 82,904 = capital: Andorra la Vella
+188. Dominica = 65,871 = capital: Roseau
+189. Saint Kitts and Nevis | Saint Kitts og Nevis | St Kitts and Nevis = 46,922 = capital: Basseterre
+190. Liechtenstein = 41,057 = capital: Vaduz
+191. Monaco = 38,341 = capital: Monaco
+192. Marshall Islands | Marshalløyene = 36,282 = capital: Majuro
+193. San Marino = 34,109 = capital: San Marino
+194. Palau = 17,663 = capital: Koror
+195. Nauru | Naoero = 12,025 = capital: Yaren District
+196. Tuvalu = 9,492 = capital: Funafuti
+197. Vatican City | Vatikanstaten | Vatican | Vatikanet = 882
